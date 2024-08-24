@@ -2,14 +2,14 @@
     width: 100%;
     & .tabs{
         display: flex;
-        background-color: #e2e8f0;
+        gap: 22px;
         & .tab{
-            padding: 15px;
             background-color: transparent;
             border-top-left-radius: 10px;
             border-top-right-radius: 10px;
             & span{
                 cursor: pointer;
+                font-size: 18px;
             }
         }
         & .tab.active{
@@ -17,6 +17,15 @@
         }
         & .tab-close-icon{
             cursor:pointer;
+        }
+    }
+}
+@media (max-width: 575.98px){
+    .tab-container {
+        & .tabs{
+            display: flex;
+            gap: 12px;
+     
         }
     }
 }

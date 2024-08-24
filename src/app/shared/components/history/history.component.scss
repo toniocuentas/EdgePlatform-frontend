@@ -1,6 +1,23 @@
 .history-grid-item{
     padding: 1.5rem 1rem;
 }
+.gap-48{
+    gap: 18px;
+    flex-wrap: wrap;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.icon-box {
+    padding: 7px;
+    cursor: pointer;
+    &:hover{
+        background: white;
+        box-shadow: 1px 1px 4px 1px gainsboro;
+        // 
+        border-radius: 5px;
+    }
+
+}
 .history-icon{
     height: 20px;
     width: 20px;
@@ -8,6 +25,12 @@
 .icon-container{
     width: 100%;
     margin: auto;
+    span{
+        font-size: 15px;
+        color: #000000;
+        margin-top: 4px;
+        font-weight: 300;
+    }
 }
 .icon{
     padding: 15px;
@@ -20,4 +43,9 @@
 a{
     color: #000;
     text-decoration: none;
+}
+@media (max-width: 575.98px) {
+    .gap-48{
+         gap:6px;
+    }
 }

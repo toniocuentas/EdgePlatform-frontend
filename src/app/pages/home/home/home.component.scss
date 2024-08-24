@@ -1,17 +1,38 @@
+.logo{
+    width: 300px;
+    height: 90px;
+}
+.menu-bar{
+    height: 32px;
+}
+.p-15{
+    padding: 10px 40px;
+}
 .main-container {
     height: 90vh;
 }
 
 .grid-menu {
     position: absolute;
-    right: 10px;
-    margin-top: 35px;
+    right: 44px;
+    margin-top: 20px;
     // width: 250px;
-    background-color: rgba(0, 0, 255, 0.027);
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    background-color: white;
+    box-shadow: 1px 1px 1px 1px #EFF0F6;
+    border-radius: 20px;
     text-align: center;
 }
-
+.icon-card{
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.checked{
+    background-color: #f2f6f9;
+}
 .grid-menu i {
     font-size: 24pt;
 }
@@ -30,5 +51,37 @@
         border-radius: 20px;
         width: 100%;
         max-width: 500px;
+        height: 55px;
+        border: none;
+        box-shadow: 0px 0px 4px 2px #EFF0F6;
+        &::placeholder{
+            color: #cacaca;
+        }
+    }
+}
+.search-icon{
+    color: #808080;
+}
+
+@media (max-width: 575.98px) { 
+    .w-50 {
+        width: 100% !important;
+    }
+    .logo{
+        width: 200px;
+        height: 41px;
+    }
+    .p-15 {
+        padding: 10px 10px;
+    }
+    .menu-bar{
+        height: 25px;
+    }
+    .grid-menu{
+        width: 90%;
+        left: 0;
+        right: 0;
+        margin-top: 12px !important;
+        margin: 0 auto;
     }
 }

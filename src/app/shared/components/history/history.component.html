@@ -1,9 +1,9 @@
 <div class="container">
-    <div class="row history-container">
-        <div class="history-grid-item col-2" *ngFor="let item of historyList">
-            <a class="icon-container d-flex justify-content-center align-items-center flex-column" [href]="item?.anchorLink">
+    <div class="d-flex  align-items-center gap-48">
+        <div class="icon-box" *ngFor="let item of historyList">
+            <a class="icon-container d-flex justify-content-center align-items-center flex-column">
                 <div class="icon">
-                    <img src="assets/youtube.png" class="history-icon"/>
+                    <img src="assets/plus.png" class="history-icon"/>
                 </div>
                 <span>{{item?.title}}</span>
             </a>

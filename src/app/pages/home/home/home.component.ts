@@ -13,10 +13,10 @@ export class HomeComponent {
   menuShow: boolean = false;
   constructor() {
     this.items = [
-      { label: 'Home', icon: 'pi pi-home', active: true },
-      { label: 'Transactions', icon: 'pi pi-chart-line', active: false },
-      { label: 'Products', icon: 'pi pi-list', active: false },
-      { label: 'Messages', icon: 'pi pi-inbox', active: false }
+      { label: 'About', },
+      { label: 'Privacy', },
+      // { label: 'Products', icon: 'pi pi-list', active: false },
+      // { label: 'Messages', icon: 'pi pi-inbox', active: false }
     ];
     this.activeItem = this.items[0];
     this.icons = [
@@ -25,14 +25,10 @@ export class HomeComponent {
       { iconClass: 'pi pi-envelope', label: 'Mail' },
     ];
     this.historyList = [
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
-      { icon: 'pi pi-prime', title: 'Prime', anchorLink: 'https://primeng.org/icons' },
+      { icon: 'pi pi-prime', title: 'Lorem Ipsum',},
+      { icon: 'pi pi-prime', title: 'Lorem Ipsum', },
+      { icon: 'pi pi-prime', title: 'Lorem Ipsum', },
+      { icon: 'pi pi-prime', title: 'Add Shortcut', },
     ]
   }
 
