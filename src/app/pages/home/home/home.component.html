@@ -1,0 +1,69 @@
+<app-tabs [items]="items" [activeItem]="activeItem"></app-tabs>
+<div class="w-100 d-flex justify-content-end">
+    <div class="d-flex pe-2">
+        <span class="m-2 p-2">Gmail</span>
+        <span class="m-2 p-2">Images</span>
+        <div class="m-2 p-2">
+            <i class="pi pi-objects-column cursor" (click)="toggleMenu()"></i>
+            <div class="grid-menu" *ngIf="menuShow">
+                <div class="row">
+                    <div class="col-4 p-4">
+                        <i class="pi pi-google"></i><br />
+                        <span>Google</span>
+                    </div>
+                    <div class="col-4 p-4">
+                        <i class="pi pi-envelope"></i>
+                        <span>Mail</span>
+                    </div>
+                    <div class="col-4 p-4">
+                        <i class="pi pi-prime"></i>
+                        <span>Prime</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4 p-4">
+                        <i class="pi pi-google"></i><br />
+                        <span>Google</span>
+                    </div>
+                    <div class="col-4 p-4">
+                        <i class="pi pi-envelope"></i>
+                        <span>Mail</span>
+                    </div>
+                    <div class="col-4 p-4">
+                        <i class="pi pi-prime"></i>
+                        <span>Prime</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4 p-4">
+                        <i class="pi pi-google"></i><br />
+                        <span>Google</span>
+                    </div>
+                    <div class="col-4 p-4">
+                        <i class="pi pi-envelope"></i>
+                        <span>Mail</span>
+                    </div>
+                    <div class="col-4 p-4">
+                        <i class="pi pi-prime"></i>
+                        <span>Prime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid d-flex flex-column justify-content-center align-items-center main-container">
+    <img src="assets/google.svg" />
+    <div class="mt-4 w-100">
+        <div class="p-toolbar-group-center d-flex justify-content-center">
+            <span class="p-input-icon-left search-bar-container">
+                <i class="pi pi-search"></i>
+                <input pInputText placeholder="Search" class="serch-bar" />
+            </span>
+        </div>
+        <div class="w-100 mt-4 d-flex justify-content-center">
+            <app-history [historyList]="historyList" [ngClass]="'w-50'"></app-history>
+        </div>
+    </div>
+</div>

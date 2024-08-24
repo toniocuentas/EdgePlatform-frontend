@@ -1,0 +1,22 @@
+.tab-container {
+    width: 100%;
+    & .tabs{
+        display: flex;
+        background-color: #e2e8f0;
+        & .tab{
+            padding: 15px;
+            background-color: transparent;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            & span{
+                cursor: pointer;
+            }
+        }
+        & .tab.active{
+            background-color: #fff;
+        }
+        & .tab-close-icon{
+            cursor:pointer;
+        }
+    }
+}
