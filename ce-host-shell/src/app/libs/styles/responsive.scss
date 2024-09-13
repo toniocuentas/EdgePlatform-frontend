@@ -1,0 +1,35 @@
+// FOR MOBILE RESPONSIVENESS//////////
+@media (max-width: 575.98px) {
+    .w-50 {
+        width: 100% !important;
+    }
+    .logo {
+        width: 200px;
+        height: 41px;
+    }
+    .p-15 {
+        padding: 10px 10px;
+    }
+    .menu-bar {
+        height: 25px;
+    }
+    .grid-menu {
+        width: 90%;
+        left: 0;
+        right: 0;
+        margin-top: 12px !important;
+        margin: 0 auto;
+    }
+    .tab-container {
+        & .tabs {
+            display: flex;
+            gap: 12px;
+        }
+    }
+    .gap-48 {
+        gap: 6px;
+    }
+    .main-container{
+        overflow: auto;
+    }
+}
