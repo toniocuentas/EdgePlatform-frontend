@@ -1,0 +1,19 @@
+// @import "primeicons/primeicons.css";
+// @import 'bootstrap/scss/bootstrap';
+@import './app/libs/styles/variables.scss';
+@import './app/libs/styles/global.scss';
+@import './app/libs/styles/responsive.scss';
+
+
+body {
+    font-family: $font-family;
+}
+body.dark-theme {
+    background: #000;
+}
+body.dark-theme {
+    @import './app/libs/themes/theme.dark';
+}
+body.light-theme {
+    @import './app/libs/themes/theme.light';
+}
