@@ -7,3 +7,4 @@ ce-host-shell/node_modules/*
 audacity/.angular/*
 audacity/.vscode/*
 audacity/node_modules/*
+.vs/*
