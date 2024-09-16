@@ -14,7 +14,7 @@ const routes: Routes = [
     component: HomeComponent
   },
   {
-    path:'audacity-auth-client',
+    path:'adacity-auth-client',
     loadChildren:()=>{
       return loadRemoteModule({
         type:'module',

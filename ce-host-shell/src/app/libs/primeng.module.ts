@@ -26,6 +26,9 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { AvatarModule } from 'primeng/avatar';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputNumberModule } from 'primeng/inputnumber';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { InputOtpModule } from 'primeng/inputotp';
 
 
 const modules = [
@@ -36,6 +39,8 @@ const modules = [
   BreadcrumbModule,
   ButtonModule,
   ButtonModule,
+  InputGroupModule,
+  InputGroupAddonModule,
   ToolbarModule,
   SplitButtonModule,
   InputTextModule,
@@ -55,7 +60,8 @@ const modules = [
   BadgeModule,
   FileUploadModule,
   CheckboxModule,
-  InputNumberModule
+  InputNumberModule,
+  InputOtpModule
 ];
 
 @NgModule({

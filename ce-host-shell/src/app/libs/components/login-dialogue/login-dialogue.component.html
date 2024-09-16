@@ -1,1 +1,81 @@
-<p>login-dialogue works!</p>
+<div class="w-100 d-flex flex-column align-items-center dialogue" *ngIf="!!isLoginFlow || !!isForgotPasswordFlow">
+    <div class="logo">
+        <img src="assets/logo.png" alt="logo" class="img-fluid" />
+    </div>
+    <small class="text-secondary pt-3 pb-2">{{upperLabel}}</small>
+    <h4 class="fw-bolder pt-2 pb-2">{{title}}</h4>
+    <small class="text-secondary pb-3" *ngIf="!!isForgotPasswordFlow || !!isResetPasswordFlow">{{lowerLabel}}</small>
+    <form class="login-form" (ngSubmit)="submitForm()" method="post" action="#">
+        <div class="d-flex flex-column w-100" *ngIf="!isForgotPasswordFlow">
+            <label for="username" class="mb-2">{{_appLabels.username}}</label>
+            <input pInputText id="username" aria-describedby="username-help" placeholder="Username"/>
+            <!-- [(ngModel)]="value"  -->
+            <small id="username-help" *ngIf="false">
+                Enter your username to login
+            </small>
+        </div>
+        <div class="d-flex flex-column w-100 mt-3" *ngIf="!isForgotPasswordFlow">
+            <label for="password" class="mb-2">{{_appLabels.password}}</label>
+            <p-inputGroup>
+                <input type="password" pInputText placeholder="Password" />
+                <p-inputGroupAddon>
+                    <i class="pi pi-eye-slash"></i>
+                </p-inputGroupAddon>
+            </p-inputGroup>
+            <small id="password" *ngIf="false">
+                Enter your password to login
+            </small>
+        </div>
+        <div class="d-flex flex-column w-100 mt-3" *ngIf="!!isForgotPasswordFlow">
+            <label for="password" class="mb-2">{{_appLabels.email}}</label>
+            <input type="email" pInputText placeholder="Enter your Email" />
+            <small id="password" *ngIf="false">
+                Enter your password to login
+            </small>
+        </div>
+        <div class="d-flex flex-column w-100 mt-4 pt-4">
+            <app-button [classList]="['p-button-primary','w-100']" [label]="btnLabel" (click)="onAction()"></app-button>
+        </div>
+        <p class="text-center mt-4 cursor" (click)="linkAction()">{{actionLink}}</p>
+    </form>
+</div>
+<div class="w-100 d-flex flex-column align-items-center dialogue" *ngIf="!!isOTPFlow">
+    <div class="logo">
+        <img src="assets/logo.png" alt="logo" class="img-fluid" />
+    </div>
+    <h5 class="fw-bold mt-4">{{title}}</h5>
+    <small class="text-secondary mt-3">{{lowerLabel}}</small>
+    <form class="pt-4">
+        <div class="flex gap-2 mt-4">
+            <p-inputOtp  [integerOnly]="true" [length]="6"/>
+        </div>
+        <div class="d-flex flex-column w-100 mt-4 pt-4">
+            <app-button [classList]="['p-button-primary','w-100']" [label]="btnLabel" (click)="onAction()"></app-button>
+        </div>
+        <p class="text-center mt-4">
+            {{_appLabels.notReceivedOTP}}
+            <span class="cursor text-primary" (click)="resendOTP()">{{_appLabels.clickToResend}}</span>
+        </p>
+        <p class="text-center mt-4 cursor" (click)="linkAction()">{{actionLink}}</p>
+    </form>
+</div>
+<div class="w-100 d-flex flex-column align-items-center dialogue" *ngIf="isResetPasswordFlow">
+    <div class="logo">
+        <img src="assets/logo.png" alt="logo" class="img-fluid" />
+    </div>
+    <h5 class="fw-bold">{{_appLabels.setNewPassword}}</h5>
+    <small class="text-secondary">{{_appLabels.mustbe8Characters}}</small>
+    <form>
+        <div class="flex flex-column gap-2">
+            <!-- <label for="username">{{_appLabels.}}</label>
+            <input 
+                pInputText 
+                id="username" 
+                aria-describedby="username-help" 
+                [(ngModel)]="value" />
+            <small id="username-help">
+                Enter your username to reset your password.
+            </small> -->
+        </div>
+    </form>
+</div>

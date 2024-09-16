@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "audacity": {
+    "adacity": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -24,7 +24,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/audacity",
+            "outputPath": "dist/adacity",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -71,10 +71,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "audacity:build:production"
+              "buildTarget": "adacity:build:production"
             },
             "development": {
-              "buildTarget": "audacity:build:development"
+              "buildTarget": "adacity:build:development"
             }
           },
           "defaultConfiguration": "development"

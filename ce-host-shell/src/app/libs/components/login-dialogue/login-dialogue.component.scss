@@ -1,0 +1,21 @@
+@import '../../styles/variables.scss';
+.dialogue{
+    background-color: $white-color;
+    padding: 2rem;
+    border-radius: 20px;
+    & *{
+        color:$black-color;
+    }
+    & .login-form{
+        max-width: 420px;
+        width: 100%;
+        & .p-inputgroup{
+            & .p-inputtext{
+                border-right: none !important;
+            }
+            & .p-inputgroup-addon{
+                border-left: none !important;
+            }
+        }
+    }
+}

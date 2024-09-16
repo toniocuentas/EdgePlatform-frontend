@@ -11,7 +11,7 @@ export class HomeComponent {
   activeItem: any;
   historyList: any;
   menuShow: boolean = false;
-  showLoginDialog: boolean = false;
+  showLoginDialog: boolean = true;
   constructor() {
     this.items = [
       { label: 'About', },
