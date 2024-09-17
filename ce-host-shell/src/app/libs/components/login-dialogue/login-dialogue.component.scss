@@ -9,13 +9,13 @@
     & .login-form{
         max-width: 420px;
         width: 100%;
-        & .p-inputgroup{
-            & .p-inputtext{
-                border-right: none !important;
-            }
-            & .p-inputgroup-addon{
-                border-left: none !important;
-            }
+    }
+    & .p-inputgroup{
+        & .p-inputtext{
+            border-right: none !important;
+        }
+        & .p-inputgroup-addon{
+            border-left: none !important;
         }
     }
 }

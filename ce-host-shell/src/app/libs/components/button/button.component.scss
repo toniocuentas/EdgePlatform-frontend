@@ -6,3 +6,6 @@ button{
 .p-button-primary{
     background-color: $orange-color !important;
 }
+.p-button:focus {
+    box-shadow: 0 0 0 2px $white-color, 0 0 0 4px $orange-color, 0 1px 2px 0 $black-color;
+}

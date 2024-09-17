@@ -12,17 +12,18 @@ export class LoginDialogueComponent implements OnInit {
   @Input() isResetPasswordFlow: boolean = false;
   @Input() isForgotPasswordFlow: boolean = false;
   @Input() isOTPFlow: boolean = false;
+  isSuccessFlow:boolean = false;
   title: string = '';
   upperLabel: string = '';
   lowerLabel: string = '';
   actionLink: string = '';
   btnLabel:string = '';
   ngOnInit(): void {
-    this.actionLink = this.isResetPasswordFlow ? AppLabels.setNewPassword : this.isForgotPasswordFlow ? AppLabels.forgotPassword : AppLabels.forgotPassword;
-    this.title = this.isResetPasswordFlow ? AppLabels.setNewPassword : this.isForgotPasswordFlow ? AppLabels.forgotPassword : AppLabels.loginModalTitle;
-    this.upperLabel = this.isResetPasswordFlow ? '' : this.isForgotPasswordFlow ? '' : AppLabels.welcome;
-    this.lowerLabel = this.isResetPasswordFlow ? AppLabels.mustbe8Characters : this.isForgotPasswordFlow ? AppLabels.resetInstructionLabel : '';
-    this.btnLabel = (this.isResetPasswordFlow || this.isForgotPasswordFlow) ? AppLabels.resetPassword : this.isOTPFlow ? AppLabels.continue : AppLabels.signin;
+    this.actionLink = this.isResetPasswordFlow ? AppLabels.login.setNewPassword : this.isForgotPasswordFlow ? AppLabels.login.forgotPassword : AppLabels.login.forgotPassword;
+    this.title = this.isResetPasswordFlow ? AppLabels.login.setNewPassword : this.isForgotPasswordFlow ? AppLabels.login.forgotPassword : AppLabels.login.loginModalTitle;
+    this.upperLabel = this.isResetPasswordFlow ? '' : this.isForgotPasswordFlow ? '' : AppLabels.login.welcome;
+    this.lowerLabel = this.isResetPasswordFlow ? AppLabels.login.mustbe8Characters : this.isForgotPasswordFlow ? AppLabels.login.resetInstructionLabel : '';
+    this.btnLabel = (this.isResetPasswordFlow || this.isForgotPasswordFlow) ? AppLabels.login.resetPassword : this.isOTPFlow ? AppLabels.login.continue : AppLabels.login.signin;
   }
   linkAction() {
     if (this.isLoginFlow) {
@@ -30,22 +31,22 @@ export class LoginDialogueComponent implements OnInit {
       this.isResetPasswordFlow = false;
       this.isOTPFlow = false;
       this.isForgotPasswordFlow = true;
-      this.actionLink = AppLabels.backToLogin;
-      this.title = AppLabels.forgotPassword;
+      this.actionLink = AppLabels.login.backToLogin;
+      this.title = AppLabels.login.forgotPassword;
       this.upperLabel = '';
-      this.lowerLabel = AppLabels.resetInstructionLabel;
-      this.btnLabel = AppLabels.resetPassword;
+      this.lowerLabel = AppLabels.login.resetInstructionLabel;
+      this.btnLabel = AppLabels.login.resetPassword;
     }
     else {
       this.isForgotPasswordFlow = false;
       this.isResetPasswordFlow = false;
       this.isOTPFlow = false;
       this.isLoginFlow = true;
-      this.actionLink = AppLabels.forgotPassword;
-      this.title = AppLabels.loginModalTitle;
-      this.upperLabel =  AppLabels.welcome;
+      this.actionLink = AppLabels.login.forgotPassword;
+      this.title = AppLabels.login.loginModalTitle;
+      this.upperLabel =  AppLabels.login.welcome;
       this.lowerLabel = '';
-      this.btnLabel = AppLabels.signin;
+      this.btnLabel = AppLabels.login.signin;
     }
   }
   generateOTP(){
@@ -53,9 +54,9 @@ export class LoginDialogueComponent implements OnInit {
     this.isResetPasswordFlow = false;
     this.isForgotPasswordFlow = false;
     this.isOTPFlow = true;
-    this.title = AppLabels.forgotReset;
-    this.lowerLabel = AppLabels.otpSenttoMail;
-    this.btnLabel = AppLabels.continue;
+    this.title = AppLabels.login.forgotReset;
+    this.lowerLabel = AppLabels.login.otpSenttoMail;
+    this.btnLabel = AppLabels.login.continue;
   }
   resendOTP(){}
   onAction(){
@@ -65,6 +66,16 @@ export class LoginDialogueComponent implements OnInit {
     else if(this.isOTPFlow){
       this.isOTPFlow = false;
       this.isResetPasswordFlow = true;
+      this.title = AppLabels.login.setNewPassword;
+      this.lowerLabel = AppLabels.login.mustbe8Characters;
+      this.btnLabel = AppLabels.login.resetPassword;
+    }
+    else if(this.isResetPasswordFlow){
+      this.isResetPasswordFlow = false;
+      this.isSuccessFlow = true;
+      this.title = AppLabels.login.allDone;
+      this.lowerLabel = AppLabels.login.passwordResetSuccess;
+      this.btnLabel = AppLabels.login.signin;
     }
   }
   submitForm(){

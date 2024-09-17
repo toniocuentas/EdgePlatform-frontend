@@ -14,7 +14,7 @@ const routes: Routes = [
     component: HomeComponent
   },
   {
-    path:'adacity-auth-client',
+    path:'ce-auth-client',
     loadChildren:()=>{
       return loadRemoteModule({
         type:'module',
@@ -22,7 +22,17 @@ const routes: Routes = [
         exposedModule:"./AuthModule"
       }).then(m => m.AuthModule).catch(err => console.log(err));
     }
-  }
+  },
+  {
+    path:'adacity',
+    loadChildren:()=>{
+      return loadRemoteModule({
+        type:'module',
+        remoteEntry:"http://localhost:4002/remoteEntry.js",
+        exposedModule:"./AdacityModule"
+      }).then(m => m.AdacityModule).catch(err => console.log(err));
+    }
+  },
 ];
 
 @NgModule({
