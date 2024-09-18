@@ -1,3 +1,13 @@
+a{
+    text-decoration: none;
+}
+.table-container-card{
+    border-radius: 20px;
+    padding: 1rem;
+    border: none;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    background-color: $white-color;
+}
 .custom-btn {
     width: 130px;
     height: 40px;

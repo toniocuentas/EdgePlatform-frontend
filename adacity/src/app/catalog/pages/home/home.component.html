@@ -1,1 +1,41 @@
-<p>home works!</p>
+<div class="container-fluid d-flex ps-0">
+    <app-sidebar></app-sidebar>
+    <div class="container content-bag">
+        <app-header></app-header>
+
+        <div class="table-container-card w-100 mt-5 pt-3">
+            <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)" />
+            <div class="mt-2">
+                <p-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }" [paginator]="true" [rows]="10"
+                    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[5, 10, 20]" [showCurrentPageReport]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                    (onPage)="pageChange($event)">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th [ngStyle]="{'width':'50px'}"><p-checkbox [binary]="true" inputId="binary" /></th>
+                            <th pSortableColumn="address">Address</th>
+                            <th pSortableColumn="city">City</th>
+                            <th pSortableColumn="price">Price</th>
+                            <th pSortableColumn="client">Client</th>
+                            <th [ngStyle]="{'width':'100px'}">Actions</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-product>
+                        <tr>
+                            <td [ngStyle]="{'width':'50px'}"><p-checkbox [binary]="true" inputId="binary" /></td>
+                            <td>{{ product.address }}</td>
+                            <td>{{ product.city }}</td>
+                            <td>{{ product.price }}</td>
+                            <td>{{ product.client }}</td>
+                            <td class="d-flex" [ngStyle]="{'width':'100px'}">
+                                <i class="text-primary pi pi-pencil mx-2"></i>
+                                <i class="text-primary pi pi-plus mx-2"></i>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <app-footer></app-footer>
+    </div>
+</div>

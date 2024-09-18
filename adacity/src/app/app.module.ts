@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AdacityModule } from './adacity/adacity.module';
+import { PrimengModule } from './components/primeng.module';
+import { SharedComponentsModule } from './components/shared-components.module';
 
 @NgModule({
   declarations: [
@@ -12,7 +14,9 @@ import { AdacityModule } from './adacity/adacity.module';
   imports: [
     BrowserModule,
     AdacityModule,
-    AppRoutingModule
+    AppRoutingModule,
+    SharedComponentsModule,
+    PrimengModule
   ],
   providers: [],
   bootstrap: [AppComponent]
