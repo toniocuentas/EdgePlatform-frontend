@@ -5,12 +5,15 @@ import { NavigatorComponent } from './navigator/navigator.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { RouterModule } from '@angular/router';
 import { LoginDialogueComponent } from './login-dialogue/login-dialogue.component';
+import { PrimengModule } from '../primeng.module';
+import { ButtonComponent } from './button/button.component';
 
 const exports = [
   TabsComponent,
   NavigatorComponent,
   HistoryComponent,
-  LoginDialogueComponent
+  LoginDialogueComponent,
+  ButtonComponent
 ];
 
 @NgModule({
@@ -18,11 +21,13 @@ const exports = [
     HistoryComponent,
     NavigatorComponent,
     TabsComponent,
-    LoginDialogueComponent    
+    LoginDialogueComponent,
+    ButtonComponent
   ],
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    PrimengModule
   ],
   exports: [...exports]
 })

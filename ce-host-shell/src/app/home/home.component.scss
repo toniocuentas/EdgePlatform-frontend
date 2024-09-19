@@ -1,0 +1,11 @@
+@import '../libs/styles/variables.scss';
+
+::ng-deep {
+    .p-dialog-mask {
+        & .p-dialog {
+            & .p-dialog-content{
+                border-radius: $dialogue-radius;
+            }
+        }
+    }
+}

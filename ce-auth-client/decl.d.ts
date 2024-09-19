@@ -1,1 +1,1 @@
-declare module 'audacity-host-shell/PrimengModule';
+declare module 'adacity-host-shell/PrimengModule';

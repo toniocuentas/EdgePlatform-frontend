@@ -5,6 +5,7 @@ module.exports = withModuleFederationPlugin({
   remotes: {
     // "mfe1": "http://localhost:3000/remoteEntry.js",    
     "ce-auth-client": "http://localhost:4001/remoteEntry.js",
+    "adacity": "http://localhost:4002/remoteEntry.js",
   },
 
   shared: {
