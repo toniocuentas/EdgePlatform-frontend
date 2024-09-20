@@ -3,7 +3,7 @@
         position: relative;
         height: 100vh !important;
         & li{
-            & svg{
+            & i{
                 margin-right: 10px;
             }
         }
@@ -11,6 +11,9 @@
             background-color: #EAA17E;
             border-radius: 14px;
             & span{
+                color: #fff;
+            }
+            & i{
                 color: #fff;
             }
         }

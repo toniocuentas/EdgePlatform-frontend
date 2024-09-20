@@ -4,100 +4,43 @@
             <div class="flex flex-column h-full">
                 <div class="flex align-items-center justify-content-between px-4 pt-3 flex-shrink-0">
                     <div class="inline-flex align-items-center justify-content-evenly gap-2 pb-2 w-100 border-bottom">
-                        <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="50" height="50" rx="25" fill="#F3F6F9" />
-                            <path
-                                d="M19.892 33.5H17.0966L23.3778 16.0455H26.4205L32.7017 33.5H29.9062L24.9716 19.2159H24.8352L19.892 33.5ZM20.3608 26.6648H29.429V28.8807H20.3608V26.6648Z"
-                                fill="black" />
-                        </svg>
                         <span class="font-semibold text-2xl">Adacity</span>
                         <i class="pi pi-cog fs-2 float-end"></i>
                     </div>
                 </div>
                 <div class="overflow-y-auto">
                     <ul class="list-none p-3 m-0 overflow-hidden">
-                        <li>
+                        <li [ngClass]="activeEl == 'dashboard' ? 'item-active' : ''">
                             <a pRipple
                                 class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M9.52131 10.0805H6.79875C6.39926 10.0772 6.01482 10.2328 5.73001 10.5129C5.44519 10.793 5.28332 11.1748 5.28003 11.5743V17.2277C5.28742 18.0592 5.96724 18.7275 6.79875 18.7205H9.52131C9.92077 18.7239 10.3052 18.5683 10.5901 18.2882C10.8749 18.0081 11.0368 17.6263 11.04 17.2267V11.5743C11.0368 11.1748 10.8749 10.793 10.5901 10.5129C10.3052 10.2328 9.92077 10.0772 9.52131 10.0805Z"
-                                        stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M9.52131 4.32053H6.79875C5.98396 4.29793 5.3046 4.93907 5.28003 5.75381V6.72725C5.3046 7.54199 5.98396 8.18313 6.79875 8.16053H9.52131C10.3361 8.18313 11.0155 7.54199 11.04 6.72725V5.75381C11.0155 4.93907 10.3361 4.29793 9.52131 4.32053Z"
-                                        stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.4787 12.9606H17.2003C17.5999 12.9642 17.9846 12.8088 18.2696 12.5286C18.5546 12.2484 18.7167 11.8665 18.72 11.4669V5.81437C18.7167 5.41489 18.5548 5.03308 18.27 4.75295C17.9852 4.47281 17.6007 4.31729 17.2012 4.32061H14.4787C14.0792 4.31729 13.6947 4.47281 13.4099 4.75295C13.1251 5.03308 12.9632 5.41489 12.96 5.81437V11.4669C12.9632 11.8663 13.1251 12.2481 13.4099 12.5283C13.6947 12.8084 14.0792 12.9639 14.4787 12.9606Z"
-                                        stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.4787 18.7206H17.2003C18.0154 18.7437 18.6954 18.1024 18.72 17.2873V16.3139C18.6954 15.4991 18.016 14.858 17.2012 14.8806H14.4787C13.6639 14.858 12.9845 15.4991 12.96 16.3139V17.2863C12.984 18.1015 13.6635 18.7431 14.4787 18.7206Z"
-                                        stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                </svg>
+                                <i class="pi pi-objects-column"></i>
                                 <span class="font-medium">Dashboard</span>
                             </a>
                         </li>
-                        <li class="item-active">
-                            <a pRipple
+                        <li [ngClass]="activeEl == 'catalog' ? 'item-active' : ''">
+                            <a pRipple [routerLink]="'/adacity/catalog/home'"
                                 class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M13.01 2.92007L18.91 5.54007C20.61 6.29007 20.61 7.53007 18.91 8.28007L13.01 10.9001C12.34 11.2001 11.24 11.2001 10.57 10.9001L4.67002 8.28007C2.97002 7.53007 2.97002 6.29007 4.67002 5.54007L10.57 2.92007C11.24 2.62007 12.34 2.62007 13.01 2.92007Z"
-                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path
-                                        d="M3 11C3 11.84 3.63 12.81 4.4 13.15L11.19 16.17C11.71 16.4 12.3 16.4 12.81 16.17L19.6 13.15C20.37 12.81 21 11.84 21 11"
-                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path
-                                        d="M3 16C3 16.93 3.55 17.77 4.4 18.15L11.19 21.17C11.71 21.4 12.3 21.4 12.81 21.17L19.6 18.15C20.45 17.77 21 16.93 21 16"
-                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                </svg>
+                                <i class="pi pi-database"></i>
                                 <span class="font-medium">Catalog</span>
                             </a>
                         </li>
-                        <li>
-                            <a pRipple
+                        <li [ngClass]="activeEl == 'active-orders' ? 'item-active' : ''">
+                            <a pRipple [routerLink]="'/adacity/active-orders/home'"
                                 class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M17 4H7C5.89543 4 5 4.89543 5 6V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V6C19 4.89543 18.1046 4 17 4Z"
-                                        stroke="#4D4D4D" stroke-width="1.5" />
-                                    <path d="M9 9H15" stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round" />
-                                    <path d="M9 13H15" stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round" />
-                                    <path d="M9 17H13" stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round" />
-                                </svg>
-
+                               <i class="pi pi-list"></i>
                                 <span class="font-medium">Active Orders</span>
                             </a>
                         </li>
                         <li>
                             <a pRipple
                                 class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M20.5 7V13C20.5 16.7712 20.5 18.6569 19.3284 19.8284C18.1569 21 16.2712 21 12.5 21H11.5C7.72876 21 5.84315 21 4.67157 19.8284C3.5 18.6569 3.5 16.7712 3.5 13V7"
-                                        stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round" />
-                                    <path
-                                        d="M2 5C2 4.05719 2 3.58579 2.29289 3.29289C2.58579 3 3.05719 3 4 3H20C20.9428 3 21.4142 3 21.7071 3.29289C22 3.58579 22 4.05719 22 5C22 5.94281 22 6.41421 21.7071 6.70711C21.4142 7 20.9428 7 20 7H4C3.05719 7 2.58579 7 2.29289 6.70711C2 6.41421 2 5.94281 2 5Z"
-                                        stroke="#4D4D4D" stroke-width="1.5" />
-                                    <path d="M12 7V16M12 16L15 12.6667M12 16L9 12.6667" stroke="#4D4D4D"
-                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
+                                <i class="pi pi-clipboard"></i>
                                 <span class="font-medium">Archive Orders</span>
                             </a>
                         </li>
                     </ul>
                 </div>
-                <div class="mt-auto">
+                <!-- <div class="mt-auto">
                     <hr class="mb-3 mx-3 border-top-1 border-none surface-border" />
                     <a pRipple
                         class="m-3 flex align-items-center cursor-pointer p-3 gap-2 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
@@ -105,7 +48,7 @@
                             shape="circle" />
                         <span class="font-bold">Amy Elsner</span>
                     </a>
-                </div>
+                </div> -->
             </div>
         </ng-template>
     </p-sidebar>

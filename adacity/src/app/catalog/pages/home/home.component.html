@@ -2,12 +2,25 @@
     <app-sidebar></app-sidebar>
     <div class="container content-bag">
         <app-header></app-header>
-
-        <div class="table-container-card w-100 mt-5 pt-3">
+        <div class="table-container-card w-100 mt-2 pt-5">
             <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)" />
+            <div class="w-100 d-flex justify-content-between py-3">
+                <div>
+                    <p-inputGroup>
+                        <input type="text" pInputText placeholder="Keyword" />
+                        <button type="button" pButton icon="pi pi-search"></button>
+                    </p-inputGroup>
+                </div>
+                <div class="d-flex">
+                    <p-button icon="pi pi-sync" severity="secondary" />
+                    <p-button icon="pi pi-filter" label="Filter" severity="secondary" />
+                    <p-button label="Add New" (onClick)="showAddListingDialog()" />
+                </div>
+            </div>
             <div class="mt-2">
                 <p-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }" [paginator]="true" [rows]="10"
-                    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[5, 10, 20]" [showCurrentPageReport]="true"
+                    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[5, 10, 20]"
+                    [showCurrentPageReport]="true"
                     currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
                     (onPage)="pageChange($event)">
                     <ng-template pTemplate="header">
@@ -37,5 +50,117 @@
             </div>
         </div>
         <app-footer></app-footer>
+        <p-dialog header="Add Real Estate Listing" [modal]="true" [(visible)]="isAddListingVisible"
+            [style]="{ width: '70%', 'margin-left':'20rem' }">
+            <div class="row">
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Agent</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Client ID</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Description</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Address</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">City</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">State</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Zip</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Price</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Property Page</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-6 pb-3">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Client</label>
+                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="w-100 flex flex-column">
+                        <label for="username" class="font-semibold mb-2">Marketing Text</label>
+                        <textarea rows="5" pInputTextarea></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4 mb-2">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="upload-image">
+                            <svg width="55" height="55" viewBox="0 0 55 55" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M43.5416 29.7913C42.9338 29.7913 42.3509 30.0328 41.9211 30.4625C41.4914 30.8923 41.2499 31.4752 41.2499 32.083V32.9538L37.8582 29.5621C36.6607 28.374 35.0421 27.7073 33.3551 27.7073C31.6682 27.7073 30.0496 28.374 28.852 29.5621L27.2478 31.1663L21.5645 25.483C20.3502 24.3271 18.7379 23.6824 17.0614 23.6824C15.3849 23.6824 13.7726 24.3271 12.5583 25.483L9.16658 28.8746V16.0413C9.16658 15.4335 9.40803 14.8506 9.8378 14.4209C10.2676 13.9911 10.8505 13.7496 11.4583 13.7496H27.4999C28.1077 13.7496 28.6906 13.5082 29.1204 13.0784C29.5501 12.6487 29.7916 12.0658 29.7916 11.458C29.7916 10.8502 29.5501 10.2673 29.1204 9.83752C28.6906 9.40775 28.1077 9.16631 27.4999 9.16631H11.4583C9.63489 9.16631 7.88621 9.89064 6.59689 11.1799C5.30758 12.4693 4.58325 14.2179 4.58325 16.0413V43.5413C4.58325 45.3647 5.30758 47.1134 6.59689 48.4027C7.88621 49.692 9.63489 50.4163 11.4583 50.4163H38.9582C40.7816 50.4163 42.5303 49.692 43.8196 48.4027C45.1089 47.1134 45.8332 45.3647 45.8332 43.5413V32.083C45.8332 31.4752 45.5918 30.8923 45.162 30.4625C44.7323 30.0328 44.1494 29.7913 43.5416 29.7913ZM11.4583 45.833C10.8505 45.833 10.2676 45.5915 9.8378 45.1618C9.40803 44.732 9.16658 44.1491 9.16658 43.5413V35.3601L15.8124 28.7142C16.1491 28.3934 16.5963 28.2144 17.0614 28.2144C17.5264 28.2144 17.9737 28.3934 18.3103 28.7142L25.5749 35.9788L35.4291 45.833H11.4583ZM41.2499 43.5413C41.2466 43.98 41.102 44.4059 40.8374 44.7559L30.502 34.3746L32.1062 32.7705C32.2705 32.6028 32.4666 32.4696 32.683 32.3786C32.8994 32.2877 33.1318 32.2408 33.3666 32.2408C33.6013 32.2408 33.8337 32.2877 34.0502 32.3786C34.2666 32.4696 34.4627 32.6028 34.627 32.7705L41.2499 39.4392V43.5413ZM52.0437 9.83089L45.1687 2.95589C44.9507 2.74726 44.6937 2.58371 44.4124 2.47464C43.8545 2.24543 43.2287 2.24543 42.6707 2.47464C42.3894 2.58371 42.1324 2.74726 41.9145 2.95589L35.0395 9.83089C34.8258 10.0446 34.6563 10.2982 34.5407 10.5774C34.4251 10.8566 34.3655 11.1558 34.3655 11.458C34.3655 12.0682 34.608 12.6535 35.0395 13.0851C35.471 13.5166 36.0563 13.759 36.6666 13.759C37.2769 13.759 37.8621 13.5166 38.2937 13.0851L41.2499 10.1059V22.9163C41.2499 23.5241 41.4914 24.107 41.9211 24.5368C42.3509 24.9665 42.9338 25.208 43.5416 25.208C44.1494 25.208 44.7323 24.9665 45.162 24.5368C45.5918 24.107 45.8332 23.5241 45.8332 22.9163V10.1059L48.7895 13.0851C49.0025 13.2999 49.256 13.4703 49.5353 13.5867C49.8145 13.703 50.1141 13.7629 50.4166 13.7629C50.7191 13.7629 51.0186 13.703 51.2979 13.5867C51.5772 13.4703 51.8306 13.2999 52.0437 13.0851C52.2585 12.872 52.4289 12.6186 52.5453 12.3393C52.6616 12.06 52.7215 11.7605 52.7215 11.458C52.7215 11.1554 52.6616 10.8559 52.5453 10.5767C52.4289 10.2974 52.2585 10.0439 52.0437 9.83089Z"
+                                    fill="#E04E08" />
+                            </svg>
+
+                            <p>Upload image as horizontal</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="upload-image">
+                            <svg width="55" height="55" viewBox="0 0 55 55" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M43.5416 29.7913C42.9338 29.7913 42.3509 30.0328 41.9211 30.4625C41.4914 30.8923 41.2499 31.4752 41.2499 32.083V32.9538L37.8582 29.5621C36.6607 28.374 35.0421 27.7073 33.3551 27.7073C31.6682 27.7073 30.0496 28.374 28.852 29.5621L27.2478 31.1663L21.5645 25.483C20.3502 24.3271 18.7379 23.6824 17.0614 23.6824C15.3849 23.6824 13.7726 24.3271 12.5583 25.483L9.16658 28.8746V16.0413C9.16658 15.4335 9.40803 14.8506 9.8378 14.4209C10.2676 13.9911 10.8505 13.7496 11.4583 13.7496H27.4999C28.1077 13.7496 28.6906 13.5082 29.1204 13.0784C29.5501 12.6487 29.7916 12.0658 29.7916 11.458C29.7916 10.8502 29.5501 10.2673 29.1204 9.83752C28.6906 9.40775 28.1077 9.16631 27.4999 9.16631H11.4583C9.63489 9.16631 7.88621 9.89064 6.59689 11.1799C5.30758 12.4693 4.58325 14.2179 4.58325 16.0413V43.5413C4.58325 45.3647 5.30758 47.1134 6.59689 48.4027C7.88621 49.692 9.63489 50.4163 11.4583 50.4163H38.9582C40.7816 50.4163 42.5303 49.692 43.8196 48.4027C45.1089 47.1134 45.8332 45.3647 45.8332 43.5413V32.083C45.8332 31.4752 45.5918 30.8923 45.162 30.4625C44.7323 30.0328 44.1494 29.7913 43.5416 29.7913ZM11.4583 45.833C10.8505 45.833 10.2676 45.5915 9.8378 45.1618C9.40803 44.732 9.16658 44.1491 9.16658 43.5413V35.3601L15.8124 28.7142C16.1491 28.3934 16.5963 28.2144 17.0614 28.2144C17.5264 28.2144 17.9737 28.3934 18.3103 28.7142L25.5749 35.9788L35.4291 45.833H11.4583ZM41.2499 43.5413C41.2466 43.98 41.102 44.4059 40.8374 44.7559L30.502 34.3746L32.1062 32.7705C32.2705 32.6028 32.4666 32.4696 32.683 32.3786C32.8994 32.2877 33.1318 32.2408 33.3666 32.2408C33.6013 32.2408 33.8337 32.2877 34.0502 32.3786C34.2666 32.4696 34.4627 32.6028 34.627 32.7705L41.2499 39.4392V43.5413ZM52.0437 9.83089L45.1687 2.95589C44.9507 2.74726 44.6937 2.58371 44.4124 2.47464C43.8545 2.24543 43.2287 2.24543 42.6707 2.47464C42.3894 2.58371 42.1324 2.74726 41.9145 2.95589L35.0395 9.83089C34.8258 10.0446 34.6563 10.2982 34.5407 10.5774C34.4251 10.8566 34.3655 11.1558 34.3655 11.458C34.3655 12.0682 34.608 12.6535 35.0395 13.0851C35.471 13.5166 36.0563 13.759 36.6666 13.759C37.2769 13.759 37.8621 13.5166 38.2937 13.0851L41.2499 10.1059V22.9163C41.2499 23.5241 41.4914 24.107 41.9211 24.5368C42.3509 24.9665 42.9338 25.208 43.5416 25.208C44.1494 25.208 44.7323 24.9665 45.162 24.5368C45.5918 24.107 45.8332 23.5241 45.8332 22.9163V10.1059L48.7895 13.0851C49.0025 13.2999 49.256 13.4703 49.5353 13.5867C49.8145 13.703 50.1141 13.7629 50.4166 13.7629C50.7191 13.7629 51.0186 13.703 51.2979 13.5867C51.5772 13.4703 51.8306 13.2999 52.0437 13.0851C52.2585 12.872 52.4289 12.6186 52.5453 12.3393C52.6616 12.06 52.7215 11.7605 52.7215 11.458C52.7215 11.1554 52.6616 10.8559 52.5453 10.5767C52.4289 10.2974 52.2585 10.0439 52.0437 9.83089Z"
+                                    fill="#E04E08" />
+                            </svg>
+
+                            <p>Upload image as vertical</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-content-end gap-2">
+                <p-button label="Cancel" [outlined]="true" severity="secondary" (onClick)="isAddListingVisible = false" />
+                <p-button label="Save" (onClick)="isAddListingVisible = false" />
+            </div>
+        </p-dialog>
+
+        <p-dialog header="Add Easy Order" [modal]="true" [(visible)]="isAddEasyOrderVisible"
+            [style]="{ width: '60%', 'margin-left':'20rem' }">
+            
+            <div class="flex justify-content-end gap-2">
+                <p-button label="Cancel" [outlined]="true" severity="secondary" (onClick)="isAddEasyOrderVisible = false" />
+                <p-button label="Save" (onClick)="isAddEasyOrderVisible = false" />
+            </div>
+        </p-dialog>
     </div>
 </div>

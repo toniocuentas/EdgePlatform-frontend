@@ -10,6 +10,8 @@ export class HomeComponent implements OnInit {
   items: MenuItem[] | undefined;
   activeItem: MenuItem | undefined;
   products: any;
+  isAddListingVisible: boolean = false;
+  isAddEasyOrderVisible: boolean = true;
   ngOnInit() {
     this.items = [
       { label: 'Real Estate Listing', icon: '' },
@@ -72,7 +74,14 @@ export class HomeComponent implements OnInit {
     this.activeItem = event;
   }
 
-  pageChange(event:any) {
-    
+  pageChange(event: any) {
+
+  }
+
+  showAddListingDialog() {
+    this.isAddListingVisible = true;
+  }
+  showAddEasyOrderDialog() {
+    this.isAddEasyOrderVisible = true;
   }
 }

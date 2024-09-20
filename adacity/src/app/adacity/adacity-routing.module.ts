@@ -5,6 +5,10 @@ const routes: Routes = [
     {
         path: 'catalog',
         loadChildren: () => import('../catalog/catalog.module').then(m => m.CatalogModule)
+    },
+    {
+        path: 'active-orders',
+        loadChildren: () => import('../active-orders/active-orders.module').then(m => m.ActiveOrdersModule)
     }
 ];
 

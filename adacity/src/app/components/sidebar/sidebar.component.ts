@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Sidebar } from 'primeng/sidebar';
 
 @Component({
@@ -8,7 +8,7 @@ import { Sidebar } from 'primeng/sidebar';
 })
 export class SidebarComponent implements OnInit{
   @ViewChild('sidebarRef') sidebarRef!: Sidebar;
-
+  @Input() activeEl:string = 'catalog';
   ngOnInit(): void {
     // this.sidebarRef.showCloseIcon = false;
     this.sidebarRef.initialized = true;
