@@ -1,0 +1,38 @@
+::ng-deep{
+    .header-icons-container{
+        & .p-inputgroup {
+            & .p-inputtext,.p-inputgroup-addon{
+                background-color: transparent !important;
+                padding: 0.25rem 1rem;
+            }
+        }
+    }
+    .profile-menu{
+        & .p-inputtext{
+            background-color:transparent !important;
+            padding: 3px;
+        }
+        & .p-dropdown-trigger{
+            padding-left: 5px;
+            background-color: transparent;
+        }
+        & .p-dropdown-items{
+            padding: 0;
+            margin: 0;
+        }
+        // & .p-dropdown{
+        //     border:none !important;
+        //     box-shadow: none !important;
+        // }
+        // & .p-dropdown:not(.p-disabled).p-focus {
+        //     box-shadow: none !important;
+        //     border: none !important;
+        // }
+    }
+    .p-dropdown{
+        border:none !important;
+        outline: none;
+        box-shadow: none !important;
+        background-color: transparent;
+    }
+}

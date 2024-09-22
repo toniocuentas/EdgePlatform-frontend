@@ -1,0 +1,64 @@
+.main-bg {
+    background-color: $main-bg-light;
+}
+
+
+
+.custom-btn {
+    background-color: $orange-color;
+    color: $white-color;
+    &:hover {
+        background-color: $orange-color-dark;
+    }
+}
+
+.grid-menu {
+    background-color: $white-color;
+    box-shadow: 1px 1px 1px 1px $shadow-light;
+}
+
+.checked {
+    background-color: $icon-card-bg-light;
+}
+
+.p-toolbar-group-center {
+    input {
+        box-shadow: 0px 0px 4px 2px $shadow-light;
+        &::placeholder {
+            color: $placeholder-color-light;
+        }
+    }
+}
+.search-icon {
+    color: $icon-color;
+}
+.tab-container {
+    & .tabs {
+        & .tab {
+            background-color: transparent;
+        }
+        & .tab.active {
+            background-color: $white-color;
+        }
+    }
+}
+
+.icon-box {
+    &:hover {
+        background: $white-color;
+        box-shadow: 1px 1px 4px 1px $shadow-light;
+    }
+}
+
+.icon-container {
+    span {
+        color: $black-color;
+    }
+}
+.icon {
+    background-color: $icon-bg-light;
+}
+
+.text-decoration-none {
+    color: $black-color;
+}

@@ -1,0 +1,22 @@
+
+.grid-menu {
+    color: $white-color;
+    background-color: $black-color;
+    box-shadow: 1px 1px 1px 1px $shadow-light;
+
+    & .icon-card {
+        background-color: $white-color;
+    }
+}
+
+.tab-container {
+    & .tabs {
+        & .tab {
+            background-color: $white-color;
+        }
+
+        & .tab.active {
+            background-color: $white-color;
+        }
+    }
+}

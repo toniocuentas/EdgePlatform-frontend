@@ -1,0 +1,21 @@
+::ng-deep{
+    .p-sidebar{
+        position: relative;
+        height: 100vh !important;
+        & li{
+            & i{
+                margin-right: 10px;
+            }
+        }
+        & .item-active{
+            background-color: #EAA17E;
+            border-radius: 14px;
+            & span{
+                color: #fff;
+            }
+            & i{
+                color: #fff;
+            }
+        }
+    }
+}

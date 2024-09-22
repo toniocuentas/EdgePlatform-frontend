@@ -40,3 +40,10 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+/.vs
+/adacity/node_modules
+/adacity/.angular
+/ce-auth-client/node_modules
+/ce-auth-client/.angular
+/ce-host-shell/node_modules
+/ce-host-shell/.angular
