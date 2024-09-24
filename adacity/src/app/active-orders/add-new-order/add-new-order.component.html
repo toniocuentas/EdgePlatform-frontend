@@ -1,0 +1,339 @@
+<div class="container-fluid main-container d-flex ps-0">
+    <app-sidebar [activeEl]="'active-orders'"></app-sidebar>
+    <div class="container content-bag">
+        <app-header [title]="'Orders'"></app-header>
+        <div class="container card m-4 pt-4">
+            <div class="d-flex w-100 mb-4">
+                <div class="mx-2">
+                    <i class="pi pi-chevron-left"></i>
+                </div>
+                <div style="width: 95%;">
+                    <div class="d-flex w-100 justify-content-start">
+                        <h5 class="fw-bold">Add New Order</h5>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label for="">Category</label>
+                                <p-dropdown [options]="categoriesList" optionLabel="name"
+                                    placeholder="Select Category" />
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="flex flex-column gap-2">
+                                <label for="">Item</label>
+                                <p-dropdown [options]="itemsList" optionLabel="name" placeholder="Select Item" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-column gap-2">
+                        <label>Platforms</label>
+                        <p-chips [(ngModel)]="platformsList" />
+                    </div>
+
+                    <div class="w-100 primary-tabs">
+                        <p-tabMenu [model]="platformList" [activeItem]="activePlatformItem" />
+                    </div>
+                    <div class="container">
+                        <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="flex flex-column gap-2">
+                                        <label for="" class="mb-2">Ad Name</label>
+                                        <input pInputText />
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="flex flex-column gap-2">
+                                        <label for="" class="mb-2">Price</label>
+                                        <input pInputText />
+                                    </div>
+                                    <div class="d-flex justify-content-evenly pale-yellow mt-2 py-1 pt-4">
+                                        <small>Approximated Clicks: 600</small>
+                                        <small>|</small>
+                                        <small>Views: 300</small>
+                                        <small>|</small>
+                                        <small>Impressions: 5,000</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="flex flex-column gap-2">
+                                        <label for="" class="mb-2">Date Range</label>
+                                        <p-calendar [iconDisplay]="'input'" [showIcon]="true" selectionMode="range" />
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="flex flex-column gap-2">
+                                        <label for="" class="mb-2">Target URL</label>
+                                        <input pInputText />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-100">
+                                <div class="flex flex-column">
+                                    <label for="" class="mb-2">Ad Copy</label>
+                                    <input pInputText />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="container mt-4">
+                        <div class="d-flex flex-wrap justify-content-between small-tabs">
+                            <p-tabMenu [model]="imagesTabList" [activeItem]="activeImageTabList" />
+                            <small>Ad Copy - 96 of 120 recommended characters.</small>
+                        </div>
+
+                        <div class="d-flex justify-content-between w-100">
+                            <div class="d-flex">
+                                <h5 class="fw-bold mb-0">Media</h5>
+                                <div class="d-flex ms-3">
+                                    <div class="flex align-items-center">
+                                        <p-radioButton name="horizontal" inputId="ingredient2" [ngModel]="'checked'"/>
+                                        <label for="horizontal" class="ml-2">
+                                            Horizontal
+                                        </label>
+                                    </div>
+                                    <div class="flex align-items-center ms-2">
+                                        <p-radioButton name="vertical" inputId="ingredient2" [ngModel]="'checked'"/>
+                                        <label for="vertical" class="ml-2">
+                                            Vertical
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <i class="pi pi-pencil text-primary cursor" (click)="showEditImageDialog()"></i>
+                        </div>
+                        <div class="d-flex w-100 flex-wrap images-list mt-4">
+                            <img src="assets/house.png" alt="">
+                            <img src="assets/house.png" alt="">
+                            <img src="assets/house.png" alt="">
+                            <img src="assets/house.png" alt="">
+                        </div>
+                        <div class="w-100 mt-4 video-container">
+                            <img src="assets/order-main.png" alt="">
+                        </div>
+                    </div>
+                    <div class="flex justify-content-end gap-2 mb-3 mt-4">
+                        <p-button label="Cancel" [outlined]="true" severity="secondary" />
+                        <p-button label="Save" [outlined]="true" />
+                        <p-button label="Review" />
+                    </div>
+                </div>
+            </div>
+            <app-footer></app-footer>
+            <p-dialog header="Select Ad Template" [draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
+                [style]="{ width: '50%', 'margin-left':'16rem' }">
+                <div class="flex flex-column gap-2">
+                    <p-dropdown [options]="adTemplateList" optionLabel="name" placeholder="Select Ad Template" />
+                </div>
+                <div class="w-100 my-3">
+                    <span class="fw-bold">Desription</span>
+                    <span>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iusto beatae dolore voluptates
+                        explicabo nesciunt, odio fugiat expedita voluptas praesentium, magnam maiores quam voluptatibus,
+                        illo id quae doloremque ipsum? Nulla.
+                    </span>
+                </div>
+                <img src="assets/order-main.png" alt="img" class="w-100">
+                <div class="pale-yellow p-1 my-3 w-100 d-flex align-items-center justify-content-evenly">
+                    <span>Approximate Total Clicks: 200</span>
+                    <span>|</span>
+                    <span>Total Views: 20</span>
+                    <span>|</span>
+                    <span>Total Impressions: 1,000</span>
+                </div>
+                <div class="w-100 d-flex align-items-center px-4 py-3 disclaimer-container">
+                    <i class="pi pi-info-circle"></i>
+                    <span class="ms-3">
+                        These are approximations and not a guarantee.
+                    </span>
+                </div>
+                <div class="w-100 py-3">
+                    <p-checkbox label="I Understand the disclaimer." name="pizza" value="Mushroom" />
+                </div>
+                <div class="w-100 py-3">
+                    <p-button [label]="'Add'" class="w-100"/>
+                </div>
+            </p-dialog>
+
+            <p-dialog header="Edit Images" [draggable]="false" [modal]="true" [(visible)]="isImageEdit"
+                [style]="{ width: '70%', 'margin-left':'16rem' }">
+                <div class="card border-none flex justify-content-center">
+                    <p-stepper [(activeStep)]="stepActive">
+                        <p-stepperPanel>
+                            <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                                <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                                    <div class="d-flex align-items-center">
+                                        <i class="pi pi-check-circle" [ngClass]="{'text-primary': index <= stepActive, 'text-secondary': index > stepActive}"></i> 
+                                        <span class="fw-bold ms-2" [ngClass]="{'text-primary': index <= stepActive, 'text-secondary': index > stepActive}">Images</span>
+                                    </div>
+                                    <small class="text-secondary">Select 6 Images and create video.</small>
+                                </button>
+                            </ng-template>
+                            <ng-template pTemplate="content" let-nextCallback="nextCallback">
+                                <div class="d-flex my-2">
+                                    <div class="flex align-items-center">
+                                        <p-radioButton name="horizontal" inputId="ingredient2" [ngModel]="'checked'"/>
+                                        <label for="horizontal" class="ml-2">
+                                            Horizontal
+                                        </label>
+                                    </div>
+                                    <div class="flex align-items-center ms-2">
+                                        <p-radioButton name="vertical" inputId="ingredient2" [ngModel]="'checked'"/>
+                                        <label for="vertical" class="ml-2">
+                                            Vertical
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="flex flex-column gap-2 w-100">
+                                    <div class="d-flex images-container flex-wrap w-100">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                    </div>
+                                </div>
+                                <div class="flex pt-4 justify-content-end">
+                                    <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                                </div>
+                            </ng-template>
+                        </p-stepperPanel>
+                        <p-stepperPanel>
+                            <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                                <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                                    <div class="d-flex align-items-center">
+                                        <i class="pi pi-check-circle" [ngClass]="{'text-primary': index <= stepActive, 'text-secondary': index > stepActive}"></i> 
+                                        <span class="fw-bold ms-2" [ngClass]="{'text-primary': index <= stepActive, 'text-secondary': index > stepActive}">Render Video</span>
+                                    </div>
+                                    <small class="text-secondary">Video is Being Created.</small>
+                                </button>
+                            </ng-template>
+                            <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+                                <div class="flex flex-column gap-2">
+                                    <div class="d-flex w-100 flex-wrap image-row">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                        <img src="assets/house.png" alt="">
+                                    </div>
+                                    <div class="container">
+                                        <img src="assets/order-main.png" alt="">
+                                    </div>
+                                    <h5 class="fw-bold mt-5">Edit Real Estate Listing</h5>
+                                    <div class="row mt-2">
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Agent</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Client ID</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Description</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Address</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">City</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">State</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Zip</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Price</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Property Page</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Client</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 pt-3">
+                                            <div class="flex flex-column gap-2">
+                                                <label for="">Marketing Text</label>
+                                                <input type="text" pInputText />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex pt-4 justify-content-between">
+                                    <p-button (click)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                                    <p-button (click)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                                </div>
+                            </ng-template>
+                        </p-stepperPanel>
+                        <p-stepperPanel>
+                            <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                                <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                                    <div class="d-flex align-items-center">
+                                        <i class="pi pi-check-circle" [ngClass]="{'text-primary': index <= stepActive, 'text-secondary': index > stepActive}"></i> 
+                                        <span class="fw-bold ms-2" [ngClass]="{'text-primary': index <= stepActive, 'text-secondary': index > stepActive}">Finished</span>
+                                    </div>
+                                    <small class="text-secondary">Submit Video.</small>
+                                </button>
+                            </ng-template>
+                            <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+                                    <div class="container">
+                                        <img src="assets/order-main.png" alt="">
+                                    </div>
+                                <div class="flex pt-4 justify-content-start">
+                                    <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                                </div>
+                            </ng-template>
+                        </p-stepperPanel>
+                        
+                    </p-stepper>
+                </div>
+            </p-dialog>
+
+
+        </div>
+    </div>

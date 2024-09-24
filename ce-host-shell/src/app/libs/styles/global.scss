@@ -1,13 +1,15 @@
-a{
+a {
     text-decoration: none;
 }
-.table-container-card{
+
+.table-container-card {
     border-radius: 20px;
     padding: 1rem;
     border: none;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
     background-color: $white-color;
 }
+
 .custom-btn {
     width: 130px;
     height: 40px;
@@ -201,4 +203,72 @@ a{
 
 .text-primary {
     color: $orange-color !important;
+}
+
+.pale-yellow {
+    background-color: #F8EBA4;
+    color: #847213;
+}
+
+.pale-green {
+    background-color: #CBE8A7;
+    color: #5B8229;
+}
+
+.disclaimer-container {
+    background-color: #EBF1F8;
+    color: #008BF5;
+    border: 1px solid #008BF5;
+    border-radius: 6px;
+}
+.w-100{
+    & .p-button {
+        width: 100%;
+    }
+}
+.p-button {
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    margin-left: 3px;
+    margin-right: 3px;
+    background-color: #E04E08;
+    padding: 0.5rem 1.25rem;
+
+    &.p-button-icon-only {
+        padding: 0.5rem;
+    }
+
+    &.p-button-secondary {
+        background-color: #d9d9d9;
+        color: #000;
+    }
+
+    &.p-button-outlined {
+        background-color: transparent !important;
+        color: #E04E08;
+        border: 1px solid #E04E08;
+    }
+}
+.p-dialog-header-icon{
+    background-color: transparent !important;
+}
+.badge {
+    padding: 12px 20px;
+}
+
+.badge.bg-danger {
+    background-color: #dc354533 !important;
+    color: #dc3545;
+}
+
+.badge.bg-warning {
+    background-color: #FEDECD !important;
+    color: #EA6E39;
+}
+.p-calendar{
+    width: 100%;
+}
+.p-sidebar-left {
+    width: 16rem;
 }

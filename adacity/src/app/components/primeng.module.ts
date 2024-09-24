@@ -33,8 +33,12 @@ import { SidebarModule } from 'primeng/sidebar';
 import { RippleModule } from 'primeng/ripple';
 import { StyleClassModule } from 'primeng/styleclass';
 import { TableModule } from 'primeng/table';
-
-
+import { ChipModule } from 'primeng/chip';
+import { TooltipModule } from 'primeng/tooltip';
+import { ChipsModule } from 'primeng/chips';
+import { RadioButtonModule } from 'primeng/radiobutton';
+import { StepperModule } from 'primeng/stepper';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 const modules = [
@@ -71,13 +75,20 @@ const modules = [
   InputOtpModule,
   StyleClassModule,
   RippleModule,
-  SidebarModule
+  SidebarModule,
+  ChipModule,
+  ChipsModule,
+  TooltipModule,
+  StepperModule,
+  RadioButtonModule
 ];
 
 @NgModule({
   declarations: [],
   imports: [
-    CommonModule
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule
   ],
   exports: [...modules]
 })

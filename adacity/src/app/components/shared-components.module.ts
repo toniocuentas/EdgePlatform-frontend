@@ -4,22 +4,28 @@ import { PrimengModule } from './primeng.module';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
+import { OrdersTableComponent } from './orders-table/orders-table.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 const exports = [
   SidebarComponent,
   HeaderComponent,
-  FooterComponent
+  FooterComponent,
+  OrdersTableComponent
 ];
 
 @NgModule({
   declarations: [
     SidebarComponent,
     HeaderComponent,
-    FooterComponent
+    FooterComponent,
+    OrdersTableComponent
   ],
   imports: [
     CommonModule,
-    PrimengModule
+    PrimengModule,
+    FormsModule,
+    ReactiveFormsModule
   ],
   exports: [...exports]
 })

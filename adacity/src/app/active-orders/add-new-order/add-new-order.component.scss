@@ -1,0 +1,159 @@
+::ng-deep {
+    .p-dropdown {
+        width: 100%;
+        background-color: #F3F6F9;
+
+        & .p-dropdown-label {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        & .p-dropdown-trigger {
+            background: #F3F6F9;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        ol,
+        ul {
+            padding-left: 0;
+        }
+    }
+
+    .p-chips {
+        width: 100%;
+
+        .p-chips-multiple-container {
+            width: 100%;
+        }
+    }
+
+    .p-tabmenu-nav {
+        padding-left: 0rem;
+
+        & .p-tabmenuitem {
+            &.p-highlight {
+                & .p-menuitem-text {
+                    color: #000;
+                }
+
+                & .p-menuitem-link {
+                    border-bottom: 4px solid #E04E08;
+                    padding: 5px 0.75rem 2px 0.75rem;
+                }
+            }
+
+            & .p-menuitem-text {
+                color: #c9c9c9;
+            }
+        }
+    }
+
+    .primary-tabs .p-tabmenu-nav {
+        & .p-tabmenuitem {
+            &.p-highlight {
+                & .p-menuitem-link {
+                    background-color: #E04E08 !important;
+                    padding-top: 0.5rem;
+                    padding-bottom: 0.5rem;
+                }
+            }
+
+            & .p-menuitem-text {
+                color: #fff !important;
+            }
+        }
+    }
+    .p-stepper .p-stepper-header:has(~ .p-highlight) .p-stepper-separator {
+        background-color: #f74052;
+    }
+}
+
+.small-tabs {
+    ::ng-deep {
+        .p-tabmenu-nav {
+            padding-left: 0rem;
+
+            & .p-tabmenuitem {
+                & .p-menuitem-link {
+                    padding: 8px 5px;
+                    font-size: 9pt;
+                    color: #2AC76B;
+
+                    & .p-menuitem-text {
+                        color: #2AC76B;
+                    }
+                }
+
+                &.p-highlight {
+                    & .p-menuitem-link {
+                        border-color: #2AC76B;
+                    }
+                }
+            }
+            li{
+                &:nth-last-child(2){
+                    & .p-menuitem-link {
+                        padding: 8px 5px;
+                        font-size: 9pt;
+                        color: #DB1A1A;
+    
+                        & .p-menuitem-text {
+                            color: #DB1A1A;
+                        }
+                    }
+    
+                    &.p-highlight {
+                        & .p-menuitem-link {
+                            border-color: #DB1A1A;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .small, small {
+        font-size: 0.5rem;
+    }
+}
+
+.main-container {
+    background-color: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.content-bag {
+    height: auto;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.images-list {
+    & img {
+        width: 180px;
+        height: 100px;
+        margin-right: 15px;
+    }
+}
+
+.video-container {
+    & img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+}
+.images-container img{
+    height: 130px;
+    width: 200px;
+}
+.image-row img{
+    height: 70px;
+    width: 130px;
+}
+.border-none{
+    &:focus-visible{
+        outline: none !important;
+    }
+}

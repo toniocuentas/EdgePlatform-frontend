@@ -6,14 +6,15 @@ import { Sidebar } from 'primeng/sidebar';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
-export class SidebarComponent implements OnInit{
+export class SidebarComponent implements OnInit {
   @ViewChild('sidebarRef') sidebarRef!: Sidebar;
-  @Input() activeEl:string = 'catalog';
+  @Input() activeEl: string = 'catalog';
   ngOnInit(): void {
     // this.sidebarRef.showCloseIcon = false;
-    this.sidebarRef.initialized = true;
+    if (this.sidebarRef != null)
+      this.sidebarRef.initialized = true;
   }
-  closeCallback(e:any): void {
-      this.sidebarRef.close(e);
+  closeCallback(e: any): void {
+    this.sidebarRef.close(e);
   }
 }

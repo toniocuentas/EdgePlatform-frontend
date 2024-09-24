@@ -1,0 +1,55 @@
+::ng-deep {
+    .p-datatable-tbody {
+        & tr {
+            border-bottom: 1px dashed #c9c9c9;
+        }
+    }
+    .p-paginator {
+        .p-paginator-rpp-options {
+            & .p-inputtext {
+                background-color: #E04E08 !important;
+                color: #fff !important;
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            & .p-dropdown-trigger {
+                background-color: #E04E08 !important;
+                color: #fff !important;
+                padding: 0.25rem 0.5rem !important;
+            }
+        }
+
+        & .p-dropdown {
+            height: 2.25rem;
+        }
+
+        & .p-dropdown-label {
+            padding: 0.25rem 0.5rem !important;
+        }
+
+        & .p-paginator-element.p-link.p-highlight {
+            background-color: #E04E08;
+            color: #fff;
+            border-radius: 10px;
+            height: 2.25rem;
+            min-width: 2.25rem;
+        }
+    }
+
+    .p-datatable {
+        & .p-paginator-bottom {
+            justify-content: space-between;
+
+            span+button,
+            button+span,
+            span+button {
+                margin-left: 10px;
+            }
+
+            button:first-of-type {
+                margin-left: auto;
+            }
+        }
+    }
+}

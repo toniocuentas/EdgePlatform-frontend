@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdacityRoutingModule } from './adacity-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 
@@ -8,7 +9,9 @@ import { AdacityRoutingModule } from './adacity-routing.module';
   declarations: [],
   imports: [
     CommonModule,
-    AdacityRoutingModule
+    AdacityRoutingModule,
+    FormsModule,
+    ReactiveFormsModule
   ]
 })
 export class AdacityModule { }

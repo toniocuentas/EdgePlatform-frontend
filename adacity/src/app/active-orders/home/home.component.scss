@@ -45,7 +45,7 @@ body::-webkit-scrollbar,
         border-radius: 6px;
         border: none;
         outline: none;
-        margin-left: 3px;
+        margin-left: 0px;
         margin-right: 3px;
         background-color: #E04E08; 
         padding: 0.5rem 1.25rem;
@@ -57,7 +57,6 @@ body::-webkit-scrollbar,
           color:#000; 
         }
     }
-
     .p-tabmenu-nav {
         padding-left: 0rem;
 
@@ -135,6 +134,57 @@ body::-webkit-scrollbar,
             button:first-of-type {
                 margin-left: auto;
             }
+        }
+    }
+}
+.icons-small{
+    height: 25px;
+    width: 25px;
+}
+.upload-image{
+    width: 100%;
+    background-color: #fbcbb4;
+    border: 1px dashed #EAA17E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 1rem;
+    & p{
+        margin-top: 1rem;
+        text-align: center;
+    }
+}
+.card{
+    border: 1px solid;
+    border-radius: 12px;
+    height: 220px;
+    width: 200px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    &.card-success{
+        border-color: #00CC99;
+        background-color: #E6FAF5;
+        & p{
+            color: #00CC99;
+        }
+    }
+    &.card-warning{
+        border-color: #F2C94C;
+        background-color: #FDF8E8;
+        & p{
+            color: #F2C94C;
+        }
+    }
+    &.card-purple{
+        border-color: #E358E3;
+        background-color: #FAE6FA;
+        & p{
+            color: #E358E3;
         }
     }
 }

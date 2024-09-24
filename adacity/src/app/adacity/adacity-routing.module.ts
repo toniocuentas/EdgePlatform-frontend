@@ -9,7 +9,11 @@ const routes: Routes = [
     {
         path: 'active-orders',
         loadChildren: () => import('../active-orders/active-orders.module').then(m => m.ActiveOrdersModule)
-    }
+    },
+    {
+        path: 'archive-orders',
+        loadChildren: () => import('../archive-orders/archive-orders.module').then(m => m.ArchiveOrdersModule)
+    },
 ];
 
 @NgModule({

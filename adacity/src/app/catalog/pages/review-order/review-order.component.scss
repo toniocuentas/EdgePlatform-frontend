@@ -1,0 +1,33 @@
+.main-container {
+    background-color: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.content-bag {
+    height: auto;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+::ng-deep{
+    .p-tabmenu-nav {
+        padding-left: 0rem;
+
+        & .p-tabmenuitem {
+            &.p-highlight {
+                & .p-menuitem-text {
+                    color: #000;
+                }
+
+                & .p-menuitem-link {
+                    border-bottom: 4px solid #E04E08;
+                    padding: 5px 0.75rem 2px 0.75rem;
+                }
+            }
+
+            & .p-menuitem-text {
+                color: #c9c9c9;
+            }
+        }
+    }
+}
