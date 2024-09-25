@@ -14,6 +14,10 @@ const routes: Routes = [
         path: 'archive-orders',
         loadChildren: () => import('../archive-orders/archive-orders.module').then(m => m.ArchiveOrdersModule)
     },
+    {
+        path: 'profile',
+        loadChildren: () => import('../profile/profile.module').then(m => m.ProfileModule)
+    },
 ];
 
 @NgModule({

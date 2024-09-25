@@ -16,7 +16,8 @@
                 </div>
             </div>
             <div class="mt-2">
-                <app-orders-table [data]="products" [showSelectAll]="false" [columns]="tableColumns"
+                <app-orders-table [data]="products" [showSelectAll]="false" [columns]="tableColumns" [showActions]="true"
+                [showEyeIcon]="true" [showMaximizeIcon]="true" [showMenuIcon]="true"
                 (clickRow)="onSelectRow($event)" [rows]="10"></app-orders-table>
             </div>
         </div>

@@ -22,7 +22,8 @@
                 </defs>
             </svg>
             <p-dropdown [styleClass]="'profile-menu'"
-            [options]="[{name:'M.A. Bell', code:'Bell'}]" 
+            [options]="profileMenu" 
+            (onChange)="onChangeMenu($event)"
             optionLabel="name" 
             placeholder="M.A. Bell" />
         </div>

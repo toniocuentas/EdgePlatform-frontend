@@ -16,8 +16,8 @@ export class AddNewOrderComponent implements OnInit {
   activeImageTabList: any;
   platformList: any = [];
   activePlatformItem: any;
-  isSelectAdMenu:boolean = false;
-  isImageEdit:boolean = true;
+  isSelectAdMenu:boolean = true;
+  isImageEdit:boolean = false;
   stepActive:number = 0;
   constructor() {
     this.adList = [{ label: 'Ad-1', icon: '' }, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }];

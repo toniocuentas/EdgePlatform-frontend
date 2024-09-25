@@ -13,6 +13,12 @@ export class OrdersTableComponent {
   @Input() rowsPerPageOptions: Array<number> = [5, 10, 20];
   @Input() columns: any[] = [];
   @Input() showSelectAll: boolean = false;
+  @Input() showActions: boolean = false;
+  @Input() showEditIcon: boolean = false;
+  @Input() showAddIcon: boolean = false;
+  @Input() showEyeIcon: boolean = false;
+  @Input() showMaximizeIcon: boolean = false;
+  @Input() showMenuIcon: boolean = false;
   @Output() clickRow: EventEmitter<boolean> = new EventEmitter();
   constructor(private _router:Router) { }
   pageChange(event: any) {
