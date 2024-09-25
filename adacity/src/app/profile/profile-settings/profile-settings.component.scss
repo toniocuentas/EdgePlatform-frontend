@@ -1,0 +1,44 @@
+::ng-deep.p-tabmenu-nav {
+    padding-left: 0rem;
+
+    & .p-tabmenuitem {
+        &.p-highlight {
+            & .p-menuitem-text {
+                color: #000;
+            }
+
+            & .p-menuitem-link {
+                border-bottom: 4px solid #E04E08;
+            }
+        }
+
+        & .p-menuitem-text {
+            color: #c9c9c9;
+        }
+    }
+}
+
+::ng-deep {
+
+    .p-inputswitch .p-inputswitch-slider {
+        background: #ffffff;
+        border    : 2px solid #99A1B7;
+        width     : 52px;
+    }
+
+    .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+        background  : #ffffff;
+        border-color: #E04E08;
+    }
+
+    .p-inputswitch .p-inputswitch-slider:before {
+        background: #99A1B7;
+    }
+
+    .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider:before {
+        background: #E04E08;
+    }
+}
+.p-heading{
+    font-weight: 600;
+}

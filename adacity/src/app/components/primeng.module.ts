@@ -39,7 +39,7 @@ import { ChipsModule } from 'primeng/chips';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { StepperModule } from 'primeng/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
+import { InputSwitchModule } from 'primeng/inputswitch';
 
 const modules = [
   AccordionModule,
@@ -80,7 +80,8 @@ const modules = [
   ChipsModule,
   TooltipModule,
   StepperModule,
-  RadioButtonModule
+  RadioButtonModule,
+  InputSwitchModule
 ];
 
 @NgModule({
