@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -15,6 +16,7 @@ export class HomeComponent implements OnInit {
   orderTemplates: any;
   selectedOrderTemplate: any;
   easyOrderList: any;
+  guideKeys:any =[{icon:'pi pi-pencil', label:'Edit'},{icon:'pi pi-plus', label:'Add New'}];
   tableColumns = [
     { field: 'address', header: 'Address' },
     { field: 'city', header: 'City' },
@@ -27,6 +29,7 @@ export class HomeComponent implements OnInit {
     { field: 'price', header: 'Price' },
     { field: 'client', header: 'Client' },
   ];
+  constructor(private _router:Router){}
   ngOnInit() {
     this.items = [
       { label: 'Real Estate Listing', icon: '' },
@@ -105,5 +108,9 @@ export class HomeComponent implements OnInit {
   }
   showAddEasyOrderDialog() {
     this.isAddEasyOrderVisible = true;
+  }
+
+  onSelectRow($event:any){
+    this._router.navigate(['/adacity/catalog/review-order']);
   }
 }

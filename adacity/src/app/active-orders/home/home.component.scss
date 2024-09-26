@@ -136,6 +136,16 @@ body::-webkit-scrollbar,
             }
         }
     }
+    .easy-order-modal{
+        & .p-dropdown{
+            width: 100%;
+            background-color: #F3F6F9;
+        }
+        & .icons-small{
+            height: 25px;
+            width: 25px;
+        }
+    }
 }
 .icons-small{
     height: 25px;

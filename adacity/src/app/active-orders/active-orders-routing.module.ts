@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { AddNewOrderComponent } from './add-new-order/add-new-order.component';
+import { ReviewOrderComponent } from './review-order/review-order.component';
 
 const routes: Routes = [
     {
@@ -11,7 +12,11 @@ const routes: Routes = [
     {
         path: 'add-new-order',
         component:AddNewOrderComponent
-    }
+    },
+    {
+        path: 'review-order',
+        component:ReviewOrderComponent
+    },
 ];
 
 @NgModule({

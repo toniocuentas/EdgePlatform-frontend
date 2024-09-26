@@ -64,8 +64,41 @@
             }
         }
     }
+
     .p-stepper .p-stepper-header:has(~ .p-highlight) .p-stepper-separator {
         background-color: #f74052;
+    }
+
+    .primary-tabview {
+        & .p-tabview-nav {
+            padding-left: 0;
+
+            & .p-tabview-nav-link {
+                padding: 12px 0.75rem;
+                background-color: #EAA17Eaa;
+                color:#000;
+                border-radius: 0;
+            }
+            
+            & .p-highlight {
+                & .p-tabview-nav-link {
+                    border-bottom: 4px solid #E04E08;
+                    background-color: #E04E08;
+                    color: #fff;
+                }
+            }
+        }
+
+        .p-tabview {
+            & .p-tabview-panels {
+                padding: 0;
+            }
+            & .p-tabview-panel{
+                & .container{
+                    padding: 0;
+                }
+            }
+        }
     }
 }
 
@@ -91,18 +124,19 @@
                     }
                 }
             }
-            li{
-                &:nth-last-child(2){
+
+            li {
+                &:nth-last-child(2) {
                     & .p-menuitem-link {
                         padding: 8px 5px;
                         font-size: 9pt;
                         color: #DB1A1A;
-    
+
                         & .p-menuitem-text {
                             color: #DB1A1A;
                         }
                     }
-    
+
                     &.p-highlight {
                         & .p-menuitem-link {
                             border-color: #DB1A1A;
@@ -112,8 +146,10 @@
             }
         }
     }
-    .small, small {
-        font-size: 0.5rem;
+
+    .small,
+    small {
+        font-size: 0.75rem;
     }
 }
 
@@ -144,16 +180,19 @@
         border-radius: 12px;
     }
 }
-.images-container img{
+
+.images-container img {
     height: 130px;
     width: 200px;
 }
-.image-row img{
+
+.image-row img {
     height: 70px;
     width: 130px;
 }
-.border-none{
-    &:focus-visible{
+
+.border-none {
+    &:focus-visible {
         outline: none !important;
     }
 }

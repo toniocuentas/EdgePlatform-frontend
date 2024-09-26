@@ -192,10 +192,56 @@
                 <div class="d-flex">
                     <p-button [outlined]="true" [label]="'Cancel'" />
                     <p-button [outlined]="true" [label]="'Save'" />
-                    <p-button [label]="'Place Order'" />
+                    <p-button [label]="'Place Order'" (click)="showPaymentMethodModal()"/>
                 </div>
             </div>
         </div>
+        <p-dialog [draggable]="false" header="Confirm your Order" [modal]="true" [(visible)]="isPaymentModalVisible"
+            [style]="{ width: '40%', 'min-width':'500px', 'margin-left':'15rem', 'border-radius':'15px' }">
+
+            <div class="container-fluid">
+                <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                    <span>Date</span>
+                    <span>06 Sep 24</span>
+                </div>
+                <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                    <span>Payment method</span>
+                    <div class="flex flex-column gap-2">
+                        <p-dropdown [options]="payMethodsList" optionLabel="name" placeholder="Select Payment Method" >
+                            <ng-template pTemplate="selectedItem">
+                                <div class="flex align-items-center gap-2" *ngIf="selectedPayMethod">
+                                    <img src="icons/visa-card.png"
+                                        style="width: 38px" />
+                                    <div>{{ selectedPayMethod.name }}</div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-payMethod pTemplate="item">
+                                <div class="flex align-items-center gap-2">
+                                    <img src="icons/visa-card.png"
+                                        style="width: 38px" />
+                                    <div>{{ payMethod.name }}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>
+                    </div>
+                </div>
+                <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                    <span>Card number</span>
+                    <input pInputText placeholder="Card number"/>
+                </div>
+                <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                    <span>Cardholder name</span>
+                    <input pInputText placeholder="Cardholder name"/>
+                </div>
+                <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                    <h6 class="mb-0 fw-bold">Total Amount</h6>
+                    <h6 class="mb-0 fw-bold">$220</h6>
+                </div>
+            </div>
+            <div class="w-100 mt-3">
+                <p-button label="Confirm Payment and Place Order" class="w-100-custom" (onClick)="isPaymentModalVisible = false" />
+            </div>
+        </p-dialog>
         <app-footer></app-footer>
     </div>
 </div>

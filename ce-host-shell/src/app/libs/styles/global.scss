@@ -221,18 +221,20 @@ a {
     border: 1px solid #008BF5;
     border-radius: 6px;
 }
-.w-100-custom{
+
+.w-100-custom {
     & .p-button {
         width: 100%;
     }
 }
+
 .p-button {
     border-radius: 6px;
     border: none;
     outline: none;
     margin-left: 3px;
     margin-right: 3px;
-    background-color: #E04E08;
+    background-color: $primary-color;
     padding: 0.5rem 1.25rem;
 
     &.p-button-icon-only {
@@ -240,35 +242,75 @@ a {
     }
 
     &.p-button-secondary {
-        background-color: #d9d9d9;
-        color: #000;
+        background-color: $icon-bg-light;
+        color: $black-color;
     }
 
     &.p-button-outlined {
         background-color: transparent !important;
-        color: #E04E08;
-        border: 1px solid #E04E08;
+        color: $primary-color;
+        border: 1px solid $primary-color;
     }
 }
-.p-dialog-header-icon{
+
+.p-dialog-header-icon {
     background-color: transparent !important;
 }
+
 .badge {
     padding: 12px 20px;
 }
 
 .badge.bg-danger {
-    background-color: #dc354533 !important;
-    color: #dc3545;
+    background-color: $bg-danger-badge !important;
+    color: $color-danger;
 }
 
 .badge.bg-warning {
-    background-color: #FEDECD !important;
-    color: #EA6E39;
+    background-color: $bg-warning-badge !important;
+    color: $primary-color-medium;
 }
-.p-calendar{
+
+.p-calendar {
     width: 100%;
 }
+
 .p-sidebar-left {
-    width: 16rem;
+    width: 15rem;
 }
+
+.p-inputswitch {
+    &.p-inputswitch-checked {
+        & .p-inputswitch-slider {
+            background: $bg-warning-badge;
+        }
+    }
+
+    & .p-inputswitch-slider {
+        border: 1px solid $primary-color;
+        background-color: $white-color;
+
+        &:before {
+            background: $primary-color;
+        }
+    }
+}
+
+.p-checkbox:not(.p-checkbox-disabled) {
+    & .p-checkbox-box.p-focus {
+        border-color: $primary-color;
+        box-shadow: none;
+    }
+}
+
+.p-checkbox-box {
+    &:hover {
+        border-color: $primary-color;
+    }
+
+    &.p-highlight {
+        background-color: $primary-color;
+        border-color: $primary-color;
+    }
+}
+

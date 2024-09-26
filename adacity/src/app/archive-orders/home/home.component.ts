@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { MenuItem } from 'primeng/api';
 
 @Component({
   selector: 'app-home',
@@ -15,9 +14,10 @@ export class HomeComponent {
     { field: 'status', header: 'Status' },
     { field: 'modified', header: 'Modified' }
   ];
+  guideKeys:any =[{icon:'pi pi-ellipsis-v', label:'View More Option'}];
   ngOnInit() {
     this.products = [
-      { platforms: '<img class="icons-small" src="icons/facebook.png" alt="facebook"><img class="icons-small" src="icons/instagram.png" alt="facebook"><img class="icons-small" src="icons/youtube.png" alt="facebook">', address: 'Test Address 1', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Submitted</span>', modified:'Marlbell - 8/23/2024' }
+      { platforms: '<img class="icons-small mx-1" src="icons/facebook.png" alt="facebook"><img class="icons-small mx-1" src="icons/instagram.png" alt="facebook"><img class="icons-small mx-1" src="icons/youtube.png" alt="facebook">', address: 'Test Address 1', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Submitted</span>', modified:'Marlbell - 8/23/2024' }
     ];
 
   }

@@ -19,13 +19,13 @@
                 </div>
             </div>
             <div class="mt-2">
-                <app-orders-table [data]="products" [showSelectAll]="true" [columns]="tableColumns" [rows]="10" 
+                <app-orders-table [data]="products" [showSelectAll]="true" [columns]="tableColumns" [rows]="10" (clickRow)="onSelectRow($event)"
                 [showActions]="true" [showEditIcon]="true" [showAddIcon]="true"></app-orders-table>
             </div>
         </div>
-        <app-footer></app-footer>
+        <app-footer [guideKeys]="guideKeys"></app-footer>
         <p-dialog [draggable]="false" header="Add Real Estate Listing" [modal]="true" [(visible)]="isAddListingVisible"
-            [style]="{ width: '70%', 'margin-left':'16rem' }">
+            [style]="{ width: '70%', 'margin-left':'15rem' }">
             <div class="row">
                 <div class="col-md-6 pb-3">
                     <div class="w-100 flex flex-column">
@@ -130,7 +130,7 @@
         </p-dialog>
 
         <p-dialog [draggable]="false" header="Add Easy Order" [modal]="true" [(visible)]="isAddEasyOrderVisible"
-            [style]="{ width: '60%', 'margin-left':'16rem' }">
+            [style]="{ width: '60%', 'margin-left':'15rem' }">
 
             <div class="flex justify-content-end gap-2">
                 <a href="#" class="text-dark text-underline">Add More</a>

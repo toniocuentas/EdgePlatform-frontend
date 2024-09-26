@@ -3,18 +3,26 @@
         position: relative;
         height: 100vh !important;
         & li{
+            padding: 0;
             & i{
                 margin-right: 10px;
+            }
+            & a{
+                padding: 0.5rem 0.75rem;
             }
         }
         & .item-active{
             background-color: #EAA17E;
-            border-radius: 14px;
+            border-radius: 8px;
             & span{
                 color: #fff;
             }
             & i{
                 color: #fff;
+            }
+            & a:hover {
+                border-radius: 8px;
+                background-color: #E04E08 !important;
             }
         }
     }

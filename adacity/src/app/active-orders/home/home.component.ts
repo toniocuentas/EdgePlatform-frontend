@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -8,13 +9,14 @@ import { MenuItem } from 'primeng/api';
 })
 export class HomeComponent {
   products: any;
-  isAddListingVisible: boolean = false;
-  isDetailsVisible: boolean = true;
+  isAddEasyOrderVisible: boolean = false;
+  isDetailsVisible: boolean = false;
   isStartNewOrderMenu: boolean = false;
   selectedOrderTemplate: any;
   easyOrderList: any;
   items: MenuItem[] | undefined;
   activeItem: MenuItem | undefined;
+  guideKeys:any =[{icon:'pi pi-eye', label:'View'},{icon:'pi pi-window-maximize', label:'Extend Order'},{icon:'pi pi-sync', label:'Rerun Order'}];
   tableColumns = [
     { field: 'platforms', header: 'Platforms' },
     { field: 'address', header: 'Address' },
@@ -22,9 +24,20 @@ export class HomeComponent {
     { field: 'status', header: 'Status' },
     { field: 'modified', header: 'Modified' },
   ];
+  orderTemplates = [
+    { name: 'Template 1', code: 'T1' },
+    { name: 'Template 2', code: 'T2' }
+  ];
+  easyOrderColumns = [
+    { field: 'address', header: 'Address' },
+    { field: 'city', header: 'City' },
+    { field: 'price', header: 'Price' },
+    { field: 'client', header: 'Client' },
+  ];
+  constructor(private _router:Router){}
   ngOnInit() {
     this.products = [
-      { platforms: '<img class="icons-small" src="icons/facebook.png" alt="facebook"><img class="icons-small" src="icons/instagram.png" alt="facebook"><img class="icons-small" src="icons/youtube.png" alt="facebook">', address: 'Test Address 1', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Submitted</span>', modified:'Marlbell - 8/23/2024'}
+      { platforms: '<img class="icons-small mx-1" src="icons/facebook.png" alt="facebook"><img class="icons-small mx-1" src="icons/instagram.png" alt="facebook"><img class="icons-small mx-1" src="icons/youtube.png" alt="facebook">', address: 'Test Address 1', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Submitted</span>', modified:'Marlbell - 8/23/2024'}
     ];
 
     this.items = [
@@ -37,7 +50,11 @@ export class HomeComponent {
 
   showAddListingDialog() {
     this.isStartNewOrderMenu = false;
-    this.isAddListingVisible = true;
+    this._router.navigate(['adacity/active-orders/add-new-order']);
+  }
+  showAddEasyOrderDialog() {
+    this.isStartNewOrderMenu = false;
+    this.isAddEasyOrderVisible = true;
   }
   showDetailsDialog() {
     this.isDetailsVisible = true;

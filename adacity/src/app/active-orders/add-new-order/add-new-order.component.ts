@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnChanges, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-add-new-order',
   templateUrl: './add-new-order.component.html',
   styleUrl: './add-new-order.component.scss'
 })
-export class AddNewOrderComponent implements OnInit {
+export class AddNewOrderComponent implements OnInit,OnChanges {
   platformsList: Array<string> | undefined;
   categoriesList: any;
   itemsList: any;
@@ -15,11 +16,12 @@ export class AddNewOrderComponent implements OnInit {
   imagesTabList: any = [];
   activeImageTabList: any;
   platformList: any = [];
+  platformArray: any = ['Facebook'];
   activePlatformItem: any;
-  isSelectAdMenu:boolean = true;
+  isSelectAdMenu:boolean = false;
   isImageEdit:boolean = false;
   stepActive:number = 0;
-  constructor() {
+  constructor(private cdr: ChangeDetectorRef, private _router:Router) {
     this.adList = [{ label: 'Ad-1', icon: '' }, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }];
     this.adTemplateList = [{ label: 'Ad-Template-1', icon: '' }, { label: 'Ad-Template-2', icon: '' }, { label: 'Ad-Template-3', icon: '' }];
     this.activeAdItem = this.adList[0];
@@ -46,11 +48,23 @@ export class AddNewOrderComponent implements OnInit {
       { name: 'Item 3', code: 'Item3' }
     ];
   }
+  ngOnChanges(){
+    // console.log(this.platformList);
+  }
   showAdTemplateDialog(){
     this.isSelectAdMenu = true;
   }
   showEditImageDialog(){
     this.isImageEdit = true;
   }
+  onChipsAdd($event:any){
+    this.platformList.push({ label: $event?.value, icon: '' });
+    this.cdr.detectChanges();
+    console.log(this.platformList);
+    console.log(this.platformArray);
+  }
 
+  gotoReviewOrder(){
+    this._router.navigate(['/adacity/catalog/review-order']);
+  }
 }

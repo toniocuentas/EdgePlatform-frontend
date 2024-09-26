@@ -1,0 +1,41 @@
+.stats-card{
+    &.stats-card-green{
+        background-color: #B8FFD599;
+    }
+    &.stats-card-blue{
+        background-color: #95E6F899;
+    }
+    &.stats-card-purple{
+        background-color: #ABC7FF99;
+    }
+    width: 12rem;
+    height: 10rem;
+    border-radius: 10px;
+}
+::ng-deep {
+    .p-tabmenu-nav {
+        padding-left: 0rem;
+
+        & .p-tabmenuitem {
+            &.p-highlight {
+                & .p-menuitem-text {
+                    color: #000;
+                }
+
+                & .p-menuitem-link {
+                    border-bottom: 4px solid #E04E08;
+                }
+            }
+
+            & .p-menuitem-text {
+                color: #c9c9c9;
+            }
+
+            & .p-menuitem-link {
+                margin: 15px 0px -2px 0;
+                height: fit-content;
+                padding: 5px 0.75rem;
+            }
+        }
+    }
+}

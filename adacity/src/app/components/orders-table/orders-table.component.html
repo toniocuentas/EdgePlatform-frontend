@@ -3,11 +3,7 @@
     currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" (onPage)="pageChange($event)">
     <ng-template pTemplate="header">
         <tr>
-            <th [ngStyle]="{'width':'50px'}" *ngIf="showSelectAll"><p-checkbox [binary]="true" inputId="binary" /></th>
-            <!-- <th pSortableColumn="address">Address</th>
-            <th pSortableColumn="city">City</th>
-            <th pSortableColumn="price">Price</th>
-            <th pSortableColumn="client">Client</th>-->
+            <th [ngStyle]="{'width':'50px'}" *ngIf="showSelectAll"><p-checkbox [binary]="true" inputId="binary" [(ngModel)]="checkedAll"/></th>
             <th *ngFor="let col of columns">{{ col.header }}</th>
             <th [ngStyle]="{'width':'100px'}" *ngIf="!!showActions">Actions</th>
         </tr>
@@ -15,18 +11,14 @@
     <!-- (click)="reviewOrder(product)" -->
     <ng-template pTemplate="body" let-product>
         <tr>
-            <td [ngStyle]="{'width':'50px'}" *ngIf="showSelectAll"><p-checkbox [binary]="true" inputId="binary" /></td>
-            <td *ngFor="let col of columns" [innerHTML]="product[col.field]" (click)="openDetails()"></td>
-            <!--<td>{{ product.address }}</td>
-            <td>{{ product.city }}</td>
-            <td>{{ product.price }}</td>
-            <td>{{ product.client }}</td>-->
+            <td [ngStyle]="{'width':'50px'}" *ngIf="showSelectAll"><p-checkbox [binary]="true" inputId="binary" [ngModel]="checkedAll"/></td>
+            <td *ngFor="let col of columns" [innerHTML]="product[col.field]" (click)="openDetails()" class="cursor"></td>
             <td class="d-flex" [ngStyle]="{'max-width':'130px'}" *ngIf="!!showActions">
                 <i class="text-primary cursor pi pi-pencil mx-2" *ngIf="showEditIcon" pTooltip="Edit Order" tooltipPosition="top"></i>
                 <i class="text-primary cursor pi pi-plus mx-2" *ngIf="showAddIcon" pTooltip="Expand" tooltipPosition="top"></i>
                 <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top"></i>
-                <i class="text-primary cursor pi pi-window-maximize mx-2" *ngIf="showMaximizeIcon" pTooltip="Maximize" tooltipPosition="top"></i>
-                <i class="text-primary cursor pi pi-ellipsis-v mx-2" *ngIf="showMenuIcon" pTooltip="Menu" tooltipPosition="Top"></i>
+                <i class="text-primary cursor pi pi-window-maximize mx-2" *ngIf="showMaximizeIcon" pTooltip="Extend" tooltipPosition="top"></i>
+                <i class="text-primary cursor pi pi-ellipsis-v px-2" *ngIf="showMenuIcon" pTooltip="Menu" tooltipPosition="top"></i>
             </td>
         </tr>
     </ng-template>

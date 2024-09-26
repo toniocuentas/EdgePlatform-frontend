@@ -20,6 +20,7 @@ export class OrdersTableComponent {
   @Input() showMaximizeIcon: boolean = false;
   @Input() showMenuIcon: boolean = false;
   @Output() clickRow: EventEmitter<boolean> = new EventEmitter();
+  checkedAll:boolean = false;
   constructor(private _router:Router) { }
   pageChange(event: any) {
 

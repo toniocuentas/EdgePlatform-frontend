@@ -40,6 +40,7 @@ import { RadioButtonModule } from 'primeng/radiobutton';
 import { StepperModule } from 'primeng/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
+import { TabViewModule } from 'primeng/tabview';
 
 const modules = [
   AccordionModule,
@@ -81,7 +82,8 @@ const modules = [
   TooltipModule,
   StepperModule,
   RadioButtonModule,
-  InputSwitchModule
+  InputSwitchModule,
+  TabViewModule
 ];
 
 @NgModule({
