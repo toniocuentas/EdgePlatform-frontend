@@ -88,7 +88,7 @@
 					"defaultConfiguration": "development",
 					"options": {
 						"port": 4002,
-						"publicHost": "http://localhost:4002",
+						"publicHost": "https://adacity-dev.firebaseapp.com",
 						"extraWebpackConfig": "webpack.config.js"
 					}
 				},

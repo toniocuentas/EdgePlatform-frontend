@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -12,6 +12,7 @@ export class HomeComponent {
   isAddEasyOrderVisible: boolean = false;
   isDetailsVisible: boolean = false;
   isStartNewOrderMenu: boolean = false;
+  isComingSoon: boolean = false;
   selectedOrderTemplate: any;
   easyOrderList: any;
   items: MenuItem[] | undefined;
@@ -25,25 +26,29 @@ export class HomeComponent {
     { field: 'modified', header: 'Modified' },
   ];
   orderTemplates = [
-    { name: 'Template 1', code: 'T1' },
-    { name: 'Template 2', code: 'T2' }
+    { name: 'Real Estate Listing - Youtube only', code: 'T1' },
+    // { name: 'Template 2', code: 'T2' }
   ];
   easyOrderColumns = [
-    { field: 'address', header: 'Address' },
+    { field: 'agent', header: 'Agent Name' },
+    { field: 'agent', header: 'Address' },
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
-    { field: 'client', header: 'Client' },
   ];
-  constructor(private _router:Router){}
+  constructor(private _router:Router,private _route: ActivatedRoute, ){}
   ngOnInit() {
+    this._route.queryParams
+    .subscribe((params: any) => {
+      if(!!params?.isFromAddIcon){
+        this.showStartNewOrderMenuDialog();
+      }
+    });
     this.products = [
-      { platforms: '<img class="icons-small mx-1" src="icons/facebook.png" alt="facebook"><img class="icons-small mx-1" src="icons/instagram.png" alt="facebook"><img class="icons-small mx-1" src="icons/youtube.png" alt="facebook">', address: 'Test Address 1', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Submitted</span>', modified:'Marlbell - 8/23/2024'}
+      { platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Main Street Scott City, MO', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Submitted</span>', modified:'Marlbell - 8/23/2024', isComplete:false},
+      { platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Main Street Scott City, MO', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Completed</span>', modified:'Marlbell - 8/23/2024',isComplete:true}
     ];
-
     this.items = [
       { label: 'Ad-1', icon: '' },
-      { label: 'Ad-2', icon: '' },
-      { label: 'Ad-3', icon: '' }
     ];
     this.activeItem = this.items[0];
   }
@@ -62,11 +67,26 @@ export class HomeComponent {
   showStartNewOrderMenuDialog() {
     this.isStartNewOrderMenu = true;
   }
-
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
   }
   onSelectRow($event:any){
     this.showDetailsDialog();
+  }
+  onClickViewIcon(){
+    this._router.navigate(['/adacity/active-orders/review-order'],{queryParams:{isViewSingleOrder:true}});
+  }
+  onClickSync(){
+    this._router.navigate(['/adacity/active-orders/review-order'], {queryParams:{isFromSync:true}});
+  }
+  onClickUseWebsite(){
+    this.isComingSoon = true;
+  }
+  backFromComingSoon(){
+    this.isComingSoon = false;
+  }
+
+  gotoAddMoreListing(){
+    this._router.navigate(['/adacity/catalog/home'],{queryParams:{isFromAddMoreListing:true}})
   }
 }

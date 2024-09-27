@@ -1,0 +1,10 @@
+<div class="container-fluid d-flex ps-0">
+    <app-sidebar [activeEl]="'automation'"></app-sidebar>
+    <div class="container content-bag">
+        <app-header [title]="'Automation'"></app-header>
+        <div class="container" *ngIf="isComingSoon">
+            <app-coming-soon (backButtonClick)="backFromComingSoon()"></app-coming-soon>
+        </div>
+        <app-footer [guideKeys]="guideKeys"></app-footer>
+    </div>
+</div>

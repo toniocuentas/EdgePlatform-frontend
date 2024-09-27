@@ -18,6 +18,14 @@ const routes: Routes = [
         path: 'profile',
         loadChildren: () => import('../profile/profile.module').then(m => m.ProfileModule)
     },
+    {
+        path: 'dashboard',
+        loadChildren: () => import('../dashboard/dashboard.module').then(m => m.DashboardModule)
+    },
+    {
+        path: 'automation',
+        loadChildren: () => import('../automation/automation.module').then(m => m.AutomationModule)
+    },
 ];
 
 @NgModule({

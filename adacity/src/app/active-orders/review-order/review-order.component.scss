@@ -1,20 +1,34 @@
-.stats-card{
-    &.stats-card-green{
+.stats-card {
+    &.stats-card-green {
         background-color: #B8FFD599;
     }
-    &.stats-card-blue{
+
+    &.stats-card-blue {
         background-color: #95E6F899;
     }
-    &.stats-card-purple{
+
+    &.stats-card-purple {
         background-color: #ABC7FF99;
     }
+
     width: 12rem;
     height: 10rem;
     border-radius: 10px;
 }
+
 ::ng-deep {
+    .tab-border-0{
+        .p-tabmenu-nav {
+            border-bottom: none;
+        }
+    }
     .p-tabmenu-nav {
         padding-left: 0rem;
+
+        & .p-menuitem-icon {
+            color: #E04E08;
+            font-size: 24pt;
+        }
 
         & .p-tabmenuitem {
             &.p-highlight {
@@ -38,4 +52,20 @@
             }
         }
     }
+
+    // .primary-tabs .p-tabmenu-nav {
+    //     & .p-tabmenuitem {
+    //         &.p-highlight {
+    //             & .p-menuitem-link {
+    //                 background-color: #E04E08 !important;
+    //                 padding-top: 0.5rem;
+    //                 padding-bottom: 0.5rem;
+    //             }
+    //         }
+
+    //         & .p-menuitem-text {
+    //             color: #fff !important;
+    //         }
+    //     }
+    // }
 }

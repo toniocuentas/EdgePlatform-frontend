@@ -9,6 +9,10 @@
     overflow-y: scroll;
     overflow-x: hidden;
 }
+.order-image{
+    width: 75%;
+    border-radius: 10px;
+}
 ::ng-deep{
     ol,ul{
         padding-left: 0;
@@ -19,6 +23,11 @@
     .p-tabmenu-nav {
         padding-left: 0rem;
 
+        & .p-menuitem-icon {
+            color: #E04E08;
+            font-size: 24pt;
+        }
+
         & .p-tabmenuitem {
             &.p-highlight {
                 & .p-menuitem-text {
@@ -27,12 +36,17 @@
 
                 & .p-menuitem-link {
                     border-bottom: 4px solid #E04E08;
-                    padding: 5px 0.75rem 2px 0.75rem;
                 }
             }
 
             & .p-menuitem-text {
                 color: #c9c9c9;
+            }
+
+            & .p-menuitem-link {
+                margin: 15px 0px -2px 0;
+                height: fit-content;
+                padding: 5px 0.75rem;
             }
         }
     }

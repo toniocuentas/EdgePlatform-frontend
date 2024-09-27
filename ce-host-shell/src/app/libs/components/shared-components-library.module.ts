@@ -7,13 +7,15 @@ import { RouterModule } from '@angular/router';
 import { LoginDialogueComponent } from './login-dialogue/login-dialogue.component';
 import { PrimengModule } from '../primeng.module';
 import { ButtonComponent } from './button/button.component';
+import { ComingSoonComponent } from './coming-soon/coming-soon.component';
 
 const exports = [
   TabsComponent,
   NavigatorComponent,
   HistoryComponent,
   LoginDialogueComponent,
-  ButtonComponent
+  ButtonComponent,
+  ComingSoonComponent
 ];
 
 @NgModule({
@@ -22,7 +24,8 @@ const exports = [
     NavigatorComponent,
     TabsComponent,
     LoginDialogueComponent,
-    ButtonComponent
+    ButtonComponent,
+    ComingSoonComponent
   ],
   imports: [
     CommonModule,

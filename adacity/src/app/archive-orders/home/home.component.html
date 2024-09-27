@@ -2,7 +2,7 @@
     <app-sidebar [activeEl]="'archive-orders'"></app-sidebar>
     <div class="container content-bag">
         <app-header [title]="'Orders'"></app-header>
-        <div class="table-container-card w-100 mt-2 pt-5">
+        <div class="table-container-card w-100 mt-2 pt-5" *ngIf="!isComingSoon">
             <div class="w-100 d-flex justify-content-between py-3">
                 <div>
                     <p-inputGroup>
@@ -17,6 +17,9 @@
                 [showActions]="true" [showMenuIcon]="true"
                     [rows]="10"></app-orders-table>
             </div>
+        </div>
+        <div class="container" *ngIf="isComingSoon">
+            <app-coming-soon (backButtonClick)="backFromComingSoon()"></app-coming-soon>
         </div>
         <app-footer [guideKeys]="guideKeys"></app-footer>
     </div>

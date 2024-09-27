@@ -19,9 +19,14 @@ export class OrdersTableComponent {
   @Input() showEyeIcon: boolean = false;
   @Input() showMaximizeIcon: boolean = false;
   @Input() showMenuIcon: boolean = false;
+  @Input() showSyncIcon: boolean = false;
+  @Input() checkedAll: boolean = false;
   @Output() clickRow: EventEmitter<boolean> = new EventEmitter();
-  checkedAll:boolean = false;
-  constructor(private _router:Router) { }
+  @Output() clickAddIcon: EventEmitter<boolean> = new EventEmitter();
+  @Output() clickEditIcon: EventEmitter<boolean> = new EventEmitter();
+  @Output() clickViewIcon: EventEmitter<boolean> = new EventEmitter();
+  @Output() clickSyncIcon: EventEmitter<boolean> = new EventEmitter();
+  constructor(private _router: Router) { }
   pageChange(event: any) {
 
   }
@@ -30,8 +35,22 @@ export class OrdersTableComponent {
     this._router.navigate(['/adacity/catalog/review-order'])
   }
 
-  openDetails(){
+  openDetails() {
     this.clickRow.emit(true);
+  }
+
+  onClickAdd() {
+    this.clickAddIcon.emit();
+  }
+  onClickEdit() {
+    this.clickEditIcon.emit();
+  }
+
+  onClickView() {
+    this.clickViewIcon.emit();
+  }
+  onClickSync(){
+    this.clickSyncIcon.emit();
   }
 
 }

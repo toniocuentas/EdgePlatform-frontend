@@ -8,7 +8,7 @@
                     <i class="pi pi-chevron-left"></i>
                 </div>
                 <div class="col-10">
-                    <div class="d-flex w-100 justify-content-between">
+                    <div class="d-flex w-100 justify-content-between" *ngIf="!!isFromAddMore">
                         <h5 class="fw-bold">Review Order: 1</h5>
                         <div class="d-flex align-items-center">
                             <h6 class="fw-bold mb-0">Order: </h6>
@@ -25,158 +25,89 @@
                     </div>
                 </div>
             </div>
-            <div class="d-flex my-3">
+            <div class="d-flex my-3 ms-2">
                 <h6 class="fw-bold">Address: </h6>
                 <span>1408 Main Street Scott City, MO</span>
             </div>
             <div class="my-3">
-                <h6 class="fw-bold">Platform</h6>
-                <div class="card p-4 w-100">
-                    <div class="container">
-                        <div class="d-flex w-100 align-items-end">
-                            <h6 class="fw-bold pe-3 pb-3">Facebook</h6>
-                            <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
-                        </div>
-                        <div class="w-100 d-flex mt-3">
-                            <div class="w-75">
-                                <div class="d-flex align-items-center">
-                                    <span class="fw-bold">Price: </span>
-                                    <span class="ms-3">$50</span>
-                                    <div class="d-flex justify-content-evenly pale-yellow mx-2 py-1 px-4">
-                                        <span>Approximated Clicks: 200</span>
-                                        <span class="mx-4">|</span>
-                                        <span>Views: 20</span>
-                                        <span class="mx-4">|</span>
-                                        <span>Impressions: 1,000</span>
+                <!-- <h6 class="fw-bold">Platform</h6> -->
+
+                <div class="container">
+                    <div class="card p-4 mb-4 w-100">
+                        <div class="container">
+                            <div class="d-flex w-100 align-items-center border-bottom">
+                                <img src="icons/youtube.png" alt="youtube">
+                                <h6 class="fw-bold px-2 mb-0">Youtube</h6>
+                                <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
+                            </div>
+                            <div class="w-100 d-flex mt-3">
+                                <div class="w-75">
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-bold">Price: </span>
+                                        <span class="ms-3">$50</span>
+                                        <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
+                                            <span>Approximated Clicks: 600</span>
+                                            <span class="mx-4">|</span>
+                                            <span>Views: 300</span>
+                                            <span class="mx-4">|</span>
+                                            <span>Impressions: 5,000</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-3">
+                                        <span class="fw-bold">Date Range: </span>
+                                        <span class="ms-3"> 03 Feb 24 - 14 Feb 24</span>
+                                    </div>
+                                    <div class="d-flex align-items-center my-3">
+                                        <span class="fw-bold">Target URL: </span>
+                                        <span class="ms-3"> https://:Loremipsum.com</span>
                                     </div>
                                 </div>
-                                <div class="d-flex align-items-center my-3">
-                                    <span class="fw-bold">Date Range: </span>
-                                    <span class="ms-3"> 03 Feb 24 - 14 Feb 24</span>
-                                </div>
-                                <div class="d-flex align-items-center my-3">
-                                    <span class="fw-bold">Target URL: </span>
-                                    <span class="ms-3"> https://:Loremipsum.com</span>
+                                <div class="w-25">
+                                    <img src="assets/order-main.png" class="order-image" />
                                 </div>
                             </div>
-                            <div class="w-25">
-                                <img src="" />
+                            <div class="w-100">
+                                <span class="fw-bold">Ad Copy: </span>
+                                <span>
+                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
+                                    inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
+                                    officia
+                                    harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
+                                    inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
+                                    officia
+                                    harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
+                                    inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
+                                    officia
+                                    harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                </span>
                             </div>
-                        </div>
-                        <div class="w-100">
-                            <span class="fw-bold">Ad Copy: </span>
-                            <span>
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                            </span>
                         </div>
                     </div>
-
-
-                    <div class="container">
-                        <div class="d-flex w-100 align-items-end">
-                            <h6 class="fw-bold pe-3 pb-3">Instagram</h6>
-                            <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
-                        </div>
-                        <div class="w-100 d-flex mt-3">
-                            <div class="w-75">
-                                <div class="d-flex align-items-center">
-                                    <span class="fw-bold">Price: </span>
-                                    <span class="ms-3">$50</span>
-                                    <div class="d-flex justify-content-evenly pale-green mx-2 py-1 px-4">
-                                        <span>Approximated Clicks: 600</span>
-                                        <span class="mx-4">|</span>
-                                        <span>Views: 300</span>
-                                        <span class="mx-4">|</span>
-                                        <span>Impressions: 5,000</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center my-3">
-                                    <span class="fw-bold">Date Range: </span>
-                                    <span class="ms-3"> 03 Feb 24 - 14 Feb 24</span>
-                                </div>
-                                <div class="d-flex align-items-center my-3">
-                                    <span class="fw-bold">Target URL: </span>
-                                    <span class="ms-3"> https://:Loremipsum.com</span>
-                                </div>
-                            </div>
-                            <div class="w-25">
-                                <img src="" />
-                            </div>
-                        </div>
-                        <div class="w-100">
-                            <span class="fw-bold">Ad Copy: </span>
-                            <span>
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                            </span>
-                        </div>
+                    <div class="w-100 d-flex align-items-center px-4 py-3 disclaimer-container">
+                        <i class="pi pi-info-circle"></i>
+                        <span class="ms-3">This is not the final content and assets, we might adjust them for better
+                            results.</span>
                     </div>
-
-                    <div class="container">
-                        <div class="d-flex w-100 align-items-end">
-                            <h6 class="fw-bold pe-3 pb-3">Youtube</h6>
-                            <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
+                    <div class="w-100 py-3">
+                        <p-checkbox label="I Understand the disclaimer." name="pizza" value="Mushroom" />
+                    </div>
+                    <div class="w-100 d-flex justify-content-between py-3">
+                        <div class="d-flex">
+                            <span class="fw-bold">Total Cost: </span>
+                            <span> $50</span>
                         </div>
-                        <div class="w-100 d-flex mt-3">
-                            <div class="w-75">
-                                <div class="d-flex align-items-center">
-                                    <span class="fw-bold">Price: </span>
-                                    <span class="ms-3">$50</span>
-                                    <div class="d-flex justify-content-evenly pale-green mx-2 py-1 pt-4">
-                                        <span>Approximated Clicks: 600</span>
-                                        <span class="mx-4">|</span>
-                                        <span>Views: 300</span>
-                                        <span class="mx-4">|</span>
-                                        <span>Impressions: 5,000</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center my-3">
-                                    <span class="fw-bold">Date Range: </span>
-                                    <span class="ms-3"> 03 Feb 24 - 14 Feb 24</span>
-                                </div>
-                                <div class="d-flex align-items-center my-3">
-                                    <span class="fw-bold">Target URL: </span>
-                                    <span class="ms-3"> https://:Loremipsum.com</span>
-                                </div>
-                            </div>
-                            <div class="w-25">
-                                <img src="" />
-                            </div>
-                        </div>
-                        <div class="w-100">
-                            <span class="fw-bold">Ad Copy: </span>
-                            <span>
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste officia
-                                harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                            </span>
+                        <div class="d-flex">
+                            <p-button [outlined]="true" [label]="'Cancel'" />
+                            <p-button [outlined]="true" [label]="'Save'" />
+                            <p-button [label]="'Place Order'" (click)="showPaymentMethodModal()" />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="w-100 d-flex align-items-center px-4 py-3 disclaimer-container">
+            <!-- <div class="w-100 d-flex align-items-center px-4 py-3 disclaimer-container">
                 <i class="pi pi-info-circle"></i>
                 <span class="ms-3">This is not the final content and assets, we might adjust them for better
                     results.</span>
@@ -194,10 +125,10 @@
                     <p-button [outlined]="true" [label]="'Save'" />
                     <p-button [label]="'Place Order'" (click)="showPaymentMethodModal()"/>
                 </div>
-            </div>
+            </div> -->
         </div>
         <p-dialog [draggable]="false" header="Confirm your Order" [modal]="true" [(visible)]="isPaymentModalVisible"
-            [style]="{ width: '40%', 'min-width':'500px', 'margin-left':'15rem', 'border-radius':'15px' }">
+            [style]="{ width: '40%', 'min-width':'500px', 'margin-left':'19rem', 'border-radius':'15px' }">
 
             <div class="container-fluid">
                 <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
@@ -207,18 +138,16 @@
                 <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                     <span>Payment method</span>
                     <div class="flex flex-column gap-2">
-                        <p-dropdown [options]="payMethodsList" optionLabel="name" placeholder="Select Payment Method" >
+                        <p-dropdown [options]="payMethodsList" optionLabel="name" placeholder="Select Payment Method">
                             <ng-template pTemplate="selectedItem">
                                 <div class="flex align-items-center gap-2" *ngIf="selectedPayMethod">
-                                    <img src="icons/visa-card.png"
-                                        style="width: 38px" />
+                                    <img src="icons/visa-card.png" style="width: 38px" />
                                     <div>{{ selectedPayMethod.name }}</div>
                                 </div>
                             </ng-template>
                             <ng-template let-payMethod pTemplate="item">
                                 <div class="flex align-items-center gap-2">
-                                    <img src="icons/visa-card.png"
-                                        style="width: 38px" />
+                                    <img src="icons/visa-card.png" style="width: 38px" />
                                     <div>{{ payMethod.name }}</div>
                                 </div>
                             </ng-template>
@@ -227,11 +156,11 @@
                 </div>
                 <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                     <span>Card number</span>
-                    <input pInputText placeholder="Card number"/>
+                    <span>**** **** **** 1234</span>
                 </div>
                 <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                     <span>Cardholder name</span>
-                    <input pInputText placeholder="Cardholder name"/>
+                    <span>Lorem Ipsum</span>
                 </div>
                 <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                     <h6 class="mb-0 fw-bold">Total Amount</h6>
@@ -239,7 +168,8 @@
                 </div>
             </div>
             <div class="w-100 mt-3">
-                <p-button label="Confirm Payment and Place Order" class="w-100-custom" (onClick)="isPaymentModalVisible = false" />
+                <p-button label="Confirm Payment and Place Order" class="w-100-custom"
+                    (onClick)="isPaymentModalVisible = false" />
             </div>
         </p-dialog>
         <app-footer></app-footer>

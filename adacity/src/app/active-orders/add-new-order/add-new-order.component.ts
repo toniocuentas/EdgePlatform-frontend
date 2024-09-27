@@ -16,16 +16,16 @@ export class AddNewOrderComponent implements OnInit,OnChanges {
   imagesTabList: any = [];
   activeImageTabList: any;
   platformList: any = [];
-  platformArray: any = ['Facebook'];
+  platformArray: any = ['Youtube'];
   activePlatformItem: any;
   isSelectAdMenu:boolean = false;
   isImageEdit:boolean = false;
   stepActive:number = 0;
   constructor(private cdr: ChangeDetectorRef, private _router:Router) {
-    this.adList = [{ label: 'Ad-1', icon: '' }, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }];
-    this.adTemplateList = [{ label: 'Ad-Template-1', icon: '' }, { label: 'Ad-Template-2', icon: '' }, { label: 'Ad-Template-3', icon: '' }];
+    this.adList = [{ label: 'Ad-1', icon: '' }];//, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }
+    this.adTemplateList = [{ label: 'Ad-Template-1', icon: '' }];//, { label: 'Ad-Template-2', icon: '' }, { label: 'Ad-Template-3', icon: '' }
     this.activeAdItem = this.adList[0];
-    this.platformList = [{ label: 'Facebook', icon: '' }];
+    this.platformList = [{ label: 'Youtube', icon: 'pi pi youtube' }];
     this.activePlatformItem = this.platformList[0];
     this.imagesTabList = [
       { label: 'Too long shorten.', icon: 'pi pi-check-circle' },
@@ -65,6 +65,6 @@ export class AddNewOrderComponent implements OnInit,OnChanges {
   }
 
   gotoReviewOrder(){
-    this._router.navigate(['/adacity/catalog/review-order']);
+    this._router.navigate(['/adacity/active-orders/review-order']);
   }
 }

@@ -6,12 +6,14 @@ import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { OrdersTableComponent } from './orders-table/orders-table.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ComingSoonComponent } from './coming-soon/coming-soon.component';
 
 const exports = [
   SidebarComponent,
   HeaderComponent,
   FooterComponent,
-  OrdersTableComponent
+  OrdersTableComponent,
+  ComingSoonComponent
 ];
 
 @NgModule({
@@ -19,7 +21,8 @@ const exports = [
     SidebarComponent,
     HeaderComponent,
     FooterComponent,
-    OrdersTableComponent
+    OrdersTableComponent,
+    ComingSoonComponent
   ],
   imports: [
     CommonModule,

@@ -1,4 +1,4 @@
-<div class="d-flex p-15 align-items-center ">
+<div class="d-flex p-15 align-items-center">
     <app-tabs [items]="items" [activeItem]="activeItem"></app-tabs>
     <div class="w-100 d-flex justify-content-end">
         <div class="d-flex pe-2 align-items-center">
@@ -10,11 +10,12 @@
 
                 <div class="grid-menu" *ngIf="menuShow">
                     <div class="row">
-                        <div class="col-4 p-4">
+                        <div class="col-4 p-4" (click)="navigateToComingSoon()">
                             <div class="icon-card">
+                                <!-- [routerLink]="'/coming-soon'" -->
                                 <img src="assets/logo-mini.png" alt="">
                             </div>
-                            <p>Dashboard</p>
+                            <p>Admin</p>
                         </div>
                         <div class="col-4 p-4">
                             <div class="icon-card checked" [routerLink]="'/adacity/catalog/home'">
@@ -22,7 +23,7 @@
                             </div>
                             <p>Adacity</p>
                         </div>
-                        <div class="col-4 p-4">
+                        <div class="col-4 p-4" (click)="navigateToComingSoon()">
                             <div class="icon-card checked">
                                 <img src="assets/V.png" alt="">
                             </div>
@@ -36,7 +37,8 @@
         </div>
     </div>
 </div>
-<div class="container-fluid d-flex flex-column justify-content-center align-items-center main-container">
+<div class="container-fluid d-flex flex-column justify-content-center align-items-center main-container"
+    *ngIf="!isComingSoon">
     <div class="logo">
         <img src="assets/logo.png" alt="logo" class="img-fluid" />
     </div>
@@ -53,7 +55,11 @@
         </div>
     </div>
 </div>
-<p-dialog [dismissableMask]="true" [resizable]="false" [draggable]="false" [modal]="true" [maximizable]="false" 
-[showHeader]="false" [(visible)]="showLoginDialog" [style]="{ width: '700px', 'max-width': '100%' }">
+<div class="container-fluid d-flex flex-column justify-content-center align-items-center main-container"
+    *ngIf="!!isComingSoon">
+    <app-coming-soon></app-coming-soon>
+</div>
+<p-dialog [dismissableMask]="true" [resizable]="false" [draggable]="false" [modal]="true" [maximizable]="false"
+    [showHeader]="false" [(visible)]="showLoginDialog" [style]="{ width: '700px', 'max-width': '100%' }">
     <app-login-dialogue></app-login-dialogue>
 </p-dialog>

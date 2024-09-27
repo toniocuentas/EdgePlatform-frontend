@@ -30,7 +30,10 @@
 
     .p-tabmenu-nav {
         padding-left: 0rem;
-
+        & .p-menuitem-icon {
+            color: #E04E08;
+            font-size: 24pt;
+        }
         & .p-tabmenuitem {
             &.p-highlight {
                 & .p-menuitem-text {

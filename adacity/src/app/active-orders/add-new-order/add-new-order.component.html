@@ -111,13 +111,13 @@
                                         <div class="w-100">
                                             <div class="flex flex-column">
                                                 <label for="" class="mb-2">Ad Copy</label>
-                                                <input pInputText />
+                                                <textarea rows="5" cols="30" pInputTextarea></textarea>
                                             </div>
                                         </div>
-                                        <div class="d-flex flex-wrap justify-content-between align-items-center small-tabs mt-3">
+                                        <!-- <div class="d-flex flex-wrap justify-content-between align-items-center small-tabs mt-3">
                                             <p-tabMenu [model]="imagesTabList" [activeItem]="activeImageTabList" />
                                             <small>Ad Copy - 96 of 120 recommended characters.</small>
-                                        </div>
+                                        </div> -->
                                     </div>
                                 </div>
                             </p-tabPanel>
@@ -129,13 +129,13 @@
                     <div class="flex justify-content-end gap-2 mb-3 mt-4">
                         <p-button label="Cancel" [outlined]="true" severity="secondary" />
                         <p-button label="Save" [outlined]="true" />
-                        <p-button label="Review" (click)="gotoReviewOrder()"/>
+                        <p-button label="Review" (click)="gotoReviewOrder()" />
                     </div>
                 </div>
             </div>
             <app-footer></app-footer>
             <p-dialog header="Select Ad Template" [draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
-                [style]="{ width: '50%', 'margin-left':'15rem' }">
+                [style]="{ width: '50%', 'margin-left':'19rem' }">
                 <div class="flex flex-column gap-2">
                     <p-dropdown [options]="adTemplateList" optionLabel="name" placeholder="Select Ad Template" />
                 </div>
@@ -170,7 +170,7 @@
             </p-dialog>
 
             <p-dialog header="Edit Images" [draggable]="false" [modal]="true" [(visible)]="isImageEdit"
-                [style]="{ width: '70%', 'margin-left':'15rem' }">
+                [style]="{ width: '70%', 'margin-left':'19rem' }">
                 <div class="card border-none flex justify-content-center">
                     <p-stepper [(activeStep)]="stepActive">
                         <p-stepperPanel>

@@ -2,17 +2,18 @@
     <app-sidebar [activeEl]="'active-orders'"></app-sidebar>
     <div class="container content-bag">
         <app-header [title]="'Orders'"></app-header>
+
         <div class="container card m-4 pt-4">
             <div class="d-flex w-100 mb-4">
                 <div class="mx-2">
-                    <i class="pi pi-chevron-left"></i>
+                    <i class="pi pi-chevron-left cursor" [routerLink]="['/adacity/active-orders/home']"></i>
                 </div>
                 <div style="width: 95%;">
-                    <div class="d-flex w-100 justify-content-between border-bottom pb-3 mb-4">
+                    <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync ? 'justify-content-between' : 'justify-content-start'">
                         <h5 class="fw-bold">Review Order</h5>
-                        <div class="flex">
+                        <div class="flex" *ngIf="!!isFromSync">
                             <label for="" class="mx-2">Content</label>
-                            <p-inputSwitch />
+                            <p-inputSwitch (onChange)="toggleContent()"/>
                             <label for="" class="mx-2">Stats</label>
                         </div>
                     </div>
@@ -21,8 +22,8 @@
                         <span class="ms-2">1408 Main Street Scott City, MO</span>
                     </div>
                     <h6 class="fw-bold my-4">Platform</h6>
-                    <div class="card w-100 p-4">
-                        <div class="ad-stats-container mb-4">
+                    <div class="card w-100 p-4" *ngIf="showStats">
+                        <!-- <div class="ad-stats-container mb-4">
                             <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
                                 <div class="d-flex align-items-center">
                                     <h6 class="mb-0 me-4 fw-bold">Facebook</h6>
@@ -87,16 +88,17 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
 
                         <div class="ad-stats-container mb-4">
                             <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
-                                <div class="d-flex align-items-center">
-                                    <h6 class="mb-0 me-4 fw-bold">Youtube</h6>
+                                <div class="d-flex w-100 align-items-center">
+                                    <img src="icons/youtube.png" alt="youtube">
+                                    <h6 class="fw-bold px-2 mb-0">Youtube</h6>
                                     <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
                                 </div>
-                                <i class="pi pi-sync text-primary"></i>
+                                <i class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i>
                             </div>
                             <div class="container">
                                 <div class="d-flex py-4 align-items-center">
@@ -124,19 +126,181 @@
                         </div>
                     </div>
 
-                    <div class="d-flex mt-4 w-100 align-items-center justify-content-between">
+                    <div class="d-flex mt-4 w-100 align-items-center justify-content-between" *ngIf="showStats">
                         <div class="d-flex align-items-center">
                             <h6 class="fw-bold mb-0">Total Cost: </h6>
                             <span class="ms-2"> $220</span>
                         </div>
                         <div class="d-flex align-items-center">
-                            <p-button label="Cancel" outlined="true"/>
-                            <p-button label="Re-order"/>
+                            <p-button label="Cancel" outlined="true" />
+                            <p-button label="Re-order" />
+                        </div>
+                    </div>
+
+                    <div class="container" *ngIf="!showStats">
+                        <div class="card p-4 mb-4 w-100">
+                            <div class="container">
+                                <div class="d-flex w-100 align-items-center border-bottom">
+                                    <img src="icons/youtube.png" alt="youtube">
+                                    <h6 class="fw-bold px-2 mb-0">Youtube</h6>
+                                    <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
+                                </div>
+                                <div class="w-100 d-flex mt-3">
+                                    <div class="w-75">
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-bold">Price: </span>
+                                            <span class="ms-3">$50</span>
+                                            <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
+                                                <span>Approximated Clicks: 600</span>
+                                                <span class="mx-4">|</span>
+                                                <span>Views: 300</span>
+                                                <span class="mx-4">|</span>
+                                                <span>Impressions: 5,000</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center my-3">
+                                            <span class="fw-bold">Date Range: </span>
+                                            <span class="ms-3"> 03 Feb 24 - 14 Feb 24</span>
+                                        </div>
+                                        <div class="d-flex align-items-center my-3">
+                                            <span class="fw-bold">Target URL: </span>
+                                            <span class="ms-3"> https://:Loremipsum.com</span>
+                                        </div>
+                                    </div>
+                                    <div class="w-25">
+                                        <img src="" />
+                                    </div>
+                                </div>
+                                <div class="w-100">
+                                    <span class="fw-bold">Ad Copy: </span>
+                                    <span>
+                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
+                                        inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
+                                        officia
+                                        harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
+                                        inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
+                                        officia
+                                        harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
+                                        inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
+                                        officia
+                                        harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-100 d-flex align-items-center px-4 py-3 disclaimer-container">
+                            <i class="pi pi-info-circle"></i>
+                            <span class="ms-3">
+                                {{disclaimer}}
+                            </span>
+                        </div>
+                        <div class="w-100 py-3">
+                            <p-checkbox label="I Understand the disclaimer." name="pizza" value="Mushroom" />
+                        </div>
+                        <div class="w-100 d-flex justify-content-between py-3">
+                            <div class="d-flex">
+                                <span class="fw-bold">Total Cost: </span>
+                                <span> $50</span>
+                            </div>
+                            <div class="d-flex">
+                                <p-button [outlined]="true" [label]="'Cancel'" />
+                                <p-button [outlined]="true" [label]="'Save'" />
+                                <p-button [label]="'Place Order'" (click)="showPaymentMethodModal()" />
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <app-footer></app-footer>
+            <!-- <app-footer></app-footer> -->
         </div>
+        <app-footer></app-footer>
     </div>
+    <p-dialog [draggable]="false" header="Confirm your Order" [modal]="true" [(visible)]="isPaymentModalVisible"
+        [style]="{ width: '40%', 'min-width':'500px', 'margin-left':'19rem', 'border-radius':'15px' }">
+
+        <div class="container-fluid">
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                <span>Date</span>
+                <span>06 Sep 24</span>
+            </div>
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                <span>Payment method</span>
+                <div class="flex flex-column gap-2">
+                    <p-dropdown [options]="payMethodsList" optionLabel="name" placeholder="Select Payment Method">
+                        <ng-template pTemplate="selectedItem">
+                            <div class="flex align-items-center gap-2" *ngIf="selectedPayMethod">
+                                <img src="icons/visa-card.png" style="width: 38px" />
+                                <div>{{ selectedPayMethod.name }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-payMethod pTemplate="item">
+                            <div class="flex align-items-center gap-2">
+                                <img src="icons/visa-card.png" style="width: 38px" />
+                                <div>{{ payMethod.name }}</div>
+                            </div>
+                        </ng-template>
+                    </p-dropdown>
+                </div>
+            </div>
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                <span>Card number</span>
+                <span>**** **** **** 1234</span>
+            </div>
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                <span>Cardholder name</span>
+                <span>Lorem Ipsum</span>
+            </div>
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+                <h6 class="mb-0 fw-bold">Total Amount</h6>
+                <h6 class="mb-0 fw-bold">$50</h6>
+            </div>
+        </div>
+        <div class="w-100 mt-3">
+            <p-button label="Confirm Payment and Place Order" class="w-100-custom"
+                (onClick)="isPaymentModalVisible = false" />
+        </div>
+    </p-dialog>
+
+
+    <p-dialog [draggable]="false" header="1408 Main Street Scott City, MO" [modal]="true" [(visible)]="isReOrderModalVisible"
+        [style]="{ width: '70%', 'min-width':'500px', 'margin-left':'19rem', 'border-radius':'15px' }">
+
+        <div class="container-fluid">
+            <div class="w-100 py-2 border-bottom-dashed border-secondary-subtle tab-border-0">
+                <p-tabMenu [model]="platformList" [activeItem]="activePlatformItem"/>
+            </div>
+            <div class="row py-4">
+                <div class="col-1">
+                    <span>Ad-1</span>
+                </div>
+                <div class="col-4">
+                    <div class="flex flex-column gap-2">
+                        <label for="" class="fw-bold">Date Range</label>
+                        <p-calendar [iconDisplay]="'input'" [showIcon]="true" selectionMode="range" />
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="flex flex-column gap-2">
+                        <label for="" class="fw-bold">Date Range</label>
+                        <p-dropdown [options]="[{name:'$250'}]" optionLabel="name" placeholder="Ad Budget" />
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="d-flex justify-content-evenly pale-green px-2 py-3 mt-5">
+                        <small>Approximated Clicks: 600</small>
+                        <small>|</small>
+                        <small>Views: 300</small>
+                        <small>|</small>
+                        <small>Impressions: 5,000</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3 d-flex justify-content-end">
+            <p-button label="Cancel" [outlined]="true" (onClick)="isReOrderModalVisible = false" />
+            <p-button label="Review" (onClick)="isReOrderModalVisible = false" />
+        </div>
+    </p-dialog>
 </div>

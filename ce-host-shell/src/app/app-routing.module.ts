@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { loadRemoteModule } from '@angular-architects/module-federation';
+import { ComingSoonComponent } from './libs/components/coming-soon/coming-soon.component';
 
 const routes: Routes = [
   {
@@ -13,6 +14,10 @@ const routes: Routes = [
     path:'home',
     component: HomeComponent
   },
+  // {
+  //   path:'coming-soon',
+  //   component: ComingSoonComponent
+  // },
   {
     path:'ce-auth-client',
     loadChildren:()=>{
@@ -28,7 +33,8 @@ const routes: Routes = [
     loadChildren:()=>{
       return loadRemoteModule({
         type:'module',
-        remoteEntry:"http://localhost:4002/remoteEntry.js",
+        remoteEntry:"https://adacity-dev.firebaseapp.com/remoteEntry.js",
+        // remoteEntry:"http://localhost:4002/remoteEntry.js",
         exposedModule:"./AdacityModule"
       }).then(m => m.AdacityModule).catch(err => console.log(err));
     }

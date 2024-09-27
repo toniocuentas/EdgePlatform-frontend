@@ -12,6 +12,7 @@ export class HomeComponent {
   historyList: any;
   menuShow: boolean = false;
   showLoginDialog: boolean = false;
+  isComingSoon: boolean = false;
   constructor() {
     this.items = [
       { label: 'About', },
@@ -39,5 +40,14 @@ export class HomeComponent {
 
   openLoginDialog(){
     this.showLoginDialog = true;
+  }
+
+  navigateToComingSoon(){
+    this.isComingSoon = true;
+    this.menuShow = false;
+  }
+  backtoHome(){
+    this.isComingSoon = false;
+    this.menuShow = false;
   }
 }

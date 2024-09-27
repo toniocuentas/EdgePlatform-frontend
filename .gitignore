@@ -43,7 +43,15 @@ Thumbs.db
 /.vs
 /adacity/node_modules
 /adacity/.angular
+/adacity/dist
+/adacity/public
 /ce-auth-client/node_modules
 /ce-auth-client/.angular
+/ce-auth-client/public
+/ce-auth-client/dist
 /ce-host-shell/node_modules
 /ce-host-shell/.angular
+/ce-host-shell/dist
+/ce-host-shell/public
+adacity/.firebase/hosting.cHVibGlj.cache
+adacity/.firebase/hosting.ZGlzdA.cache

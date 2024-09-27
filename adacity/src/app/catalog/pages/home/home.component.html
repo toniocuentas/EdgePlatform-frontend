@@ -13,19 +13,20 @@
                     </p-inputGroup>
                 </div>
                 <div class="d-flex">
-                    <p-button icon="pi pi-sync" severity="secondary" />
-                    <p-button icon="pi pi-filter" label="Filter" severity="secondary" />
-                    <p-button label="Add New" (onClick)="showAddListingDialog()" />
+                    <p-button icon="pi pi-sync" severity="secondary" *ngIf="!isFromAddMoreListing"/>
+                    <p-button icon="pi pi-filter" label="Filter" severity="secondary" *ngIf="!isFromAddMoreListing"/>
+                    <p-button [label]="!!isFromAddMoreListing ? 'Continue Order' : 'Add New'" 
+                    [icon]="!!isFromAddMoreListing ? 'pi pi-arrow-right' : ''" iconPos="right" (onClick)="handleCTAClick()" />
                 </div>
             </div>
             <div class="mt-2">
-                <app-orders-table [data]="products" [showSelectAll]="true" [columns]="tableColumns" [rows]="10" (clickRow)="onSelectRow($event)"
-                [showActions]="true" [showEditIcon]="true" [showAddIcon]="true"></app-orders-table>
+                <app-orders-table [data]="products" [checkedAll]="isFromAddMoreListing" [showSelectAll]="true" [columns]="tableColumns" [rows]="10"
+                (clickAddIcon)="onClickAddIcon()" (clickEditIcon)="onClickEdit()" [showActions]="true" [showEditIcon]="true" [showAddIcon]="true"></app-orders-table>
             </div>
         </div>
         <app-footer [guideKeys]="guideKeys"></app-footer>
         <p-dialog [draggable]="false" header="Add Real Estate Listing" [modal]="true" [(visible)]="isAddListingVisible"
-            [style]="{ width: '70%', 'margin-left':'15rem' }">
+            [style]="{ width: '70%', 'margin-left':'19rem' }">
             <div class="row">
                 <div class="col-md-6 pb-3">
                     <div class="w-100 flex flex-column">
@@ -125,18 +126,19 @@
             <div class="flex justify-content-end gap-2">
                 <p-button label="Cancel" [outlined]="true" severity="secondary"
                     (onClick)="isAddListingVisible = false" />
-                <p-button label="Save" (onClick)="isAddListingVisible = false" />
+                <p-button label="Update" [outlined]="true" severity="secondary" (onClick)="isAddListingVisible = false" />
+                <p-button label="Create Order" (onClick)="isAddListingVisible = false" />
             </div>
         </p-dialog>
 
         <p-dialog [draggable]="false" header="Add Easy Order" [modal]="true" [(visible)]="isAddEasyOrderVisible"
-            [style]="{ width: '60%', 'margin-left':'15rem' }">
+            [style]="{ width: '60%', 'margin-left':'19rem' }">
 
             <div class="flex justify-content-end gap-2">
                 <a href="#" class="text-dark text-underline">Add More</a>
             </div>
             <div class="container-fluid">
-                <app-orders-table [columns]="easyOrderColumns" [showSelectAll]="true" [data]="easyOrderList" [paginator]="false"></app-orders-table>
+                <app-orders-table [columns]="easyOrderColumns" [checkedAll]="true" [showSelectAll]="true" [data]="products" [paginator]="false"></app-orders-table>
             </div>
             <div class="container-fluid easy-order-modal mt-4">
                 <h5 class="fw-bold mb-4">Choose Template</h5>
@@ -145,7 +147,7 @@
             <div class="container-fluid easy-order-modal my-4">
                 <h5 class="fw-bold">Platforms</h5>
                 <div class="d-flex flex-column w-100">
-                    <div class="d-flex align-items-center py-2">
+                    <!-- <div class="d-flex align-items-center py-2">
                         <img class="icons-small" src="icons/facebook.png" alt="facebook">
                         <span class="ms-2">
                             Vertical Social | Mobile First | Blast
@@ -154,10 +156,10 @@
                     <div class="d-flex align-items-center py-2">
                         <img class="icons-small" src="icons/instagram.png" alt="facebook">
                         <span class="ms-2">Vertical Blast | Social Mobile</span>
-                    </div>
+                    </div> -->
                     <div class="d-flex align-items-center py-2">
                         <img class="icons-small" src="icons/youtube.png" alt="facebook">
-                        <span class="ms-2">Video Ad | Gif Ad</span>
+                        <span class="ms-2">Listing Video Ad</span>
                     </div>
                 </div>
             </div>
@@ -183,7 +185,8 @@
             <div class="flex justify-content-end gap-2 mt-3">
                 <p-button label="Cancel" [outlined]="true" severity="secondary"
                     (onClick)="isAddEasyOrderVisible = false" />
-                <p-button label="Save" (onClick)="isAddEasyOrderVisible = false" />
+                <p-button label="Create"  (click)="gotoReviewOrder()"/>
+                <!-- (onClick)="isAddEasyOrderVisible = false" -->
             </div>
         </p-dialog>
     </div>
