@@ -33,8 +33,8 @@ const routes: Routes = [
     loadChildren:()=>{
       return loadRemoteModule({
         type:'module',
-        remoteEntry:"https://adacity-dev.firebaseapp.com/remoteEntry.js",
-        // remoteEntry:"http://localhost:4002/remoteEntry.js",
+        // remoteEntry:"https://adacity-dev.firebaseapp.com/remoteEntry.js",
+         remoteEntry:"http://localhost:4002/remoteEntry.js",
         exposedModule:"./AdacityModule"
       }).then(m => m.AdacityModule).catch(err => console.log(err));
     }

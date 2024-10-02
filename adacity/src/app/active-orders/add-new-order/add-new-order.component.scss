@@ -30,10 +30,12 @@
 
     .p-tabmenu-nav {
         padding-left: 0rem;
+
         & .p-menuitem-icon {
             color: #E04E08;
             font-size: 24pt;
         }
+
         & .p-tabmenuitem {
             &.p-highlight {
                 & .p-menuitem-text {
@@ -79,15 +81,18 @@
             & .p-tabview-nav-link {
                 padding: 12px 0.75rem;
                 background-color: #EAA17Eaa;
-                color:#000;
+                color: #000;
                 border-radius: 0;
+                
+                border: solid rgb(234 161 126 / 0%) !important;
             }
-            
+
             & .p-highlight {
                 & .p-tabview-nav-link {
                     border-bottom: 4px solid #E04E08;
                     background-color: #E04E08;
                     color: #fff;
+                    border: solid #E04E08 !important;
                 }
             }
         }
@@ -96,8 +101,9 @@
             & .p-tabview-panels {
                 padding: 0;
             }
-            & .p-tabview-panel{
-                & .container{
+
+            & .p-tabview-panel {
+                & .container {
                     padding: 0;
                 }
             }
@@ -197,5 +203,70 @@
 .border-none {
     &:focus-visible {
         outline: none !important;
+    }
+
+
+}
+
+.create-add-button {
+    position: relative;
+    // z-index: 200000;
+    float: inline-end;
+
+
+}
+
+.tabs {
+    display: inline-flex;
+}
+
+.pi-chevron-left {
+    cursor: pointer;
+}
+
+.stepper-grid-images {
+    cursor: pointer;
+    & .check {
+        height: 25px;
+        width: 25px;
+        background-color: #2AC76B;
+        color: #fff;
+        float: right;
+        position: absolute;
+        margin-left: 170px;
+        margin-top: 7px;
+        text-align: center;
+        font-weight: bold;
+    }
+}
+
+::ng-deep {
+    .p-radiobutton .p-radiobutton-box {
+        border: 2px solid #E04E08 !important;
+    }
+
+    .p-radiobutton .p-radiobutton-box.p-highlight {
+
+        background: #E04E08;
+    }
+}
+.upload-img{
+    border-radius: 3px;
+    opacity: 2.4;
+    background: #eaa17e61;
+    width: 198px;
+    height: 128px;
+    cursor: pointer;
+    margin: 1px;
+    display: flex;
+    align-items: center;
+    border: 1px dashed #E04E08;
+    justify-content: center;
+    span{
+        font-size: 15px;
+        font-weight: 400;
+        color: #000000;
+        font-family: "PT Sans";
+    line-height: 23px;
     }
 }

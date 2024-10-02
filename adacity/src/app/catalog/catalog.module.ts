@@ -8,6 +8,7 @@ import { ReviewOrderComponent } from './pages/review-order/review-order.componen
 
 
 
+
 @NgModule({
   declarations: [
     HomeComponent,
@@ -17,7 +18,8 @@ import { ReviewOrderComponent } from './pages/review-order/review-order.componen
     CommonModule,
     CatalogRoutingModule,
     SharedComponentsModule,
-    PrimengModule
+    PrimengModule,
+  
   ]
 })
 export class CatalogModule { }

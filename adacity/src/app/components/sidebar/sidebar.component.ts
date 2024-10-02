@@ -11,7 +11,6 @@ export class SidebarComponent implements OnInit {
   @Input() activeEl: string = 'catalog';
   ngOnInit(): void {
     console.log(this.activeEl)
-    // this.sidebarRef.showCloseIcon = false;
     if (this.sidebarRef != null)
       this.sidebarRef.initialized = true;
   }

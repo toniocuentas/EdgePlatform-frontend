@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-
+import { ActivatedRoute, Router } from '@angular/router';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-review-order',
   templateUrl: './review-order.component.html',
@@ -24,7 +24,7 @@ export class ReviewOrderComponent implements OnInit{
     { name: 'Mastercard', code: 'Cat2' },
     { name: 'Paypal ', code: 'Cat3' }
   ];
-  constructor(private _route:ActivatedRoute) {
+  constructor(private _route:ActivatedRoute ,private _router:Router ,private _location: Location) {
     this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
     this.activeAdItem = this.adList[0];
     this.selectedPayMethod = this.payMethodsList[0];
@@ -57,5 +57,8 @@ export class ReviewOrderComponent implements OnInit{
   
   reOrderItem(){
     this.isReOrderModalVisible = true;
+  }
+  backAddNewOrder(){
+    this._location.back()
   }
 }

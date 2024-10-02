@@ -8,6 +8,7 @@ import { MenuItem } from 'primeng/api';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
+  isSkipped: boolean = false;
   products: any;
   isAddEasyOrderVisible: boolean = false;
   isDetailsVisible: boolean = false;
@@ -37,6 +38,8 @@ export class HomeComponent {
   ];
   constructor(private _router:Router,private _route: ActivatedRoute, ){}
   ngOnInit() {
+    const skipChoice = sessionStorage.getItem('skipAddOrder');
+    this.isSkipped = skipChoice === 'true';
     this._route.queryParams
     .subscribe((params: any) => {
       if(!!params?.isFromAddIcon){
@@ -65,7 +68,13 @@ export class HomeComponent {
     this.isDetailsVisible = true;
   }
   showStartNewOrderMenuDialog() {
+    const skipChoice = sessionStorage.getItem('skipAddOrder');
+    if(skipChoice == 'skip'){
+      this.isStartNewOrderMenu = false;
+      this._router.navigate(['adacity/active-orders/add-new-order']);
+    }else{
     this.isStartNewOrderMenu = true;
+    }
   }
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
@@ -89,4 +98,11 @@ export class HomeComponent {
   gotoAddMoreListing(){
     this._router.navigate(['/adacity/catalog/home'],{queryParams:{isFromAddMoreListing:true}})
   }
+  handleSkipChange(event: any) {
+    this.isSkipped = event.checked;
+    sessionStorage.setItem('skipAddOrder', this.isSkipped.toString());
+    if (this.isSkipped) {
+
+    }
+}
 }

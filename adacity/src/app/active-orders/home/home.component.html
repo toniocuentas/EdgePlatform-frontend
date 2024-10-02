@@ -29,8 +29,8 @@
         
 
 
-        <p-dialog [draggable]="false" header="1408 Main Street Scott City, MO" [modal]="true" [(visible)]="isDetailsVisible"
-            [style]="{ width: '70%', 'margin-left':'19rem' }">
+        <p-dialog    [draggable]="false" header="1408 Main Street Scott City, MO" [modal]="true" [(visible)]="isDetailsVisible"
+            [style]="{ width: '70%', 'margin-left':'19rem' ,}">
             <div class="container">
                 <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)" />
             </div>
@@ -38,7 +38,8 @@
                 <div class="col-md-6">
                     <div class="flex flex-column gap-2">
                         <label for="">Date Range</label>
-                        <p-calendar />
+                        <p-calendar   [iconDisplay]="'input'" [showIcon]="true"
+                                                        selectionMode="range" />
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -56,7 +57,7 @@
                 </div>
             </div>
             <div class="flex justify-content-end gap-2">
-                <p-button label="Cancel" class="bg-transparent" [outlined]="true" (onClick)="isDetailsVisible = false" />
+                <p-button label="Close" class="bg-transparent" [outlined]="true" (onClick)="isDetailsVisible = false" />
                 <p-button label="Review" (onClick)="isDetailsVisible = false" />
             </div>
         </p-dialog>
@@ -91,6 +92,15 @@
                             Curated templates for simplicity and high performance
                         </p>
                     </div>
+                </div>
+                <div class="col-12 d-flex justify-content-end">
+                    <p-checkbox 
+                    value="skip" 
+                    inputId="ny" 
+                    [(ngModel)]="isSkipped" 
+                    (onChange)="handleSkipChange($event)"
+                ></p-checkbox>&nbsp;
+                <label for="ny" class="check-label">Remember my choice and skip this step next time</label>
                 </div>
             </div>
         </p-dialog>
@@ -147,7 +157,7 @@
                 </div>
             </div>
             <div class="flex justify-content-end gap-2 mt-3">
-                <p-button label="Cancel" [outlined]="true" severity="secondary"
+                <p-button label="Close" [outlined]="true" severity="secondary"
                     (onClick)="isAddEasyOrderVisible = false" />
                 <p-button label="Create" (onClick)="isAddEasyOrderVisible = false" />
             </div>

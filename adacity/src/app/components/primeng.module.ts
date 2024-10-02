@@ -41,7 +41,7 @@ import { StepperModule } from 'primeng/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TabViewModule } from 'primeng/tabview';
-
+import { MultiSelectModule } from 'primeng/multiselect';
 const modules = [
   AccordionModule,
   AutoCompleteModule,
@@ -83,7 +83,8 @@ const modules = [
   StepperModule,
   RadioButtonModule,
   InputSwitchModule,
-  TabViewModule
+  TabViewModule,
+  MultiSelectModule
 ];
 
 @NgModule({
