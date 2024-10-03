@@ -84,7 +84,7 @@ const modules = [
   RadioButtonModule,
   InputSwitchModule,
   TabViewModule,
-  MultiSelectModule
+  MultiSelectModule,
 ];
 
 @NgModule({

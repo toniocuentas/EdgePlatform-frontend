@@ -5,7 +5,7 @@
         <div class="container card m-4 pt-4">
             <div class="row mb-4">
                 <div class="col-1">
-                    <i class="pi pi-chevron-left"></i>
+                    <i class="pi pi-chevron-left" (click)="navigateBack()"></i>
                 </div>
                 <div class="col-10">
                     <div class="d-flex w-100 justify-content-between" *ngIf="!!isFromAddMore">
@@ -85,7 +85,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="w-100 d-flex align-items-center px-4 py-3 disclaimer-container">
+                    <div class="w-100 d-flex align-items-center px-4 py-3 danger-disclaimer">
                         <i class="pi pi-info-circle"></i>
                         <span class="ms-3">This is not the final content and assets, we might adjust them for better
                             results.</span>
