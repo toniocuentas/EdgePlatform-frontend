@@ -97,3 +97,45 @@ body::-webkit-scrollbar,
         text-align: center;
     }
 }
+
+
+.border-danger{
+    border: 1px solid red;
+}
+
+
+// /* For Chrome, Safari, Edge, and Opera */
+// input[type="number"]::-webkit-inner-spin-button,
+// input[type="number"]::-webkit-outer-spin-button {
+//     -webkit-appearance: none;
+//     margin: 0;
+// }
+
+// /* For Firefox */
+// input[type="number"] {
+//     -moz-appearance: textfield;
+// }
+
+
+/* Apply to all browsers */
+input[type="number"] {
+    appearance: textfield;
+    -webkit-appearance: none;  /* For Chrome, Safari, Edge */
+    -moz-appearance: textfield; /* For Firefox */
+}
+
+/* To remove the up and down arrows (spinners) in Firefox */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none; /* For WebKit browsers */
+    margin: 0;
+}
+
+
+
+.p-inputnumber, 
+:host ::ng-deep .p-inputnumber {
+    width: 100%;
+    // display: flex !important;  /* Flex layout for the component */
+}
+

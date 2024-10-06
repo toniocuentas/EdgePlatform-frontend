@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 
@@ -17,6 +18,10 @@ export class HomeComponent implements OnInit {
   selectedOrderTemplate: any;
   isFromAddMoreListing:boolean = false;
   easyOrderList: any;
+  realEstateListingForm ! : FormGroup ;
+  yearBuilt: Date | undefined;
+  currentYear: number = new Date().getFullYear();
+  selectedYear!: number;
   guideKeys: any = [{ icon: 'pi pi-pencil', label: 'Edit Item' }, { icon: 'pi pi-plus', label: 'Create Order' }];
   tableColumns = [
     { field: 'agentName', header: 'Agent Name' },
@@ -30,7 +35,7 @@ export class HomeComponent implements OnInit {
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
   ];
-  constructor(private _router: Router, private _route:ActivatedRoute) { }
+  constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder) { }
   ngOnInit() {
     this._route.queryParams
     .subscribe((params: any) => {
@@ -88,6 +93,33 @@ export class HomeComponent implements OnInit {
       { address: 'Test Address 4', city: 'Test City 4', price: 4, client: 'Test Client 4' }
     ];
 
+
+    this.realEstateListingForm = this.fb.group({
+
+      DatafeedListing: [false,Validators.required],
+      DfListingID: [null,Validators.required],
+      AgentID: [null,Validators.required],
+      MLSNumber: [null,Validators.required],
+      Address: [null,Validators.required],
+      City: [null,Validators.required],
+      State: [null,Validators.required],
+      Zip: [null,Validators.required],
+      Bedrooms: [null,Validators.required],
+      Bathrooms: [null,Validators.required],
+      HalfBaths: [null,Validators.required],
+      Price: [null,Validators.required],
+      DisplayPrice: [false,Validators.required],
+      MarketingText: [null,Validators.required],
+      YearBuilt: [null,Validators.required],
+      SQFT: [null,Validators.required],
+      Active: [false,Validators.required],
+      WaterFront: [false,Validators.required],
+      Luxury: [false,Validators.required],
+      PropertyPage: [null,Validators.required],
+      Notes: [null,Validators.required],
+
+    });
+
   }
 
   onActiveItemChange(event: MenuItem) {
@@ -123,4 +155,22 @@ export class HomeComponent implements OnInit {
   gotoReviewOrder(){
     this._router.navigate(['/adacity/catalog/review-order'],{queryParams:{isFromAddMore:true}})
   }
+
+  onSubmitRealEstateForm(){
+
+    this.isAddListingVisible = false
+
+    console.log("Form value",this.realEstateListingForm.value);
+    
+    
+  }
+
+  onDateSelect(event: Date): void {
+    if (event) {
+      this.selectedYear = event.getFullYear();
+      console.log("year",this.selectedYear);
+      
+    }
+}
+
 }

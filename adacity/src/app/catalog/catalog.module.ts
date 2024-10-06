@@ -19,6 +19,7 @@ import { ReviewOrderComponent } from './pages/review-order/review-order.componen
     CatalogRoutingModule,
     SharedComponentsModule,
     PrimengModule,
+    
   
   ]
 })

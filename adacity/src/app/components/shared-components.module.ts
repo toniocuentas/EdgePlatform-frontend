@@ -13,7 +13,8 @@ const exports = [
   HeaderComponent,
   FooterComponent,
   OrdersTableComponent,
-  ComingSoonComponent
+  ComingSoonComponent,
+  ReactiveFormsModule
 ];
 
 @NgModule({
