@@ -67,7 +67,7 @@ body::-webkit-scrollbar,
     }
 
     .p-inputtext {
-        padding: 0.5rem;
+        // padding: 0.5rem;
     }
     .easy-order-modal{
         & .p-dropdown{
@@ -99,6 +99,11 @@ body::-webkit-scrollbar,
 }
 
 
+.search-button{
+    margin-left: 0px !important;
+}
+
+
 .border-danger{
     border: 1px solid red;
 }
@@ -117,11 +122,13 @@ body::-webkit-scrollbar,
 // }
 
 
+
 /* Apply to all browsers */
 input[type="number"] {
     appearance: textfield;
     -webkit-appearance: none;  /* For Chrome, Safari, Edge */
-    -moz-appearance: textfield; /* For Firefox */
+    -moz-appearance: textfield;
+
 }
 
 /* To remove the up and down arrows (spinners) in Firefox */
@@ -139,3 +146,40 @@ input[type="number"]::-webkit-outer-spin-button {
     // display: flex !important;  /* Flex layout for the component */
 }
 
+
+::ng-deep {
+    .p-radiobutton .p-radiobutton-box {
+        border: 2px solid #E04E08 !important;
+    }
+
+    .p-radiobutton .p-radiobutton-box.p-highlight {
+
+        background: #E04E08;
+    }
+}
+.upload-img{
+    border-radius: 3px;
+    opacity: 2.4;
+    background: #eaa17e61;
+    width: 220px;
+    height: 130px;
+    cursor: pointer;
+    margin: 1px;
+    display: flex;
+    align-items: center;
+    border: 1px dashed #E04E08;
+    justify-content: center;
+    span{
+        font-size: 15px;
+        font-weight: 400;
+        color: #000000;
+        font-family: "PT Sans";
+    line-height: 23px;
+    }
+}
+.stepper-grid-images{
+    img{
+        width: 220px;
+        height: 130px;
+    }
+}

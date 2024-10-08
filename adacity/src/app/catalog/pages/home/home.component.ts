@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
@@ -10,6 +10,7 @@ import { MenuItem } from 'primeng/api';
 })
 export class HomeComponent implements OnInit {
   items: MenuItem[] | undefined;
+  listingEventType:boolean = false
   activeItem: MenuItem | undefined;
   products: any;
   isAddListingVisible: boolean = false;
@@ -22,6 +23,10 @@ export class HomeComponent implements OnInit {
   yearBuilt: Date | undefined;
   currentYear: number = new Date().getFullYear();
   selectedYear!: number;
+  selectedOrientation: string = 'horizontal';
+  verticalUploadImageArray:any = []
+  horizontalUploadImageArray:any = []
+  @ViewChild('fileInput') fileInput!: ElementRef;
   guideKeys: any = [{ icon: 'pi pi-pencil', label: 'Edit Item' }, { icon: 'pi pi-plus', label: 'Create Order' }];
   tableColumns = [
     { field: 'agentName', header: 'Agent Name' },
@@ -37,6 +42,7 @@ export class HomeComponent implements OnInit {
   ];
   constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder) { }
   ngOnInit() {
+    console.log(this.horizontalUploadImageArray)
     this._route.queryParams
     .subscribe((params: any) => {
       this.isFromAddMoreListing = !!params?.isFromAddMoreListing;
@@ -96,27 +102,27 @@ export class HomeComponent implements OnInit {
 
     this.realEstateListingForm = this.fb.group({
 
-      DatafeedListing: [false,Validators.required],
-      DfListingID: [null,Validators.required],
-      AgentID: [null,Validators.required],
-      MLSNumber: [null,Validators.required],
-      Address: [null,Validators.required],
-      City: [null,Validators.required],
-      State: [null,Validators.required],
-      Zip: [null,Validators.required],
-      Bedrooms: [null,Validators.required],
-      Bathrooms: [null,Validators.required],
-      HalfBaths: [null,Validators.required],
-      Price: [null,Validators.required],
-      DisplayPrice: [false,Validators.required],
-      MarketingText: [null,Validators.required],
-      YearBuilt: [null,Validators.required],
-      SQFT: [null,Validators.required],
-      Active: [false,Validators.required],
-      WaterFront: [false,Validators.required],
-      Luxury: [false,Validators.required],
-      PropertyPage: [null,Validators.required],
-      Notes: [null,Validators.required],
+      DatafeedListing: [''],
+      DfListingID: ['',Validators.required],
+      AgentID: ['',Validators.required],
+      MLSNumber: ['',Validators.required],
+      Address: ['',Validators.required],
+      City: ['',Validators.required],
+      State: ['',Validators.required],
+      Zip: ['',Validators.required],
+      Bedrooms: ['',Validators.required],
+      Bathrooms: ['',Validators.required],
+      HalfBaths: ['',Validators.required],
+      Price: ['',Validators.required],
+      DisplayPrice: [''],
+      MarketingText: ['',Validators.required],
+      YearBuilt: ['',Validators.required],
+      SQFT: ['',Validators.required],
+      Active: [''],
+      WaterFront: [''],
+      Luxury: [''],
+      PropertyPage: ['',Validators.required],
+      Notes: ['',Validators.required],
 
     });
 
@@ -140,12 +146,15 @@ export class HomeComponent implements OnInit {
   onClickAddIcon() {
     this._router.navigate(['/adacity/active-orders/home'], { queryParams: { isFromAddIcon: true } });
   }
-  onClickEdit() {
+  onClickEdit(eventType:any) {
+    this.listingEventType = eventType
     this.showAddListingDialog();
   }
-  handleCTAClick(){
+  handleCTAClick(eventType:any){
+    this.listingEventType = eventType
     if(this.isFromAddMoreListing){
       this.isAddEasyOrderVisible = true;
+    
     }
     else{
       this.showAddListingDialog();
@@ -157,10 +166,16 @@ export class HomeComponent implements OnInit {
   }
 
   onSubmitRealEstateForm(){
-
-    this.isAddListingVisible = false
-
-    console.log("Form value",this.realEstateListingForm.value);
+   
+      let realEstateListingFormData = {
+        horizontalImage:this.horizontalUploadImageArray,
+        verticalImage:this.verticalUploadImageArray,
+        formdata:this.realEstateListingForm.value
+      }
+      this.isAddListingVisible = false
+      localStorage.setItem('RealEstateListingFormData', JSON.stringify(realEstateListingFormData))
+    
+  
     
     
   }
@@ -168,9 +183,38 @@ export class HomeComponent implements OnInit {
   onDateSelect(event: Date): void {
     if (event) {
       this.selectedYear = event.getFullYear();
-      console.log("year",this.selectedYear);
-      
     }
+}
+
+onFileSelected(event: any): void {
+  const files: FileList = event.target.files;
+  if (files.length > 0) {
+    for (let i = 0; i < files.length; i++) {
+      this.uploadImage(files[i]);
+    }
+    event.target.value = '';
+  }
+}
+
+uploadImage(file: File): void {
+  const reader = new FileReader();
+  reader.readAsDataURL(file);
+  reader.onload = (event: any) => {
+    const url = event.target.result;
+    if(this.selectedOrientation == 'horizontal'){
+      this.horizontalUploadImageArray.push ({ image: url, selectedOrientation: 'horizontal' });
+    }else{
+      this.verticalUploadImageArray.push ({ image: url, selectedOrientation: 'vertical' });
+    }
+  };
+}
+
+triggerFileInput(): void {
+  this.fileInput.nativeElement.click();
+}
+
+onSubmit(){
+
 }
 
 }

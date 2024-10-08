@@ -153,8 +153,9 @@
 
             <p-dialog header="Select Ad Template" [draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
                 [style]="{ width: '50%', 'margin-left':'19rem' }">
+                <form  [formGroup]="addTemplateForm"></form>
                 <div class="flex flex-column gap-2">
-                    <p-dropdown [(ngModel)]="selectedTemplate" optionLabel="name" [options]="adTemplateList"
+                    <p-dropdown formControlName="addTemplate" [(ngModel)]="selectedTemplate" optionLabel="name" [options]="adTemplateList"
                         optionLabel="label" placeholder="Select Ad Template" />
                 </div>
                 <div class="w-100 my-3">
@@ -180,7 +181,7 @@
                     </span>
                 </div>
                 <div class="w-100 py-3">
-                    <p-checkbox label="I Understand the disclaimer." name="pizza" value="Mushroom" />
+                    <p-checkbox formControlName="checkDisclimer" label="I Understand the disclaimer." name="pizza" value="Mushroom" />
                 </div>
                 <div class="w-100 py-3">
                     <p-button [label]="'Add'" (click)="addMoreAd()" class="w-100-custom" />

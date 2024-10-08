@@ -11,6 +11,7 @@ import { MessageService } from 'primeng/api';
 })
 export class AddNewOrderComponent implements OnInit, OnChanges {
   listingForm!: FormGroup;
+  addTemplateForm!:FormGroup
   platformsList: Array<string> | undefined;
   selectedTemplate: any = ''
   categoriesList: any;
@@ -102,6 +103,11 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       client: ['', Validators.required],
       marketingText: ['', Validators.required],
     });
+
+    this.addTemplateForm = this.fb.group({
+      addTemplate: ['', Validators.required],
+      checkDisclimer: ['', Validators.required],
+    })
 
   }
   ngOnChanges() {

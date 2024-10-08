@@ -53,19 +53,37 @@
         }
     }
 
-    // .primary-tabs .p-tabmenu-nav {
-    //     & .p-tabmenuitem {
-    //         &.p-highlight {
-    //             & .p-menuitem-link {
-    //                 background-color: #E04E08 !important;
-    //                 padding-top: 0.5rem;
-    //                 padding-bottom: 0.5rem;
-    //             }
-    //         }
-
-    //         & .p-menuitem-text {
-    //             color: #fff !important;
-    //         }
-    //     }
-    // }
 }
+
+.check-label {
+    margin-right: 30px;
+}
+
+.clicks-tabs {
+    height: 48px;
+}
+
+.p-dropdown {
+    width: 100%;
+}
+
+::ng-deep {
+    span.p-menuitem-icon.pi.pi-youtube {
+        color    : #ff0000 !important;
+        font-size: 1.3rem;
+    }
+
+    span.p-menuitem-icon.pi.pi-instagram {
+        color    : #c13584 !important;
+        font-size: 1.3rem;
+    }
+
+    span.p-menuitem-icon.pi.pi-facebook {
+        color    : #1877F2 !important;
+        font-size: 1.3rem;
+    }
+
+
+}
+
+

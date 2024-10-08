@@ -275,40 +275,52 @@
 
     <p-dialog [draggable]="false" header="1408 Main Street Scott City, MO" [modal]="true" [(visible)]="isReOrderModalVisible"
         [style]="{ width: '70%', 'min-width':'500px', 'margin-left':'19rem', 'border-radius':'15px' }">
-
-        <div class="container-fluid">
-            <div class="w-100 py-2 border-bottom-dashed border-secondary-subtle tab-border-0">
-                <p-tabMenu [model]="platformList" [activeItem]="activePlatformItem"/>
-            </div>
-            <div class="row py-4">
-                <div class="col-1">
-                    <span>Ad-1</span>
+            <div class="container">
+                <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)"></p-tabMenu>
+              </div>
+              <ng-container *ngFor="let item of activeItem.data">
+              
+              <div class="row mt-2 mb-2">
+                <div class="col-md-1"> 
+                  <label for="">{{ item.label }}</label>
                 </div>
-                <div class="col-4">
-                    <div class="flex flex-column gap-2">
-                        <label for="" class="fw-bold">Date Range</label>
-                        <p-calendar [iconDisplay]="'input'" [showIcon]="true" selectionMode="range" />
-                    </div>
+                <div class="col-md-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="">Date Range</label>
+                    <p-calendar [iconDisplay]="'input'" [showIcon]="true" selectionMode="range" [(ngModel)]="item.dateRange" />
+                  </div>
                 </div>
-                <div class="col-2">
-                    <div class="flex flex-column gap-2">
-                        <label for="" class="fw-bold">Date Range</label>
-                        <p-dropdown [options]="[{name:'$250'}]" optionLabel="name" placeholder="Ad Budget" />
-                    </div>
+                <div class="col-md-2">
+                  <div class="flex flex-column gap-2">
+                    <label for="">Ad Budget</label>
+                    <p-dropdown 
+                    [options]="budget" 
+                    [(ngModel)]="item.budgetAmount" 
+                    optionLabel="name" 
+                    placeholder="Ad Budget">
+                  </p-dropdown>
+                  
+                  </div>
                 </div>
-                <div class="col-5">
-                    <div class="d-flex justify-content-evenly pale-green px-2 py-3 mt-5">
-                        <small>Approximated Clicks: 600</small>
-                        <small>|</small>
-                        <small>Views: 300</small>
-                        <small>|</small>
-                        <small>Impressions: 5,000</small>
-                    </div>
+                <div class="col-md-5">
+                  <label for=""></label>
+                  <div class="d-flex justify-content-evenly pale-green px-2 py-1 mt-2 align-items-center clicks-tabs">
+                    <small>Approximated Clicks: {{ item.clicks }}</small>
+                    <small>|</small>
+                    <small>Views: {{ item.views }}</small>
+                    <small>|</small>
+                    <small>Impressions: {{ item.impressions }}</small>
+                  </div>
                 </div>
-            </div>
-        </div>
+              </div>
+              <div class="col-md-12">
+                <hr class="hr">
+              </div>
+            </ng-container>
+              
+         
         <div class="mt-3 d-flex justify-content-end">
-            <p-button label="Cancel" [outlined]="true" (onClick)="isReOrderModalVisible = false" />
+            <p-button label="Close" [outlined]="true" (onClick)="isReOrderModalVisible = false" />
             <p-button label="Review" (onClick)="isReOrderModalVisible = false" />
         </div>
     </p-dialog>

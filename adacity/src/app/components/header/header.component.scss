@@ -29,10 +29,27 @@
         //     border: none !important;
         // }
     }
-    .p-dropdown{
-        border:none !important;
+  
+    .p-inputtextarea{
         outline: none;
         box-shadow: none !important;
-        background-color: transparent;
     }
+    input{
+        outline: none;
+        box-shadow: none !important;
+    }
+    .p-dropdown{
+    
+        outline: none;
+        box-shadow: none !important;
+        background-color: #F3F6F9 !important;
+    }
+    
+    .profile-menu {
+     background:transparent;
+     border: none;
+      }
+ 
 }
+
+

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { MenuItem } from 'primeng/api';
 @Component({
   selector: 'app-review-order',
   templateUrl: './review-order.component.html',
@@ -19,11 +20,20 @@ export class ReviewOrderComponent implements OnInit{
   selectedPayMethod:any;
   platformList:any;
   activePlatformItem:any;
+  items: MenuItem[] | undefined;
+  activeItem: any;
+  budget: any[] = [
+    { name: '$250' },
+    { name: '$350' },
+    { name: '$450' },
+    { name: '$550' }
+  ];
   payMethodsList = [
     { name: 'Visa', code: 'Cat1' },
     { name: 'Mastercard', code: 'Cat2' },
     { name: 'Paypal ', code: 'Cat3' }
   ];
+
   constructor(private _route:ActivatedRoute ,private _router:Router ,private _location: Location) {
     this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
     this.activeAdItem = this.adList[0];
@@ -45,6 +55,136 @@ export class ReviewOrderComponent implements OnInit{
           this.disclaimer = 'This is not the final content and assets, we might adjust them for better results.';
         }
     });
+    this.items = [
+      {
+        label: 'Youtube',
+        icon:'pi pi-youtube',
+        data:[
+            {
+              label: 'Ad-1',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-2',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-3',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-4',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-5',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            }
+            
+        ]
+      
+      },
+      {
+        label: 'Facebook',
+        icon:'pi pi-facebook',
+        data:[
+            {
+              label: 'Ad-1',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-2',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-3',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-4',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+           
+            
+        ]
+      
+      },
+
+      {
+        label: 'Instagram',
+        icon:'pi pi-instagram',
+        data:[
+            {
+              label: 'Ad-1',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-2',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-3',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            
+            
+        ]
+      
+      },
+     
+      
+    ];
+    
+ 
+    this.activeItem = this.items[0];
   }
 
   showPaymentMethodModal(){
@@ -60,5 +200,8 @@ export class ReviewOrderComponent implements OnInit{
   }
   backAddNewOrder(){
     this._location.back()
+  }
+  onActiveItemChange(event: MenuItem) {
+    this.activeItem = event;
   }
 }

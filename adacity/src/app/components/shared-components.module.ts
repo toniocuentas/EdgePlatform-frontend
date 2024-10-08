@@ -7,6 +7,9 @@ import { FooterComponent } from './footer/footer.component';
 import { OrdersTableComponent } from './orders-table/orders-table.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComingSoonComponent } from './coming-soon/coming-soon.component';
+import { InputComponent } from './input/input.component';
+import { SelectComponent } from './select/select.component';
+import { DatePickerComponent } from './date-picker/date-picker.component';
 
 const exports = [
   SidebarComponent,
@@ -14,7 +17,10 @@ const exports = [
   FooterComponent,
   OrdersTableComponent,
   ComingSoonComponent,
-  ReactiveFormsModule
+  ReactiveFormsModule,
+  InputComponent,
+  SelectComponent,
+  DatePickerComponent
 ];
 
 @NgModule({
@@ -23,7 +29,10 @@ const exports = [
     HeaderComponent,
     FooterComponent,
     OrdersTableComponent,
-    ComingSoonComponent
+    ComingSoonComponent,
+    InputComponent,
+    SelectComponent,
+    DatePickerComponent
   ],
   imports: [
     CommonModule,

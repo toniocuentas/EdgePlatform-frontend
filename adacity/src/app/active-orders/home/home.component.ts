@@ -17,8 +17,17 @@ export class HomeComponent {
   selectedOrderTemplate: any;
   easyOrderList: any;
   items: MenuItem[] | undefined;
-  activeItem: MenuItem | undefined;
-  guideKeys:any =[{icon:'pi pi-eye', label:'View'},{icon:'pi pi-window-maximize', label:'Extend Order'},{icon:'pi pi-sync', label:'Rerun Order'}];
+  activeItem: any;
+  budget: any[] = [
+    { name: '$250' },
+    { name: '$350' },
+    { name: '$450' },
+    { name: '$550' }
+  ];
+  
+  guideKeys:any =[{icon:'pi pi-eye', label:'View'},
+  {icon:'pi pi-window-maximize', label:'Extend Order'},
+  {icon:'pi pi-sync', label:'Rerun Order'}];
   tableColumns = [
     { field: 'platforms', header: 'Platforms' },
     { field: 'address', header: 'Address' },
@@ -51,10 +60,121 @@ export class HomeComponent {
       { platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Main Street Scott City, MO', date: '03 Feb 22 - 14 Feb 22', status: '<span class="badge bg-warning">Completed</span>', modified:'Marlbell - 8/23/2024',isComplete:true}
     ];
     this.items = [
-      { label: 'Ad-1', icon: '' },
+      {
+        label: 'Youtube',
+        icon:'pi pi-youtube',
+        data:[
+            {
+              label: 'Ad-1',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-2',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-3',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-4',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+           
+            
+        ]
+      
+      },
+      {
+        label: 'Facebook',
+        icon:'pi pi-facebook',
+        data:[
+            {
+              label: 'Ad-1',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-2',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-3',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+
+            
+        ]
+      
+      },
+
+      {
+        label: 'Instagram',
+        icon:'pi pi-instagram',
+        data:[
+            {
+              label: 'Ad-1',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+            {
+              label: 'Ad-2',
+              clicks: 600,
+              views: 300,
+              impressions: 5000,
+              dateRange: '01/01/2024 - 01/15/2024',
+              bugdetAmount:'$250'
+            },
+          
+            
+        ]
+      
+      },
+     
+      
     ];
+    
+ 
     this.activeItem = this.items[0];
+
+
+
   }
+
+
+  
+
+
 
   showAddListingDialog() {
     this.isStartNewOrderMenu = false;
@@ -79,6 +199,8 @@ export class HomeComponent {
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
   }
+  
+
   onSelectRow($event:any){
     this.showDetailsDialog();
   }
@@ -87,6 +209,7 @@ export class HomeComponent {
   }
   onClickSync(){
     this._router.navigate(['/adacity/active-orders/review-order'], {queryParams:{isFromSync:true}});
+    this.isDetailsVisible = false
   }
   onClickUseWebsite(){
     this.isComingSoon = true;
