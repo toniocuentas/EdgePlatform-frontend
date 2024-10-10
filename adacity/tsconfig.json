@@ -1,6 +1,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "baseUrl": "./src",
     "outDir": "./dist/out-tsc",
     "strict": true,
     "noImplicitOverride": true,
@@ -20,7 +21,16 @@
     "lib": [
       "ES2022",
       "dom"
-    ]
+    ],"paths": {
+      // "@env/*": ["environments/*"],
+      // "@components/*": ["app/components/*"],
+      // "@services": ["services"],
+      // "@core/*": ["app/core/*"],
+      "@models/*": ["app/models/*"],
+      // "@views/*": ["app/modules/*"],
+      // "@utils/*": ["app/utils/*"]
+    }
+
   },
   "include": [
     "src/**/*.ts",

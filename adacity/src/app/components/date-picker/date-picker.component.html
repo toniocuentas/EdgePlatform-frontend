@@ -1,1 +1,18 @@
-<p>date-picker works!</p>
+<div [formGroup]="parentForm">
+    <label class="font-semibold mb-2">{{ label }}</label>
+
+
+    <p-calendar *ngIf="this.pickerType == ''" id="yearBuilt" [formControlName]="formControlName"
+        [placeholder]="placeholder" [view]="view" dateFormat="{{dateFormat}}" [yearNavigator]="yearNavigator"
+        [iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" [readonlyInput]="true"
+        [ngClass]="{'ng-invalid ng-dirty': isInvalid}"></p-calendar>
+
+    <p-calendar  *ngIf="this.pickerType == 'rangePicker'"[iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" [readonlyInput]="true"
+        [placeholder]="placeholder" [ngClass]="{'ng-invalid ng-dirty': isInvalid}" selectionMode="range"
+        [formControlName]="formControlName">
+    </p-calendar>
+
+    <div *ngIf="isInvalid" class="text-danger">
+        <p *ngIf="control?.errors?.['required']">{{ clientError }}</p>
+    </div>
+</div>

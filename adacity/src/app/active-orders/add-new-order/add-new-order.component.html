@@ -8,13 +8,14 @@
                     <i class="pi pi-chevron-left"></i>
                 </div>
                 <div style="width: 95%;">
+                    
                     <div class="d-flex w-100 justify-content-start">
                         <h5 class="fw-bold">Add New Order</h5>
                     </div>
                     <div class="row">
                         <div class="col-6">
                             <div class="flex flex-column gap-2">
-                                <label for="">Category</label>
+                                 <label for="">Category</label> 
                                 <p-dropdown [options]="categoriesList" optionLabel="name"
                                     placeholder="Select Category" />
                             </div>
@@ -29,7 +30,7 @@
                     <div class="flex flex-column gap-2">
                         <label>Platforms</label>
                         <p-multiSelect [filter]="true" [options]="platform" optionLabel="name"
-                            placeholder="Please Select Platforms" [(ngModel)]="platformArray"
+                            placeholder="Please Select Platforms" 
                             (onChange)="onChipsAdd($event)" optionLabel="name" display="chip" [maxSelectedLabels]="10"
                             (onSelectAllChange)="onChipsAllAdd($event)" />
                     </div>
@@ -84,56 +85,92 @@
                                             <img src="assets/order-main.png" alt="">
                                         </div>
                                     </div>
-                                    <div class="container">
-                                        <div class="row">
-                                            <div class="col-6">
-                                                <div class="flex flex-column gap-2">
-                                                    <label for="" class="mb-2">Ad Name</label>
-                                                    <input pInputText />
+                                    <form [formGroup]="addNewForm">
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="flex flex-column gap-2">
+                                                        <app-input 
+                                                            label="Ad Name"
+                                                            type="text"
+                                                            formControlName="adName"
+                                                            placeholder="Ad Name"
+                                                            [isValid]="addNewForm.controls['adName'].valid"
+                                                            clientError="Ad Name is required *" 
+                                                            [parentForm]="addNewForm">
+                                                        </app-input>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="flex flex-column gap-2">
+                                                        <app-input 
+                                                            label="Price"
+                                                            type="text"
+                                                            formControlName="price"
+                                                            placeholder="Price"
+                                                            [isValid]="addNewForm.controls['price'].valid"
+                                                            clientError="Price is required *" 
+                                                            [parentForm]="addNewForm">
+                                                        </app-input>
+                                                    </div>
+                                                    <div class="d-flex justify-content-evenly pale-yellow mt-2 py-1 pt-4">
+                                                        <small>Approximated Clicks: 600</small>
+                                                        <small>|</small>
+                                                        <small>Views: 300</small>
+                                                        <small>|</small>
+                                                        <small>Impressions: 5,000</small>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="col-6">
-                                                <div class="flex flex-column gap-2">
-                                                    <label for="" class="mb-2">Price</label>
-                                                    <input pInputText />
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="flex flex-column gap-2">
+                                                                 
+                                                        <app-date-picker
+                            formControlName="dateRange"
+                            placeholder="Date"
+                            label="Date"
+                            [isValid]="addNewForm.controls['dateRange'].valid"
+                            clientError="Date required *" 
+                            [parentForm]="addNewForm"
+                            pickerType="rangePicker"
+                          >
+                          </app-date-picker>
+                                   
+                                                    </div>
                                                 </div>
-                                                <div class="d-flex justify-content-evenly pale-yellow mt-2 py-1 pt-4">
-                                                    <small>Approximated Clicks: 600</small>
-                                                    <small>|</small>
-                                                    <small>Views: 300</small>
-                                                    <small>|</small>
-                                                    <small>Impressions: 5,000</small>
+                                                <div class="col-6">
+                                                    <div class="flex flex-column gap-2">
+                                                        <app-input 
+                                                            label="Target URL"
+                                                            type="text"
+                                                            formControlName="targetUrl"
+                                                            placeholder="Target URL"
+                                                            [isValid]="addNewForm.controls['targetUrl'].valid"
+                                                            clientError="Target URL is required *" 
+                                                            [parentForm]="addNewForm">
+                                                        </app-input>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="w-100">
+                                                <div class="flex flex-column">
+                                                    <app-textarea 
+                                                        label="Marketing Text"
+                                                        rows="5"
+                                                        formControlName="marketingText"
+                                                        placeholder="Marketing Text"
+                                                        [isValid]="addNewForm.controls['marketingText'].valid"
+                                                        clientError="Marketing text is required *" 
+                                                        [parentForm]="addNewForm">
+                                                    </app-textarea>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-6">
-                                                <div class="flex flex-column gap-2">
-                                                    <label for="" class="mb-2">Date Range</label>
-                                                    <p-calendar [iconDisplay]="'input'" [showIcon]="true"
-                                                        selectionMode="range" />
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="flex flex-column gap-2">
-                                                    <label for="" class="mb-2">Target URL</label>
-                                                    <input pInputText />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="w-100">
-                                            <div class="flex flex-column">
-                                                <label for="" class="mb-2">Ad Copy</label>
-                                                <textarea rows="5" cols="30" pInputTextarea></textarea>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="d-flex flex-wrap justify-content-between align-items-center small-tabs mt-3">
-                                            <p-tabMenu [model]="imagesTabList" [activeItem]="activeImageTabList" />
-                                            <small>Ad Copy - 96 of 120 recommended characters.</small>
-                                        </div> -->
-                                    </div>
+                                    </form>
+                                    
                                 </div>
+                           
                             </p-tabPanel>
 
                         </p-tabView>
@@ -141,22 +178,30 @@
                     <!-- <div class="w-100 primary-tabs mt-4">
                         <p-tabMenu [model]="platformList" [activeItem]="activePlatformItem" [trackBy]="trackByFn"/>
                     </div> -->
+              
                     <div class="flex justify-content-end gap-2 mb-3 mt-4" *ngIf="adList.length != []">
                         <p-button label="Save & Close" [outlined]="true" severity="secondary"
                             [routerLink]="['/adacity/active-orders/home']" />
                         <!-- <p-button label="Save" [outlined]="true" /> -->
-                        <p-button label="Review Order" (click)="gotoReviewOrder()" />
+                        <p-button label="Review Order" [disabled]="this.addNewForm.invalid" (click)="gotoReviewOrder()" />
 
                     </div>
                 </div>
             </div>
 
-            <p-dialog header="Select Ad Template" [draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
+            <p-dialog header="Select Ad Template"[draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
                 [style]="{ width: '50%', 'margin-left':'19rem' }">
-                <form  [formGroup]="addTemplateForm"></form>
+                <form  [formGroup]="addTemplateForm">
                 <div class="flex flex-column gap-2">
-                    <p-dropdown formControlName="addTemplate" [(ngModel)]="selectedTemplate" optionLabel="name" [options]="adTemplateList"
-                        optionLabel="label" placeholder="Select Ad Template" />
+                    <app-select
+                    formControlName="addTemplate"
+                    [isValid]="addTemplateForm.controls['addTemplate'].valid"
+                    clientError="Select ad template required *" 
+                    [parentForm]="addTemplateForm"
+                    [items]="adTemplateList"
+                    placeholder="Select Ad Template"
+                    label="Select Ad Template"
+                    ></app-select>
                 </div>
                 <div class="w-100 my-3">
                     <span class="fw-bold">Desription</span>
@@ -181,10 +226,21 @@
                     </span>
                 </div>
                 <div class="w-100 py-3">
-                    <p-checkbox formControlName="checkDisclimer" label="I Understand the disclaimer." name="pizza" value="Mushroom" />
+                    <app-checkbox 
+                    label="I Understand the disclaimer."
+                    formControlName="checkDisclimer"
+                    binary="true"
+                    
+                    [parentForm]="addTemplateForm"
+                    name="disclaimer"
+                    >
+                  </app-checkbox>
+                  
+                
                 </div>
+            </form>
                 <div class="w-100 py-3">
-                    <p-button [label]="'Add'" (click)="addMoreAd()" class="w-100-custom" />
+                    <p-button [label]="'Add'" [disabled]="this.addTemplateForm.invalid" (click)="addMoreAd()" class="w-100-custom" />
                 </div>
             </p-dialog>
 
@@ -287,169 +343,164 @@
                                     <h5 class="fw-bold mt-5" *ngIf="isEditListingFormVisible">Edit Real Estate Listing
                                     </h5>
                                     <form [formGroup]="listingForm" *ngIf="isEditListingFormVisible" >
-                                    <div class="row mt-2" >
-                                        
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Agent</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="agent" 
-                                              [ngClass]="{'is-invalid': listingForm.get('agent')?.invalid && listingForm.get('agent')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('agent')?.invalid && listingForm.get('agent')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('agent')?.errors?.['required']">This field is required.</small>
+                                        <div class="row mt-2">
+
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Agent"
+                                                  type="text" 
+                                                  formControlName="agent" 
+                                                  placeholder="Agent"
+                                                  [isValid]="listingForm.controls['agent'].valid"
+                                                  clientError="Agent is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Client ID</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="clientId" 
-                                              [ngClass]="{'is-invalid': listingForm.get('clientId')?.invalid && listingForm.get('clientId')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('clientId')?.invalid && listingForm.get('clientId')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('clientId')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Client ID"
+                                                  type="text" 
+                                                  formControlName="clientId" 
+                                                  placeholder="Client ID"
+                                                  [isValid]="listingForm.controls['clientId'].valid"
+                                                  clientError="Client ID is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Description</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="description" 
-                                              [ngClass]="{'is-invalid': listingForm.get('description')?.invalid && listingForm.get('description')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('description')?.invalid && listingForm.get('description')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('description')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Description"
+                                                  type="text" 
+                                                  formControlName="description" 
+                                                  placeholder="Description"
+                                                  [isValid]="listingForm.controls['description'].valid"
+                                                  clientError="Description is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Address</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="address" 
-                                              [ngClass]="{'is-invalid': listingForm.get('address')?.invalid && listingForm.get('address')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('address')?.invalid && listingForm.get('address')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('address')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Address"
+                                                  type="text" 
+                                                  formControlName="address" 
+                                                  placeholder="Address"
+                                                  [isValid]="listingForm.controls['address'].valid"
+                                                  clientError="Address is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>City</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="city" 
-                                              [ngClass]="{'is-invalid': listingForm.get('city')?.invalid && listingForm.get('city')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('city')?.invalid && listingForm.get('city')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('city')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="City"
+                                                  type="text" 
+                                                  formControlName="city" 
+                                                  placeholder="City"
+                                                  [isValid]="listingForm.controls['city'].valid"
+                                                  clientError="City is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>State</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="state" 
-                                              [ngClass]="{'is-invalid': listingForm.get('state')?.invalid && listingForm.get('state')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('state')?.invalid && listingForm.get('state')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('state')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="State"
+                                                  type="text" 
+                                                  formControlName="state" 
+                                                  placeholder="State"
+                                                  [isValid]="listingForm.controls['state'].valid"
+                                                  clientError="State is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Zip</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="zip" 
-                                              [ngClass]="{'is-invalid': listingForm.get('zip')?.invalid && listingForm.get('zip')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('zip')?.invalid && listingForm.get('zip')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('zip')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Zip"
+                                                  type="text" 
+                                                  formControlName="zip" 
+                                                  placeholder="Zip Code"
+                                                  [isValid]="listingForm.controls['zip'].valid"
+                                                  clientError="Zip code is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Price</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="price" 
-                                              [ngClass]="{'is-invalid': listingForm.get('price')?.invalid && listingForm.get('price')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('price')?.invalid && listingForm.get('price')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('price')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Price"
+                                                  type="text" 
+                                                  formControlName="price" 
+                                                  placeholder="Price"
+                                                  [isValid]="listingForm.controls['price'].valid"
+                                                  clientError="Price is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Property Page</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="propertyPage" 
-                                              [ngClass]="{'is-invalid': listingForm.get('propertyPage')?.invalid && listingForm.get('propertyPage')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('propertyPage')?.invalid && listingForm.get('propertyPage')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('propertyPage')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Property Page"
+                                                  type="text" 
+                                                  formControlName="propertyPage" 
+                                                  placeholder="Property Page"
+                                                  [isValid]="listingForm.controls['propertyPage'].valid"
+                                                  clientError="Property Page is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-6 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Client</label>
-                                            <input 
-                                              type="text" 
-                                              pInputText 
-                                              formControlName="client" 
-                                              [ngClass]="{'is-invalid': listingForm.get('client')?.invalid && listingForm.get('client')?.touched}"
-                                            />
-                                            <div *ngIf="listingForm.get('client')?.invalid && listingForm.get('client')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('client')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-6 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-input 
+                                                  label="Client"
+                                                  type="text" 
+                                                  formControlName="client" 
+                                                  placeholder="Client"
+                                                  [isValid]="listingForm.controls['client'].valid"
+                                                  clientError="Client is required."
+                                                  [parentForm]="listingForm">
+                                                </app-input>
+                                              </div>
                                             </div>
-                                          </div>
-                                        </div>
-                                      
-                                        <div class="col-md-12 pt-3">
-                                          <div class="flex flex-column gap-2">
-                                            <label>Marketing Text</label>
-                                            <textarea rows="5" pInputText formControlName="marketingText"></textarea>
-                                            <div *ngIf="listingForm.get('marketingText')?.invalid && listingForm.get('marketingText')?.touched" class="invalid-feedback">
-                                              <small *ngIf="listingForm.get('marketingText')?.errors?.['required']">This field is required.</small>
+                                          
+                                            <div class="col-md-12 pt-3">
+                                              <div class="flex flex-column gap-2">
+                                                <app-textarea 
+                                                  label="Marketing Text"
+                                                  rows="5" 
+                                                  formControlName="marketingText" 
+                                                  placeholder="Marketing Text"
+                                                  [isValid]="listingForm.controls['marketingText'].valid"
+                                                  clientError="Marketing Text is required." 
+                                                  [parentForm]="listingForm">
+                                                </app-textarea>
+                                              </div>
                                             </div>
+                                          
                                           </div>
-                                        </div>
-                                  
-                                      </div>
+                                          
                                     </form>
                                 </div>
                                 <div class="flex pt-4 justify-content-between">

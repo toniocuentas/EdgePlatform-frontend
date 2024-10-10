@@ -1,0 +1,29 @@
+input{
+    color: #4b5563;
+    background: #ffffff;
+    padding: 0.75rem 0.75rem;
+    border: 1px solid #d1d5db;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    border-radius: 6px;
+
+}
+p-inputNumber{
+   width: 100%;
+}
+p{
+    margin: 0px;
+    font-size: 13px;
+}
+input[type="number"] {
+    appearance: textfield;
+    -webkit-appearance: none;  /* For Chrome, Safari, Edge */
+    -moz-appearance: textfield;
+
+}
+
+/* To remove the up and down arrows (spinners) in Firefox */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none; /* For WebKit browsers */
+    margin: 0;
+}

@@ -1,1 +1,30 @@
-<p>input works!</p>
+
+  <div [formGroup]="parentForm">
+    <label class="font-semibold mb-2">{{ label }}</label>
+    <input *ngIf="mode ==''"
+      type="{{type}}"
+      pInputText
+      [formControlName]="formControlName" 
+      [placeholder]="placeholder"  
+      [ngClass]="{'is-invalid': isInvalid}" 
+      class="flex-auto"
+      id="{{id}}"
+      autocomplete="off"
+      class="form-control input"
+    /> 
+    <p-inputNumber *ngIf="mode !=''"
+      [formControlName]="formControlName" 
+      [placeholder]="placeholder"  
+      [ngClass]="{'is-invalid': isInvalid}" 
+      id="{{id}}"
+      autocomplete="off"
+      class=" full-width-input-number" 
+      [minFractionDigits]="2"  [maxFractionDigits]="5" 
+    mode="decimal" 
+   /> 
+
+    <div *ngIf="isInvalid" class="text-danger">
+      <p *ngIf="control?.errors?.['required']">{{ clientError }}</p>
+    </div>
+  </div>
+  

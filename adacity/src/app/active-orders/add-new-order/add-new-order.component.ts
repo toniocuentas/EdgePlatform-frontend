@@ -11,6 +11,7 @@ import { MessageService } from 'primeng/api';
 })
 export class AddNewOrderComponent implements OnInit, OnChanges {
   listingForm!: FormGroup;
+  addNewForm!:FormGroup
   addTemplateForm!:FormGroup
   platformsList: Array<string> | undefined;
   selectedTemplate: any = ''
@@ -42,7 +43,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   platform: any = []
   constructor(private cdr: ChangeDetectorRef, private _router: Router, private messageService: MessageService,private fb: FormBuilder) {
     this.adList = [];//, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }
-    this.adTemplateList = [{ label: 'Ad-Template-1', icon: '' }, { label: 'Ad-Template-2', icon: '' }];//, { label: 'Ad-Template-2', icon: '' }, { label: 'Ad-Template-3', icon: '' }
+    this.adTemplateList = [{ name: 'Ad-Template-1', icon: '' }, { name: 'Ad-Template-2', icon: '' }];//, { label: 'Ad-Template-2', icon: '' }, { label: 'Ad-Template-3', icon: '' }
     this.activeAdItem = this.adList[0];
     this.platformList = [];
     this.activePlatformItem = this.platformList[0];
@@ -89,6 +90,14 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       { name: 'Item 2', code: 'Item2' },
       { name: 'Item 3', code: 'Item3' }
     ];
+    
+    this.addNewForm = this.fb.group({
+      adName: ['', Validators.required],
+      price: ['', Validators.required],
+      dateRange: [null], 
+      targetUrl: ['', Validators.required],
+      marketingText: ['', Validators.required],
+    });
 
     this.listingForm = this.fb.group({
       agent: ['', Validators.required],
@@ -106,8 +115,8 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
 
     this.addTemplateForm = this.fb.group({
       addTemplate: ['', Validators.required],
-      checkDisclimer: ['', Validators.required],
-    })
+      checkDisclimer: [false, Validators.requiredTrue], 
+    });
 
   }
   ngOnChanges() {

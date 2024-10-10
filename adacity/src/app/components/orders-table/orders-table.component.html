@@ -15,7 +15,7 @@
             <td *ngIf="showSelectAll"><p-checkbox [binary]="true" inputId="binary" [ngModel]="checkedAll"/></td>
             <td *ngFor="let col of columns" [innerHTML]="product[col.field]"  class="cursor" [ngStyle]="{'white-space': 'nowrap'}"></td>
             <td class="d-flex" *ngIf="!!showActions">
-                <i class="text-primary cursor pi pi-pencil mx-2" *ngIf="showEditIcon" pTooltip="Edit Item" tooltipPosition="top" (click)="onClickEdit()"></i>
+                <i class="text-primary cursor pi pi-pencil mx-2" *ngIf="showEditIcon" pTooltip="Edit Item" tooltipPosition="top" (click)="onClickEdit(product)"></i>
                 <i class="text-primary cursor pi pi-plus mx-2" *ngIf="showAddIcon" pTooltip="Create Order" tooltipPosition="top" (click)="onClickAdd()"></i>
                 <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView()"></i>
                 <i class="text-primary cursor pi pi-window-maximize mx-2"  *ngIf="(showMaximizeIcon && !showSyncIcon) || (showSyncIcon && !product['isComplete'])" pTooltip="Extend Order" tooltipPosition="top" (click)="openDetails()"></i>

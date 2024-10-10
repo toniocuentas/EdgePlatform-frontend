@@ -21,222 +21,300 @@
             </div>
             <div class="mt-2">
                 <app-orders-table [data]="products" [checkedAll]="isFromAddMoreListing" [showSelectAll]="true" [columns]="tableColumns" [rows]="10"
-                (clickAddIcon)="onClickAddIcon()" (clickEditIcon)="onClickEdit(false)" [showActions]="true" [showEditIcon]="true" [showAddIcon]="true"></app-orders-table>
+                (clickAddIcon)="onClickAddIcon()"   (clickEditIcon)="onClickEdit($event)" [showActions]="true" [showEditIcon]="true" [showAddIcon]="true"></app-orders-table>
             </div>
         </div>
         <app-footer [guideKeys]="guideKeys"></app-footer>
-        <p-dialog [draggable]="false" header="{{this.listingEventType == true ? 'Add': 'Edit'}} Real Estate Listing" [modal]="true" [(visible)]="isAddListingVisible"
+        <p-dialog [draggable]="false" header="{{this.listingEventType == true ? 'Add': 'Edit'}} Real Estate Listing" [modal]="true"  
+          [(visible)]="isAddListingVisible"
             [style]="{ width: '70%', 'margin-left':'19rem' }">
             <form [formGroup]="realEstateListingForm" >
                 <div class="row">
-                    
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="DfListingID" class="font-semibold mb-2">Data Feed Listing ID</label>
-                            <input pInputText type="number" id="DfListingID" placeholder="Data Feed Listing ID" formControlName="DfListingID" class="flex-auto"  
-                            [ngClass]="{'border-danger': realEstateListingForm.get('DfListingID')?.invalid && (realEstateListingForm.get('DfListingID')?.touched || realEstateListingForm.get('DfListingID')?.dirty)}" autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('DfListingID')?.invalid && (realEstateListingForm.get('DfListingID')?.touched || realEstateListingForm.get('DfListingID')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('DfListingID')?.errors?.['required']">Data feed listing id required *</small>
+                            <app-input label="Data Feed Listing ID"
+                            type="number"
+                           formControlName="DfListingID"
+                           placeholder="Data Feed Listing ID"
+                           id="DfListingID"
+                           [isValid]="realEstateListingForm.controls['DfListingID'].valid"
+                           clientError="Data feed listing id required *" 
+                           [parentForm]="realEstateListingForm"></app-input>
+                            </div>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-input label="Agent ID"
+                            type="number"
+                           formControlName="agentId"
+                           placeholder="Agent ID"
+                           id="AgentID"
+                           [isValid]="realEstateListingForm.controls['agentId'].valid"
+                           clientError="Agent id required *" 
+                           [parentForm]="realEstateListingForm"></app-input>
+                            </div>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-input 
+                            label="MSL Number"
+                            type="text"
+                            formControlName="MLSNumber"
+                            placeholder="MSL Number"
+                            id="MLSNumber"
+                            [isValid]="realEstateListingForm.controls['MLSNumber'].valid"
+                            clientError="MSL number required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
+                    </div>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-input 
+                            label="Address"
+                            type="text"
+                            formControlName="address"
+                            placeholder="Address"
+                            id="Address"
+                            [isValid]="realEstateListingForm.controls['address'].valid"
+                            clientError="Address required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
+                    </div>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-input 
+                            label="City"
+                            type="text"
+                            formControlName="city"
+                            placeholder="City"
+                            id="City"
+                            [isValid]="realEstateListingForm.controls['city'].valid"
+                            clientError="City required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
+                    </div>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-input 
+                            label="State"
+                            type="text"
+                            formControlName="State"
+                            placeholder="State"
+                            id="State"
+                            [isValid]="realEstateListingForm.controls['State'].valid"
+                            clientError="State required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
                         </div>
                     </div>
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="AgentID" class="font-semibold mb-2">Agent ID</label>
-                            <input pInputText type="number" id="AgentID" placeholder="Agent ID" formControlName="AgentID" class="flex-auto" 
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('AgentID')?.invalid && (realEstateListingForm.get('AgentID')?.touched || realEstateListingForm.get('AgentID')?.dirty) } " autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('AgentID')?.invalid && (realEstateListingForm.get('AgentID')?.touched || realEstateListingForm.get('AgentID')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('AgentID')?.errors?.['required']">Agent id required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="MLSNumber" class="font-semibold mb-2">MSL Number</label>
-                            <input pInputText id="MLSNumber" formControlName="MLSNumber" placeholder="MSL Number" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('MLSNumber')?.invalid && (realEstateListingForm.get('MLSNumber')?.touched || realEstateListingForm.get('MLSNumber')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('MLSNumber')?.invalid && (realEstateListingForm.get('MLSNumber')?.touched || realEstateListingForm.get('MLSNumber')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('MLSNumber')?.errors?.['required']"> Msl number required *</small>
+                            <app-input 
+                            label="Zip"
+                            type="number"
+                            formControlName="Zip"
+                            placeholder="Zip"
+                            id="Zip"
+                            [isValid]="realEstateListingForm.controls['Zip'].valid"
+                            clientError="Zip required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
                         </div>
                     </div>
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="Address" class="font-semibold mb-2">Address</label>
-                            <input pInputText id="Address" placeholder="Address" formControlName="Address" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('Address')?.invalid && (realEstateListingForm.get('Address')?.touched || realEstateListingForm.get('Address')?.dirty) } "
-                            autocomplete="off" />
-                        </div> 
-                        <div *ngIf="realEstateListingForm.get('Address')?.invalid && (realEstateListingForm.get('Address')?.touched || realEstateListingForm.get('Address')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('Address')?.errors?.['required']">Address required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="City" class="font-semibold mb-2">City</label>
-                            <input pInputText id="City" placeholder="City"  formControlName="City" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('City')?.invalid && (realEstateListingForm.get('City')?.touched || realEstateListingForm.get('City')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('City')?.invalid && (realEstateListingForm.get('City')?.touched || realEstateListingForm.get('City')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('City')?.errors?.['required']">City required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="State" class="font-semibold mb-2">State</label>
-                            <input pInputText id="State" placeholder="State" formControlName="State" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('State')?.invalid && (realEstateListingForm.get('State')?.touched || realEstateListingForm.get('State')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('State')?.invalid && (realEstateListingForm.get('State')?.touched || realEstateListingForm.get('State')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('State')?.errors?.['required']">State required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="Zip" class="font-semibold mb-2">Zip</label>
-                            <input pInputText type="number" placeholder="Zip" id="Zip" formControlName="Zip" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('Zip')?.invalid && (realEstateListingForm.get('Zip')?.touched || realEstateListingForm.get('Zip')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('Zip')?.invalid && (realEstateListingForm.get('Zip')?.touched || realEstateListingForm.get('Zip')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('Zip')?.errors?.['required']">Zip required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="Price" class="font-semibold mb-2">Price</label>
-                            <p-inputNumber  formControlName="Price" placeholder="Price" id="Price" mode="decimal" [minFractionDigits]="2"  [maxFractionDigits]="5" class=" full-width-input-number" 
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('Price')?.invalid && (realEstateListingForm.get('Price')?.touched || realEstateListingForm.get('Price')?.dirty) } "
-                            autocomplete="off"
-                            /> 
+                            <app-input 
+                            label="Price"
+                            type="text"
+                            formControlName="price"
+                            placeholder="Price"
+                            id="Price"
+                            mode="decimal" 
+                            [isValid]="realEstateListingForm.controls['price'].valid"
+                            clientError="Price required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
 
-        
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('Price')?.invalid && (realEstateListingForm.get('Price')?.touched || realEstateListingForm.get('Price')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('Price')?.errors?.['required']">Price required *</small>
                         </div>
                     </div>
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="Bedrooms" class="font-semibold mb-2">Bedrooms</label>
-                            <input pInputText id="Bedrooms" placeholder="Bedrooms"  formControlName="Bedrooms" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('Bedrooms')?.invalid && (realEstateListingForm.get('Bedrooms')?.touched || realEstateListingForm.get('Bedrooms')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('Bedrooms')?.invalid && (realEstateListingForm.get('Bedrooms')?.touched || realEstateListingForm.get('Bedrooms')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('Bedrooms')?.errors?.['required']">Bedrooms required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="Bathrooms" class="font-semibold mb-2">Bathrooms</label>
-                            <input pInputText id="Bathrooms" placeholder="Bathrooms" formControlName="Bathrooms" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('Bathrooms')?.invalid && (realEstateListingForm.get('Bathrooms')?.touched || realEstateListingForm.get('Bathrooms')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('Bathrooms')?.invalid && (realEstateListingForm.get('Bathrooms')?.touched || realEstateListingForm.get('Bathrooms')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('Bathrooms')?.errors?.['required']">Bathrooms required *</small>
+                            <app-input 
+                            label="Bedrooms"
+                            type="number"
+                            formControlName="Bedrooms"
+                            placeholder="Bedrooms"
+                            id="Bedrooms"
+                            [isValid]="realEstateListingForm.controls['Bedrooms'].valid"
+                            clientError="Bedrooms required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
                         </div>
                     </div>
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="HalfBaths" class="font-semibold mb-2">Half Baths</label>
-                            <input pInputText id="HalfBaths" placeholder="Half Baths" formControlName="HalfBaths" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('HalfBaths')?.invalid && (realEstateListingForm.get('HalfBaths')?.touched || realEstateListingForm.get('HalfBaths')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('HalfBaths')?.invalid && (realEstateListingForm.get('HalfBaths')?.touched || realEstateListingForm.get('HalfBaths')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('HalfBaths')?.errors?.['required']">Half baths required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-3">
-                        <div class="w-100 flex flex-column">
-                            <label for="SQFT" class="font-semibold mb-2">SQFT</label>
-                            <input pInputText id="SQFT" formControlName="SQFT" placeholder="SQFT" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('SQFT')?.invalid && (realEstateListingForm.get('SQFT')?.touched || realEstateListingForm.get('SQFT')?.dirty) } "
-                            autocomplete="off" />
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('SQFT')?.invalid && (realEstateListingForm.get('SQFT')?.touched || realEstateListingForm.get('SQFT')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('SQFT')?.errors?.['required']">Sqft required *</small>
+                            <app-input 
+                            label="Bathrooms"
+                            type="number"
+                            formControlName="Bathrooms"
+                            placeholder="Bathrooms"
+                            id="Bathrooms"
+                            [isValid]="realEstateListingForm.controls['Bathrooms'].valid"
+                            clientError="Bathrooms required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
                         </div>
                     </div>
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="yearBuilt" class="font-semibold mb-2">Year Built</label>
-                            <p-calendar id="yearBuilt" placeholder="Year Built" formControlName="YearBuilt" view="year" dateFormat="yy" [yearNavigator]="true" [yearRange]="'1900:' + currentYear"  (onSelect)="onDateSelect($event)"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('YearBuilt')?.invalid && (realEstateListingForm.get('YearBuilt')?.touched || realEstateListingForm.get('YearBuilt')?.dirty) } "
-                            ></p-calendar>
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('YearBuilt')?.invalid && (realEstateListingForm.get('YearBuilt')?.touched || realEstateListingForm.get('YearBuilt')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('YearBuilt')?.errors?.['required']">Year built required *</small>
+                            <app-input 
+                            label="Half Baths"
+                            type="number"
+                            formControlName="HalfBaths"
+                            placeholder="Half Baths"
+                            id="HalfBaths"
+                            [isValid]="realEstateListingForm.controls['HalfBaths'].valid"
+                            clientError="Half baths required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
+                    
                         </div>
                     </div>
                     <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">
-                            <label for="PropertyPage" class="font-semibold mb-2">Property Page</label>
-                            <input pInputText id="PropertyPage" placeholder="Property Page" formControlName="PropertyPage" class="flex-auto"
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('PropertyPage')?.invalid && (realEstateListingForm.get('PropertyPage')?.touched || realEstateListingForm.get('PropertyPage')?.dirty) } "
-                            autocomplete="off" />
+                            <app-input 
+                            label="SQFT"
+                            type="number"
+                            formControlName="SQFT"
+                            placeholder="SQFT"
+                            id="SQFT"
+                            [isValid]="realEstateListingForm.controls['SQFT'].valid"
+                            clientError="Sqft required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
                         </div>
-                        <div *ngIf="realEstateListingForm.get('PropertyPage')?.invalid && (realEstateListingForm.get('PropertyPage')?.touched || realEstateListingForm.get('PropertyPage')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('PropertyPage')?.errors?.['required']">Property page required *</small>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-date-picker
+                            formControlName="YearBuilt"
+                            placeholder="Year Built"
+                            label="Year Built"
+                            [isValid]="realEstateListingForm.controls['YearBuilt'].valid"
+                            clientError="Year built required *" 
+                            [parentForm]="realEstateListingForm"
+                            [view]="'year'"
+                            dateFormat="yy" 
+                            [yearNavigator]="true">
+
+                            </app-date-picker>
+                          
+                        </div>
+                    </div>
+                    <div class="col-md-6 pb-3">
+                        <div class="w-100 flex flex-column">
+                            <app-input 
+                            label="Property Page"
+                            type="text"
+                            formControlName="PropertyPage"
+                            placeholder="Property Page"
+                            id="PropertyPage"
+                            [isValid]="realEstateListingForm.controls['PropertyPage'].valid"
+                            clientError="Property page required *" 
+                            [parentForm]="realEstateListingForm">
+                        </app-input>
+                          
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="w-100 flex flex-column">
+                            <app-textarea 
+                            label="Marketing Text"
+                            rows="5"
+                            formControlName="MarketingText"
+                            placeholder="Marketing Text"
+                            [isValid]="realEstateListingForm.controls['MarketingText'].valid"
+                            clientError="Marketing text required *" 
+                            [parentForm]="realEstateListingForm">
+                            </app-textarea>
+                           
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="w-100 flex flex-column">
+                            <app-textarea 
+                            label="Notes"
+                            rows="5"
+                            formControlName="Notes"
+                            placeholder="Notes"
+                            [isValid]="realEstateListingForm.controls['Notes'].valid"
+                            clientError="Notes required *" 
+                            [parentForm]="realEstateListingForm">
+                            </app-textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-3 pb-2 mt-4">
+                        <div class="field-checkbox">
+                            <app-checkbox
+                            label="Datafeed Listing"
+                            formControlName="DatafeedListing"
+                            binary="true"
+                            [parentForm]="realEstateListingForm"
+                            name="DatafeedListing"
+                            >
                             
-                            <label for="MarketingText" class="font-semibold mb-2">Marketing Text</label>
-                            <textarea rows="5" placeholder="Marketing Text" formControlName="MarketingText"
-                              pInputTextarea 
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('MarketingText')?.invalid && (realEstateListingForm.get('MarketingText')?.touched || realEstateListingForm.get('MarketingText')?.dirty) } "
-                            ></textarea>
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('MarketingText')?.invalid && (realEstateListingForm.get('MarketingText')?.touched || realEstateListingForm.get('MarketingText')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('MarketingText')?.errors?.['required']">Marketing text required *</small>
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="w-100 flex flex-column">
-                            <label for="Notes" class="font-semibold mb-2 mt-3">Notes</label>
-                            <textarea rows="5" placeholder="Notes" formControlName="Notes" pInputTextarea
-                            [ngClass]="{'border-danger' : realEstateListingForm.get('Notes')?.invalid && (realEstateListingForm.get('Notes')?.touched || realEstateListingForm.get('Notes')?.dirty) } "
-                            ></textarea>
-                        </div>
-                        <div *ngIf="realEstateListingForm.get('Notes')?.invalid && (realEstateListingForm.get('Notes')?.touched || realEstateListingForm.get('Notes')?.dirty)" class="text-danger">
-                            <small *ngIf="realEstateListingForm.get('Notes')?.errors?.['required']">Notes required *</small>
+                            </app-checkbox>
+                       
                         </div>
                     </div>
                     <div class="col-md-3 pb-2 mt-4">
-                        <div class="field-checkbox">
-                            <p-checkbox name="DatafeedListing" formControlName="DatafeedListing" binary="true"></p-checkbox>
-                            <label for="DatafeedListing">Datafeed Listing</label>
+                        <div class="field-checkbox">  
+                            <app-checkbox 
+                                label="Display Price"
+                                formControlName="DisplayPrice"
+                                binary="true"
+                                [parentForm]="realEstateListingForm"
+                                name="DisplayPrice">
+                            </app-checkbox>
                         </div>
                     </div>
-                    <div class="col-md-3 pb-2 mt-4">
-                        <div class="field-checkbox">
-                            <p-checkbox name="DisplayPrice" formControlName="DisplayPrice" binary="true"></p-checkbox>
-                            <label for="DisplayPrice">Display Price</label>
-                        </div>
-                    </div>
+                    
                     <div class="col-md-2 pb-2 mt-4">
                         <div class="field-checkbox">
-                            <p-checkbox name="WaterFront" formControlName="WaterFront" binary="true"></p-checkbox>
-                            <label for="WaterFront">Water Front</label>
+                            <app-checkbox 
+                                label="Water Front"
+                                formControlName="WaterFront"
+                                binary="true"
+                                [parentForm]="realEstateListingForm"
+                                name="WaterFront">
+                            </app-checkbox>
                         </div>
                     </div>
+                    
                     <div class="col-md-2 pb-2 mt-4">
                         <div class="field-checkbox">
-                            <p-checkbox name="Luxury" formControlName="Luxury" binary="true"></p-checkbox>
-                            <label for="Luxury">Luxury</label>
+                            <app-checkbox 
+                                label="Luxury"
+                                formControlName="Luxury"
+                                binary="true"
+                                [parentForm]="realEstateListingForm"
+                                name="Luxury">
+                            </app-checkbox>
                         </div>
                     </div>
+                    
                     <div class="col-md-2 pb-2 mt-4">
                         <div class="field-checkbox">
-                            <p-checkbox name="Active" formControlName="Active" binary="true"></p-checkbox>
-                            <label for="Active">Active</label>
+                            <app-checkbox 
+                                label="Active"
+                                formControlName="Active"
+                                binary="true"
+                                [parentForm]="realEstateListingForm"
+                                name="Active">
+                            </app-checkbox>
                         </div>
                     </div>
                 </div>
@@ -300,12 +378,12 @@
                 <div class="flex justify-content-end gap-2">
                     <p-button label="Close" [outlined]="true" severity="secondary"
                         (onClick)="isAddListingVisible = false" />
-                    <p-button    label="{{this.listingEventType == true ? 'Save': 'Update'}}" [outlined]="true" severity="secondary" (click)="onSubmitRealEstateForm()" />
+                    <p-button    label="{{this.listingEventType == true ? 'Save': 'Update'}}" [outlined]="true" severity="secondary" (click)="onSubmitRealEstateForm(this.listingEventType)" />
 
                     <p-button 
                     [disabled]="this.realEstateListingForm.invalid ||
                                 (this.horizontalUploadImageArray.length === 0 && this.verticalUploadImageArray.length === 0)" 
-                    label="Create" 
+                    label="Create Order" 
                 />
                 
                 </div>

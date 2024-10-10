@@ -1,0 +1,14 @@
+
+<div [formGroup]="parentForm">
+    <label class="font-semibold mb-2">{{ label }}</label>
+    <textarea rows="{{rows}}" 
+    [placeholder]="placeholder"  
+    [formControlName]="formControlName"
+    [ngClass]="{'ng-invalid ng-dirty': isInvalid}" 
+    pInputTextarea 
+  ></textarea>
+    <div *ngIf="isInvalid" class="text-danger">
+      <p *ngIf="control?.errors?.['required']">{{ clientError }}</p>
+    </div>
+  </div>
+  

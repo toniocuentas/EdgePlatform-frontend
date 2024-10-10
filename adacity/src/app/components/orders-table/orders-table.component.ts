@@ -42,8 +42,8 @@ export class OrdersTableComponent {
   onClickAdd() {
     this.clickAddIcon.emit();
   }
-  onClickEdit() {
-    this.clickEditIcon.emit();
+  onClickEdit(product:any) {
+    this.clickEditIcon.emit(product);
   }
 
   onClickView() {

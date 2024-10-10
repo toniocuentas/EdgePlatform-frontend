@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
-
+import { RealEstateListing } from '@models/catalog';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -12,7 +12,7 @@ export class HomeComponent implements OnInit {
   items: MenuItem[] | undefined;
   listingEventType:boolean = false
   activeItem: MenuItem | undefined;
-  products: any;
+  products: any =[];
   isAddListingVisible: boolean = false;
   isAddEasyOrderVisible: boolean = false;
   orderTemplates: any;
@@ -26,10 +26,11 @@ export class HomeComponent implements OnInit {
   selectedOrientation: string = 'horizontal';
   verticalUploadImageArray:any = []
   horizontalUploadImageArray:any = []
+  listings!: RealEstateListing
   @ViewChild('fileInput') fileInput!: ElementRef;
   guideKeys: any = [{ icon: 'pi pi-pencil', label: 'Edit Item' }, { icon: 'pi pi-plus', label: 'Create Order' }];
   tableColumns = [
-    { field: 'agentName', header: 'Agent Name' },
+    { field: 'agentId', header: 'Agent Name' },
     { field: 'address', header: 'Address' },
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
@@ -42,7 +43,7 @@ export class HomeComponent implements OnInit {
   ];
   constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder) { }
   ngOnInit() {
-    console.log(this.horizontalUploadImageArray)
+    this.products = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
     this._route.queryParams
     .subscribe((params: any) => {
       this.isFromAddMoreListing = !!params?.isFromAddMoreListing;
@@ -55,38 +56,6 @@ export class HomeComponent implements OnInit {
       { label: 'Office', icon: '' }
     ];
     this.activeItem = this.items[0];
-    this.products = [
-      {
-        agentName: 'Jennifer Moehsmer',
-        address: '207 Poplar Street',
-        city: 'Marble Hill',
-        price: 134900,
-      },
-      {
-        agentName: 'Jacob Fish',
-        address: '306 Julies Drive',
-        city: 'Jackson',
-        price: 200000,
-      },
-      {
-        agentName: 'Chris Cole',
-        address: '1224 W Cape Rock Dr',
-        city: 'Cape Girardeau',
-        price: 70000,
-      },
-      {
-        agentName: 'Kathi Fish',
-        address: 'Lot 2 Deer Crest',
-        city: 'Marble Hill',
-        price: 360000,
-      },
-      {
-        agentName: 'Debra Martin',
-        address: '953 E Rodney Drive',
-        city: 'Cape Girardeau',
-        price: 170000,
-      }
-    ];
     
     this.orderTemplates = [
       { name: 'Real Estate Listing - Youtube only', code: 'T1' },
@@ -104,16 +73,16 @@ export class HomeComponent implements OnInit {
 
       DatafeedListing: [''],
       DfListingID: ['',Validators.required],
-      AgentID: ['',Validators.required],
+      agentId: ['',Validators.required],
       MLSNumber: ['',Validators.required],
-      Address: ['',Validators.required],
-      City: ['',Validators.required],
+      address: ['',Validators.required],
+      city: ['',Validators.required],
       State: ['',Validators.required],
       Zip: ['',Validators.required],
       Bedrooms: ['',Validators.required],
       Bathrooms: ['',Validators.required],
       HalfBaths: ['',Validators.required],
-      Price: ['',Validators.required],
+      price: ['',Validators.required],
       DisplayPrice: [''],
       MarketingText: ['',Validators.required],
       YearBuilt: ['',Validators.required],
@@ -123,9 +92,9 @@ export class HomeComponent implements OnInit {
       Luxury: [''],
       PropertyPage: ['',Validators.required],
       Notes: ['',Validators.required],
+      id: [''],
 
     });
-
   }
 
   onActiveItemChange(event: MenuItem) {
@@ -146,10 +115,41 @@ export class HomeComponent implements OnInit {
   onClickAddIcon() {
     this._router.navigate(['/adacity/active-orders/home'], { queryParams: { isFromAddIcon: true } });
   }
-  onClickEdit(eventType:any) {
-    this.listingEventType = eventType
+
+
+  onClickEdit(product: any) {
+    this.realEstateListingForm.patchValue({
+        DatafeedListing: product.DatafeedListing,
+        DfListingID: product.DfListingID,
+        agentId: product.agentId,
+        MLSNumber: product.MLSNumber,
+        address: product.address,
+        city: product.city,
+        State: product.State,
+        Zip: product.Zip,
+        Bedrooms: product.Bedrooms,
+        Bathrooms: product.Bathrooms,
+        HalfBaths: product.HalfBaths,
+        price: product.price,
+        DisplayPrice: product.DisplayPrice,
+        MarketingText: product.MarketingText,
+        YearBuilt: product.YearBuilt,
+        SQFT: product.SQFT,
+        Active: product.Active,
+        WaterFront: product.WaterFront,
+        Luxury: product.Luxury,
+        PropertyPage: product.PropertyPage,
+        Notes: product.Notes,
+        id:product.id
+    });
+    this.horizontalUploadImageArray = product.horizontalImage
+    this.verticalUploadImageArray = product.verticalImage
+    this.listingEventType =  false
+    this.realEstateListingForm.markAsPristine();
+    this.realEstateListingForm.markAsUntouched();
     this.showAddListingDialog();
-  }
+}
+
   handleCTAClick(eventType:any){
     this.listingEventType = eventType
     if(this.isFromAddMoreListing){
@@ -164,21 +164,36 @@ export class HomeComponent implements OnInit {
   gotoReviewOrder(){
     this._router.navigate(['/adacity/catalog/review-order'],{queryParams:{isFromAddMore:true}})
   }
+  onSubmitRealEstateForm(type: any) {
+    this.listings = this.realEstateListingForm.value;
+    const object = {
+        ...this.listings,
+        horizontalImage: this.horizontalUploadImageArray,
+        verticalImage: this.verticalUploadImageArray,
+    };
 
-  onSubmitRealEstateForm(){
-   
-      let realEstateListingFormData = {
-        horizontalImage:this.horizontalUploadImageArray,
-        verticalImage:this.verticalUploadImageArray,
-        formdata:this.realEstateListingForm.value
-      }
-      this.isAddListingVisible = false
-      localStorage.setItem('RealEstateListingFormData', JSON.stringify(realEstateListingFormData))
-    
-  
-    
-    
-  }
+    if (type === true) {
+        const uniqueId = 'id-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now().toString();
+        this.realEstateListingForm.get('id')?.setValue(uniqueId);
+        this.products.push(object);
+    } else {
+        const idToUpdate = this.realEstateListingForm.get('id')?.value;
+        const index = this.products.findIndex((product: any) => product.id === idToUpdate);
+
+        if (index !== -1) {
+            this.products[index] = { ...this.products[index], ...object };
+        }
+    }
+    localStorage.setItem('RealEstateListingFormData', JSON.stringify(this.products));
+
+    this.realEstateListingForm.reset();
+    this.realEstateListingForm.markAsPristine();
+    this.realEstateListingForm.markAsUntouched();
+    this.verticalUploadImageArray = []
+    this.horizontalUploadImageArray = []
+    this.isAddListingVisible = false;
+}
+
 
   onDateSelect(event: Date): void {
     if (event) {

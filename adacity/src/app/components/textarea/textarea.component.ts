@@ -1,0 +1,88 @@
+import {
+  Component,
+  OnInit,
+  Input,
+  forwardRef,
+  Output,
+  EventEmitter,
+  ViewChild,
+  ElementRef,
+  AfterViewInit,
+} from '@angular/core';
+import { FormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+
+@Component({
+  selector: 'app-textarea',
+  templateUrl: './textarea.component.html',
+  styleUrl: './textarea.component.scss',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: forwardRef(() => TextareaComponent),
+    },
+   
+  ],
+})
+export class TextareaComponent {
+  @Input() formControlName = '';
+  @Input() isValid = false;
+  @Input() clientError = '';
+  @Input() serverError = '';
+  @Input() label = '';
+  @Input() parentForm!: FormGroup;
+  @Output() handleChange = new EventEmitter();
+  @Input() hideFormGroup!: false;
+  @Input() placeholder = ''
+  @Input() rows =''
+
+ 
+  
+
+  constructor() {}
+
+
+
+ 
+
+  ngOnInit(): void {}
+
+  onChange: any = () => {};
+  onTouch: any = () => {};
+  val = ''; // this is the updated value that the class accesses
+  set value(val:any) {
+    // this value is updated by programmatic changes if( val !== undefined && this.val !== val){
+    this.val = val;
+    this.onChange(val);
+    this.onTouch(val);
+  }
+  // this method sets the value programmatically
+  writeValue(value: any) {
+    this.value = value;
+  }
+
+  // upon UI element value changes, this method gets triggered
+  registerOnChange(fn: any) {
+    this.onChange = fn;
+  }
+  // upon touching the element, this method gets triggered
+  registerOnTouched(fn: any) {
+    this.onTouch = fn;
+  }
+
+  changeValue(event:any) {
+    this.handleChange.emit(event);
+  }
+
+  changeInput(event:any) {
+    this.handleChange.emit(event);
+  }
+  get control() {
+    return this.parentForm.get(this.formControlName);
+  }
+
+  get isInvalid() {
+    return this.control?.invalid && (this.control.touched || this.control.dirty);
+  }
+}

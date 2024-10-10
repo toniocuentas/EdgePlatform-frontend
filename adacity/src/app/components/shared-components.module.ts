@@ -10,6 +10,10 @@ import { ComingSoonComponent } from './coming-soon/coming-soon.component';
 import { InputComponent } from './input/input.component';
 import { SelectComponent } from './select/select.component';
 import { DatePickerComponent } from './date-picker/date-picker.component';
+import { TextareaComponent } from './textarea/textarea.component';
+import { CalendarModule } from 'primeng/calendar';
+import { Checkbox } from 'primeng/checkbox';
+import { CheckboxComponent } from './checkbox/checkbox.component';
 
 const exports = [
   SidebarComponent,
@@ -20,7 +24,9 @@ const exports = [
   ReactiveFormsModule,
   InputComponent,
   SelectComponent,
-  DatePickerComponent
+  DatePickerComponent,
+  TextareaComponent,
+  CheckboxComponent
 ];
 
 @NgModule({
@@ -32,13 +38,17 @@ const exports = [
     ComingSoonComponent,
     InputComponent,
     SelectComponent,
-    DatePickerComponent
+    DatePickerComponent,
+    TextareaComponent,
+    CheckboxComponent
+    
   ],
   imports: [
     CommonModule,
     PrimengModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    CalendarModule
   ],
   exports: [...exports]
 })
