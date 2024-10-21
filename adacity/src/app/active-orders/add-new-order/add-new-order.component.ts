@@ -13,6 +13,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   listingForm!: FormGroup;
   addNewForm!:FormGroup
   addTemplateForm!:FormGroup
+  isLoading:boolean = false
   platformsList: Array<string> | undefined;
   selectedTemplate: any = ''
   categoriesList: any;
@@ -32,6 +33,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   stepActive: number = 0;
   selectedOrientation: string = 'horizontal';
   editItemLabel: string = 'Edit Item';
+  catalogProduct:any
   steps: any = [
     { image: 'assets/house.png', selectedStatus: true },
     { image: 'assets/house.png', selectedStatus: true },
@@ -80,10 +82,13 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     this.activeImageTabList = this.imagesTabList[0];
   }
   ngOnInit(): void {
-    this.categoriesList = [
-      { name: 'Cat 1', code: 'Cat1' },
-      { name: 'Cat 2', code: 'Cat2' },
-      { name: 'Cat 3', code: 'Cat3' }
+    this.catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+    this.categoriesList  = [
+      { label: 'Real Estate Listing', icon: '' },
+      { label: 'Real Estate Agent', icon: '' },
+      { label: 'Real State Team', icon: '' },
+      { label: 'Broker', icon: '' },
+      { label: 'Office', icon: '' }
     ];
     this.itemsList = [
       { name: 'Item 1', code: 'Item1' },
@@ -97,20 +102,36 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       dateRange: [null], 
       targetUrl: ['', Validators.required],
       marketingText: ['', Validators.required],
+      orientation:[''],
+      category:['',Validators.required],
+      itemCatalog:['',Validators.required],
+      platforms:['',Validators.required]
+
     });
 
     this.listingForm = this.fb.group({
-      agent: ['', Validators.required],
-      clientId: ['', Validators.required],
-      description: ['', Validators.required],
-      address: ['', Validators.required],
-      city: ['', Validators.required],
-      state: ['', Validators.required],
-      zip: ['', Validators.required],
-      price: ['', Validators.required],
-      propertyPage: ['', Validators.required],
-      client: ['', Validators.required],
-      marketingText: ['', Validators.required],
+      DatafeedListing: [''],
+      // DfListingID: ['',Validators.required],
+      agentName: ['Agent Name'],
+      MLSNumber: ['',Validators.required],
+      address: ['',Validators.required],
+      city: ['',Validators.required],
+      State: ['',Validators.required],
+      Zip: ['',Validators.required],
+      Bedrooms: ['',Validators.required],
+      Bathrooms: ['',Validators.required],
+      HalfBaths: ['',Validators.required],
+      price: ['',Validators.required],
+      DisplayPrice: [''],
+      MarketingText: ['',Validators.required],
+      YearBuilt: ['',Validators.required],
+      SQFT: ['',Validators.required],
+      // Active: [''],
+      WaterFront: [''],
+      Luxury: [''],
+      PropertyPage: ['',Validators.required],
+      Notes: ['',Validators.required],
+      id: [''],
     });
 
     this.addTemplateForm = this.fb.group({
@@ -201,10 +222,16 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   }
 
   showWarning(): void {
-    this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'Please select at least 6 items.' });
+    this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'Please select at least 6 image.' });
 
   }
   getSelectedCount(): number {
+    if(this.selectdAddItem.filter((i: { selectedStatus: any; }) => i.selectedStatus).length == 6){
+      this.isLoading = true
+      setTimeout(() => {
+        this.isLoading = false;
+    }, 15000);
+    }
     return this.selectdAddItem.filter((i: { selectedStatus: any; }) => i.selectedStatus).length;
   }
 
@@ -238,5 +265,32 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     } else {
       this.listingForm.markAllAsTouched();
     }
+  }
+  onItemSelect($event:any){
+   const product = $event.value
+   this.listingForm.patchValue({
+    // DatafeedListing: product.DatafeedListing,
+    // DfListingID: product.DfListingID,
+    agentName: product.agentName,
+    MLSNumber: product.MLSNumber,
+    address: product.address,
+    city: product.city,
+    State: product.State,
+    Zip: product.Zip,
+    Bedrooms: product.Bedrooms,
+    Bathrooms: product.Bathrooms,
+    HalfBaths: product.HalfBaths,
+    price: product.price,
+    DisplayPrice: product.DisplayPrice,
+    MarketingText: product.MarketingText,
+    YearBuilt: product.YearBuilt,
+    SQFT: product.SQFT,
+    // Active: product.Active,
+    WaterFront: product.WaterFront,
+    Luxury: product.Luxury,
+    PropertyPage: product.PropertyPage,
+    Notes: product.Notes,
+    id:product.id
+});
   }
 }

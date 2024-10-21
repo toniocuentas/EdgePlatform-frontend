@@ -1,0 +1,13 @@
+p{
+    margin: 0px;
+    font-size: 13px;
+}
+::ng-deep{
+    .p-dropdown{
+        background-color: #F3F6F9 !important;
+        width: 100%;
+    }
+    ul {
+      padding-left: 0px;
+    }
+}

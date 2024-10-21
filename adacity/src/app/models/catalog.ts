@@ -1,7 +1,6 @@
 export interface RealEstateListing {
     DatafeedListing: number;
-    DfListingID: number;
-    agentId: number;
+    agentName: string;
     MLSNumber: number;
     address: string;
     city: string;
@@ -15,7 +14,6 @@ export interface RealEstateListing {
     MarketingText: string;
     YearBuilt: number;
     SQFT: number;
-    Active?: boolean;
     WaterFront?: boolean;
     Luxury?: boolean;
     PropertyPage: string;

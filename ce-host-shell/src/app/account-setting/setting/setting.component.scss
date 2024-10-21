@@ -1,0 +1,95 @@
+.edit {
+    position   : absolute;
+    margin-left: 80px;
+    margin-top : 10px;
+
+}
+
+.file-type {
+    color         : #99A1B7;
+    font-size     : 14px;
+    font-weight   : 400;
+    line-height   : 18px;
+    letter-spacing: 0.5px;
+}
+
+::ng-deep {
+    .p-button-label {
+        font-size  : 16px;
+        font-weight: 400;
+    }
+
+    .p-button-rounded {
+        background-color: #ffffff;
+        height          : 30px;
+        width           : 30px;
+        border-radius   : 100%;
+        color           : #99A1B7;
+    }
+
+}
+
+.action {
+    ::ng-deep {
+        .p-button {
+            background-color: #ffffff;
+            margin : 0px;
+            padding: 0px;
+
+        }
+
+        .p-button-label {
+            font-size  : 14px;
+            font-weight: 400;
+        }
+    }
+}
+
+.vl {
+    border-left: 2px solid #99A1B7;
+    // height     : 55vh;
+    opacity    : 0.5;
+}
+
+.tabs {
+    ::ng-deep {
+        .p-sidebar {
+            height    : 30vh !important;
+            width     : 13rem;
+            box-shadow: none;
+        }
+
+    }
+    ul{
+        margin: 5px;
+    padding: 0px;
+    }
+   .p-ripple{
+        border-radius: 25px !important;
+        justify-content: center;
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+    h4{
+        color: #000000 !important;
+    }
+
+    small{
+        display: block;
+        margin: auto;
+
+}
+::ng-deep {
+    .p-dialog-mask {
+        & .p-dialog {
+            & .p-dialog-content{
+                border-radius: 15px;
+            }
+        }
+    }
+}
+.icon-card{
+    cursor: pointer;
+}

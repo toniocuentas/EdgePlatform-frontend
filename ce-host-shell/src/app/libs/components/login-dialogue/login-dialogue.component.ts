@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AppLabels } from '../../enums/AppLabels';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-dialogue',
@@ -18,6 +19,11 @@ export class LoginDialogueComponent implements OnInit {
   lowerLabel: string = '';
   actionLink: string = '';
   btnLabel:string = '';
+  constructor(
+   private  _router:Router
+  ){
+
+  }
   ngOnInit(): void {
     this.actionLink = this.isResetPasswordFlow ? AppLabels.login.setNewPassword : this.isForgotPasswordFlow ? AppLabels.login.forgotPassword : AppLabels.login.forgotPassword;
     this.title = this.isResetPasswordFlow ? AppLabels.login.setNewPassword : this.isForgotPasswordFlow ? AppLabels.login.forgotPassword : AppLabels.login.loginModalTitle;
@@ -76,6 +82,8 @@ export class LoginDialogueComponent implements OnInit {
       this.title = AppLabels.login.allDone;
       this.lowerLabel = AppLabels.login.passwordResetSuccess;
       this.btnLabel = AppLabels.login.signin;
+    }else{
+      this._router.navigate(['/account/account-setting'])
     }
   }
   submitForm(){

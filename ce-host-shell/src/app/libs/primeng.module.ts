@@ -29,6 +29,10 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { InputOtpModule } from 'primeng/inputotp';
+import { Sidebar, SidebarModule } from 'primeng/sidebar';
+import { Table, TableModule } from 'primeng/table';
+import { InputSwitchModule } from 'primeng/inputswitch';
+import { ImageModule } from 'primeng/image';
 
 
 const modules = [
@@ -61,7 +65,12 @@ const modules = [
   FileUploadModule,
   CheckboxModule,
   InputNumberModule,
-  InputOtpModule
+  InputOtpModule,
+  SidebarModule,
+  TableModule,
+  InputSwitchModule,
+  ImageModule,
+  
 ];
 
 @NgModule({

@@ -19,6 +19,10 @@ const routes: Routes = [
   //   component: ComingSoonComponent
   // },
   {
+    path: 'account',
+    loadChildren: () => import('./account-setting/account-setting.module').then(m => m.AccountSettingModule)
+  },
+  {
     path:'ce-auth-client',
     loadChildren:()=>{
       return loadRemoteModule({
@@ -39,6 +43,7 @@ const routes: Routes = [
       }).then(m => m.AdacityModule).catch(err => console.log(err));
     }
   },
+
 ];
 
 @NgModule({

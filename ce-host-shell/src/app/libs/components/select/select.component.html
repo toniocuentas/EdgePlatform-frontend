@@ -1,0 +1,19 @@
+
+<div [formGroup]="parentForm">
+    <label class="font-semibold mb-2">{{ label }}</label>
+
+   <p-dropdown 
+   optionLabel="name"
+   [options]="items"
+   [formControlName]="formControlName" 
+   [placeholder]="placeholder"  
+   [checkmark]="true"
+   [ngClass]="{'ng-dirty ng-invalid': isInvalid}" 
+   
+ />
+
+    <div *ngIf="isInvalid" class="text-danger">
+      <p *ngIf="control?.errors?.['required']">{{ clientError }}</p>
+    </div>
+  </div>
+  

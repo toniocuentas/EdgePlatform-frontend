@@ -8,6 +8,12 @@ import { LoginDialogueComponent } from './login-dialogue/login-dialogue.componen
 import { PrimengModule } from '../primeng.module';
 import { ButtonComponent } from './button/button.component';
 import { ComingSoonComponent } from './coming-soon/coming-soon.component';
+import { SidebarComponent } from './sidebar/sidebar.component';
+import { HeaderComponent } from './header/header.component';
+import { OrdersTableComponent } from './orders-table/orders-table.component';
+import { InputComponent } from './input/input.component';
+import { SelectComponent } from './select/select.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 const exports = [
   TabsComponent,
@@ -15,7 +21,14 @@ const exports = [
   HistoryComponent,
   LoginDialogueComponent,
   ButtonComponent,
-  ComingSoonComponent
+  ComingSoonComponent,
+  HeaderComponent,
+  SidebarComponent,
+  OrdersTableComponent,
+  InputComponent,
+  SelectComponent,
+  FormsModule,
+  ReactiveFormsModule
 ];
 
 @NgModule({
@@ -25,12 +38,20 @@ const exports = [
     TabsComponent,
     LoginDialogueComponent,
     ButtonComponent,
-    ComingSoonComponent
+    ComingSoonComponent,
+    HeaderComponent,
+    SidebarComponent,
+    OrdersTableComponent,
+    InputComponent,
+    SelectComponent
   ],
   imports: [
     CommonModule,
     RouterModule,
-    PrimengModule
+    PrimengModule,
+    ReactiveFormsModule,
+    FormsModule
+    
   ],
   exports: [...exports]
 })

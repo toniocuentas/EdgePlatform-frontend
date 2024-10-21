@@ -6,6 +6,7 @@ import { HomeComponent } from './home/home.component';
 import { PrimengModule } from './libs/primeng.module';
 import { SharedComponentsLibraryModule } from './libs/components/shared-components-library.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MessageService } from 'primeng/api';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     PrimengModule,
     SharedComponentsLibraryModule
   ],
-  providers: [],
+  providers: [MessageService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -42,6 +42,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TabViewModule } from 'primeng/tabview';
 import { MultiSelectModule } from 'primeng/multiselect';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 const modules = [
   AccordionModule,
   AutoCompleteModule,
@@ -85,6 +86,7 @@ const modules = [
   InputSwitchModule,
   TabViewModule,
   MultiSelectModule,
+  ProgressSpinnerModule
 ];
 
 @NgModule({

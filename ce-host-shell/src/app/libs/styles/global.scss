@@ -344,3 +344,6 @@ a {
 .p-multiselect{
     border: 1px solid #d1d5db !important;
 }
+p-multiselect.ng-dirty.ng-invalid > .p-multiselect {
+    border-color: #e24c4c !important;
+}

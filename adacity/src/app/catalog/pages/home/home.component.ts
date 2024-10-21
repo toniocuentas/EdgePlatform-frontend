@@ -72,8 +72,8 @@ export class HomeComponent implements OnInit {
     this.realEstateListingForm = this.fb.group({
 
       DatafeedListing: [''],
-      DfListingID: ['',Validators.required],
-      agentId: ['',Validators.required],
+      // DfListingID: ['',Validators.required],
+      agentName: ['Agent Name'],
       MLSNumber: ['',Validators.required],
       address: ['',Validators.required],
       city: ['',Validators.required],
@@ -87,7 +87,7 @@ export class HomeComponent implements OnInit {
       MarketingText: ['',Validators.required],
       YearBuilt: ['',Validators.required],
       SQFT: ['',Validators.required],
-      Active: [''],
+      // Active: [''],
       WaterFront: [''],
       Luxury: [''],
       PropertyPage: ['',Validators.required],
@@ -119,9 +119,9 @@ export class HomeComponent implements OnInit {
 
   onClickEdit(product: any) {
     this.realEstateListingForm.patchValue({
-        DatafeedListing: product.DatafeedListing,
-        DfListingID: product.DfListingID,
-        agentId: product.agentId,
+        // DatafeedListing: product.DatafeedListing,
+        // DfListingID: product.DfListingID,
+        agentName: product.agentName,
         MLSNumber: product.MLSNumber,
         address: product.address,
         city: product.city,
@@ -135,7 +135,7 @@ export class HomeComponent implements OnInit {
         MarketingText: product.MarketingText,
         YearBuilt: product.YearBuilt,
         SQFT: product.SQFT,
-        Active: product.Active,
+        // Active: product.Active,
         WaterFront: product.WaterFront,
         Luxury: product.Luxury,
         PropertyPage: product.PropertyPage,
@@ -173,26 +173,26 @@ export class HomeComponent implements OnInit {
     };
 
     if (type === true) {
-        const uniqueId = 'id-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now().toString();
+        const uniqueId =Date.now().toString();
         this.realEstateListingForm.get('id')?.setValue(uniqueId);
+        object['id'] = uniqueId; 
         this.products.push(object);
     } else {
         const idToUpdate = this.realEstateListingForm.get('id')?.value;
-        const index = this.products.findIndex((product: any) => product.id === idToUpdate);
-
+        const index = this.products.findIndex((product: any) => product.id === idToUpdate)
         if (index !== -1) {
             this.products[index] = { ...this.products[index], ...object };
         }
     }
     localStorage.setItem('RealEstateListingFormData', JSON.stringify(this.products));
-
     this.realEstateListingForm.reset();
     this.realEstateListingForm.markAsPristine();
     this.realEstateListingForm.markAsUntouched();
-    this.verticalUploadImageArray = []
-    this.horizontalUploadImageArray = []
+    this.verticalUploadImageArray = [];
+    this.horizontalUploadImageArray = [];
     this.isAddListingVisible = false;
 }
+
 
 
   onDateSelect(event: Date): void {

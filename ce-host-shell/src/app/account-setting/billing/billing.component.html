@@ -1,0 +1,170 @@
+<div class="container-fluid main-container d-flex ps-0">
+  <app-sidebar></app-sidebar>
+  <div class="container content-bag">
+      <app-header [title]="'Billing'" [link]="'Billing'"></app-header>
+      <div class="table-container-card w-100">
+          <div class="w-100 d-flex justify-content-between">
+              <div class="d-flex w-100 justify-content-start">
+                  <h5 class="fw-bold">Payment Methods</h5>
+              </div>
+          </div>
+          <div class="border mt-3 mb-3"></div>
+       
+          <div class="col-lg-12 col-md-12 col-12">
+              <div class="row">
+                  <div class="col-md-6 col-6" *ngFor="let card of cards">
+                      <div class="payment-card">
+                          <div class="ion-bill">
+                              <div class="ion-bill-item">
+                                  <div class="heading">
+                                      <p>Credit Card</p>
+                                      <div class="primary" *ngIf="card.isPrimary">
+                                          <div class="live-now">Primary</div>
+                                      </div>
+                                  </div>
+                                  <div class="card-container">
+                                      <img class="card-logo" src="assets/visa.png" alt="Card Logo" />
+                                      <div class="card-details">
+                                          <div class="card-info">
+                                              <div class="card-type">{{ card.nameOnCard }}</div>
+                                              <div class="card-number"> **** {{ card.cardNumber | slice:0:6 }}</div>
+                                          </div>
+                                          <div class="card-expiry">Card expires at {{getMonthNumber(card.month.name) }}/{{ card.year.name.toString() | slice:-2  }}</div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ion-bill-value">
+                                  <p-button label="Edit" (onClick)="editBankDetails(card)"></p-button>
+                                  <p-button label="Delete" (onClick)="deleteBankDetails(card)" [outlined]="true" severity="secondary"></p-button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+             
+                  <div class="col-md-6 col-6">
+                      <div class="payment-card upload-card">
+                          <div class="ion-bill">
+                              <div class="ion-bill-item">
+                                  <div class="heading">
+                                      <p>Important Note!</p>
+                                  </div>
+                                  <div class="card-container">
+                                      <div class="card-details">
+                                          <div class="card-info">
+                                              <div class="card-type"> <p>Please carefully read the <a href="">Privacy Policy</a> 
+                                                  before adding your new payment card.</p></div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ion-bill-value">
+                                  <p-button label="Add Card" (onClick)="this.isNewCardPayment = true"></p-button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="table-container-card w-100 mt-4">
+          <div class="w-100 d-flex justify-content-between">
+              <div class="d-flex w-100 justify-content-start">
+                  <h5 class="fw-bold">Billing History</h5>
+              </div>
+          </div>
+          <div class="mt-2">
+              <app-orders-table [data]="tableData" [showEyeIcon]="true" [columns]="tableColumns" [rows]="10"
+                  [showActions]="true" [showPrintIcon]="true"></app-orders-table>
+          </div>
+      </div>
+  </div>
+</div>
+
+<p-dialog [draggable]="false" header="{{this.selectedCard == ''? 'Add' : 'Edit'}} Card" [modal]="true" [(visible)]="isNewCardPayment"  [style]="{ width: '40%', 'margin-left':'19rem' }">
+  <div class="border m-0"></div>
+
+  <form [formGroup]="addBank">
+      <div class="row">
+          <div class="col-md-12 mt-3">
+              <div class="w-100 flex flex-column">
+                  <app-input 
+                      label="Name On Card"
+                      type="text"
+                      formControlName="nameOnCard"
+                      placeholder="Name On Card"
+                      [isValid]="addBank.controls['nameOnCard'].valid"
+                      clientError="Name required *" 
+                      [parentForm]="addBank">
+                  </app-input>
+              </div>
+          </div>
+          <div class="col-md-12 mt-3">
+              <div class="w-100 flex flex-column">
+                  <app-input 
+                      label="Card Number"
+                      type="number"
+                      formControlName="cardNumber"
+                      placeholder="Card Number"
+                      [isValid]="addBank.controls['cardNumber'].valid"
+                      clientError="Card Number required *" 
+                      [parentForm]="addBank">
+                  </app-input>
+              </div>
+          </div>
+
+          <div class="col-md-12 mt-3">
+              <label class="font-semibold mb-2">Expiration Date</label>
+          </div>
+          <div class="col-md-4 mt-2">
+              <app-select
+                  formControlName="month"
+                  [isValid]="addBank.controls['month'].valid"
+                  clientError="Month required *" 
+                  [parentForm]="addBank"
+                  [items]="month"
+                  placeholder="Month">
+              </app-select>
+          </div>
+          <div class="col-md-4 mt-2">
+              <app-select
+                  formControlName="year"
+                  [isValid]="addBank.controls['year'].valid"
+                  clientError="Year required *" 
+                  [parentForm]="addBank"
+                  [items]="years"
+                  placeholder="Year">
+              </app-select>
+          </div>
+          <div class="col-md-4 mt-2">
+              <app-input 
+                  type="number"
+                  formControlName="cvc"
+                  placeholder="CVC"
+                  [isValid]="addBank.controls['cvc'].valid"
+                  clientError="CVC required *" 
+                  [parentForm]="addBank"
+                  labelMode="CVC"
+                  [maxlength]="3">
+              </app-input>
+          </div>
+          <div class="col-12">
+              <div class="w-100 d-flex justify-content-between py-1 mt-3">
+                  <div>
+                      <p>Use this card as Primary</p>
+                  </div>
+                  <div class="d-flex">
+                      <p-inputSwitch formControlName="isPrimary" />
+                  </div>
+              </div>
+          </div>
+      </div>
+  </form>
+
+  <div class="flex justify-content-end gap-2 mt-3">
+      <p-button (onClick)="cancelEdit()" label="Cancel" [outlined]="true" severity="secondary" />
+      <p-button label="{{this.selectedCard == ''? 'Add' : 'Edit'}}" (onClick)="addCard()" />
+  </div>
+</p-dialog>
+
+<p-toast />

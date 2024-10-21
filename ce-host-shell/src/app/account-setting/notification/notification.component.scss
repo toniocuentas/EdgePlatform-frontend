@@ -1,0 +1,26 @@
+.table-container-card {
+    padding: 30px !important;
+
+    .checkbox-group {
+        min-width: 200px;
+    }
+
+    .checkbox-group .d-flex {
+        min-width: 100px;
+    }
+
+    p {
+        margin: 0;
+    }
+.action-section{
+    margin-top: 200px;
+}
+}
+
+::ng-deep {
+    .p-button-label {
+        font-size  : 16px;
+        font-weight: 400;
+    }
+
+}
