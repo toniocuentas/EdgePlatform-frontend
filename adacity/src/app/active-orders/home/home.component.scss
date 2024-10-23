@@ -256,3 +256,59 @@ body::-webkit-scrollbar,
 
 
 }
+
+.table-container-card {
+    padding: 0px;
+
+    .side-tabs {
+        background   : #F3F6F9;
+        border-radius: 20px 0px 0px 20px;
+        height: 100%;
+        border: 1px solid rgba(153, 161, 183, 0.40);
+
+
+        .tabs {
+
+            height : 80px;
+            padding: 15px 0px 0px 25px;
+            cursor : pointer;
+
+
+            h1 {
+                font-size  : 24px;
+                font-weight: 600;
+                margin     : 0px;
+
+            }
+
+            p {
+                font-size  : 12px;
+                font-weight: 700;
+                color      : #99A1B7;
+                margin-top : 16px;
+                line-height: 0px;
+            }
+        }
+
+        .tabs.active {
+            background-color: #EAA17E;
+
+            p {
+                color: #ffffff;
+            }
+
+            h1 {
+                color: #ffffff;
+            }
+        }
+
+    }
+
+    .tabs.first-active {
+        border-radius: 20px 0px 0px 0px;
+    }
+
+    .search-section {
+        padding: 30px 30px 20px;
+    }
+}

@@ -8,12 +8,12 @@ import { Router } from '@angular/router';
 })
 export class HeaderComponent {
   @Input() title: string = '';
-  profileMenu: any = [{ name: 'M.A. Bell', code: 'Bell' }, { name: 'Settings', code: 'ST' }];
+  profileMenu: any = [{ name: 'M.A. Bell', code: 'Bell' }];
   constructor(private _router: Router) { }
 
   onChangeMenu($event: any) {
     if ($event?.value?.name == 'Settings') {
-     this._router.navigate(['/adacity/profile/profile-settings']);
+     this._router.navigate(['/account/account-setting']);
     }
   }
 }

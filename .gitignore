@@ -55,3 +55,6 @@ Thumbs.db
 /ce-host-shell/public
 adacity/.firebase/hosting.cHVibGlj.cache
 adacity/.firebase/hosting.ZGlzdA.cache
+adacity/firebase.json
+ce-host-shell/webpack.config.js
+ce-host-shell/src/app/app-routing.module.ts

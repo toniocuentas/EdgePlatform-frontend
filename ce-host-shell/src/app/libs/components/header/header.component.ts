@@ -14,7 +14,7 @@ export class HeaderComponent {
 
   onChangeMenu($event: any) {
     if ($event?.value?.name == 'Settings') {
-     this._router.navigate(['/adacity/profile/profile-settings']);
+      this._router.navigate(['/account/account-setting']);
     }
   }
 }

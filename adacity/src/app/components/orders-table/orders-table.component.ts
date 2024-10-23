@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, input } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,11 +7,12 @@ import { Router } from '@angular/router';
   styleUrl: './orders-table.component.scss'
 })
 export class OrdersTableComponent {
-  @Input() data: any;
+  @Input() data: any[] = []; 
   @Input() rows: number = 5;
   @Input() paginator: boolean = true;
   @Input() rowsPerPageOptions: Array<number> = [5, 10, 20];
   @Input() columns: any[] = [];
+  @Input () expandcolumn:any[]=[]
   @Input() showSelectAll: boolean = false;
   @Input() showActions: boolean = false;
   @Input() showEditIcon: boolean = false;
@@ -20,13 +21,21 @@ export class OrdersTableComponent {
   @Input() showMaximizeIcon: boolean = false;
   @Input() showMenuIcon: boolean = false;
   @Input() showSyncIcon: boolean = false;
+  @Input() expandTable: boolean = false;
   @Input() checkedAll: boolean = false;
   @Output() clickRow: EventEmitter<boolean> = new EventEmitter();
   @Output() clickAddIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickEditIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickViewIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickSyncIcon: EventEmitter<boolean> = new EventEmitter();
-  constructor(private _router: Router) { }
+  constructor(private _router: Router) { 
+
+
+  }
+  ngOnInit(): void {
+   console.log(this.expandTable)
+    
+  }
   pageChange(event: any) {
 
   }
@@ -52,5 +61,9 @@ export class OrdersTableComponent {
   onClickSync(){
     this.clickSyncIcon.emit();
   }
+
+
+
+
 
 }
