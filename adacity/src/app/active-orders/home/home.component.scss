@@ -259,23 +259,26 @@ body::-webkit-scrollbar,
 
 .table-container-card {
     padding: 0px;
+    .table-data{
+        width: 100%;
+    }
 
     .side-tabs {
         background   : #F3F6F9;
         border-radius: 20px 0px 0px 20px;
-        height: 100%;
-        border: 1px solid rgba(153, 161, 183, 0.40);
 
+        border: 1px solid rgba(153, 161, 183, 0.40);
+         width: 150px;
 
         .tabs {
-
+       
             height : 80px;
-            padding: 15px 0px 0px 25px;
+            padding: 15px 0px 0px 20px;
             cursor : pointer;
 
 
             h1 {
-                font-size  : 24px;
+                font-size  : 22px;
                 font-weight: 600;
                 margin     : 0px;
 

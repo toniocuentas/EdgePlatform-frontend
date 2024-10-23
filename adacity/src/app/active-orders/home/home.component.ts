@@ -27,9 +27,9 @@ export class HomeComponent {
     { name: '$550' }
   ];
   orderstabs:any[] = [
-    { count: 4, status: 'InProgress Orders' },
-    { count: 4, status: 'Active Orders' },
-    { count: 4, status: 'Completed Orders' }
+    { count: 4, status: 'InProgress' },
+    { count: 4, status: 'Active' },
+    { count: 4, status: 'Completed' }
   ];
   
   guideKeys:any =[{icon:'pi pi-eye', label:'View'},

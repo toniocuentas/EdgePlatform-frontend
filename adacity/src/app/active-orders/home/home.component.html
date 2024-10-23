@@ -3,9 +3,9 @@
     <div class="container content-bag">
         <app-header [title]="'Orders'"></app-header>
         <div class="table-container-card w-100 mt-2" *ngIf="!isComingSoon">
-            <div class="col-lg-12 col-md-12 col-12 p-0">
-                <div class="row">
-                  <div class="col-md-2">
+            <div class="col-lg-12 col-md-12 col-12 p-0 d-flex">
+                <!-- <div class="row">
+                  <div class="col-md-2"> -->
                     <div class="side-tabs">
                       <div *ngFor="let order of orderstabs; let i = index" 
                            [ngClass]="{ 
@@ -18,8 +18,9 @@
                         <p>{{ order.status }}</p>
                       </div>
                     </div>
-                  </div>
-                  <div class="col-md-10">
+                  <!-- </div> -->
+                  <!-- <div class="col-md-10"> -->
+                    <div class="table-data">
                     <div class="w-100 d-flex justify-content-between search-section">
                       <div>
                         <p-inputGroup>
@@ -65,9 +66,10 @@
                         (clickSyncIcon)="onClickSync()">
                       </app-orders-table>
                     </div> 
-                  </div>
-                </div>
+                  <!-- </div> -->
+                <!-- </div> -->
               </div>
+            </div>
               
              
         </div>
