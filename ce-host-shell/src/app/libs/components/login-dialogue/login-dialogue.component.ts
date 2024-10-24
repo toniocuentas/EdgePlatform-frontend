@@ -1,6 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AppLabels } from '../../enums/AppLabels';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MessageService } from 'primeng/api';
+import { AuthService } from '@services/auth.service';
+
 
 @Component({
   selector: 'app-login-dialogue',
@@ -9,6 +13,7 @@ import { Router } from '@angular/router';
 })
 export class LoginDialogueComponent implements OnInit {
   _appLabels = AppLabels;
+  loginForm!: FormGroup;
   @Input() isLoginFlow: boolean = true;
   @Input() isResetPasswordFlow: boolean = false;
   @Input() isForgotPasswordFlow: boolean = false;
@@ -19,12 +24,24 @@ export class LoginDialogueComponent implements OnInit {
   lowerLabel: string = '';
   actionLink: string = '';
   btnLabel:string = '';
+  loginObject = {
+    userName:"user@ce.com",
+    password:"user@123",
+    }
+     
   constructor(
-   private  _router:Router
+   private  _router:Router,
+   private fb: FormBuilder,
+   private messageService: MessageService,  
+   private httpAuth:AuthService 
   ){
 
   }
   ngOnInit(): void {
+    this.loginForm = this.fb.group({
+      userName: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(8)]],
+    });
     this.actionLink = this.isResetPasswordFlow ? AppLabels.login.setNewPassword : this.isForgotPasswordFlow ? AppLabels.login.forgotPassword : AppLabels.login.forgotPassword;
     this.title = this.isResetPasswordFlow ? AppLabels.login.setNewPassword : this.isForgotPasswordFlow ? AppLabels.login.forgotPassword : AppLabels.login.loginModalTitle;
     this.upperLabel = this.isResetPasswordFlow ? '' : this.isForgotPasswordFlow ? '' : AppLabels.login.welcome;
@@ -83,10 +100,42 @@ export class LoginDialogueComponent implements OnInit {
       this.lowerLabel = AppLabels.login.passwordResetSuccess;
       this.btnLabel = AppLabels.login.signin;
     }else{
-      this._router.navigate(['/account/account-setting'])
+    if (this.loginForm.valid) {
+      const formValues = this.loginForm.value;
+      if (formValues.userName === this.loginObject.userName && formValues.password === this.loginObject.password) {
+        const response = {
+          loginStatus: true,
+          name: 'M.A. Bell',
+          token: this.generateToken()
+        };
+        localStorage.setItem('userlogin' ,JSON.stringify(response))
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Login Successful',
+          detail: 'You have successfully logged in.'
+        });
+        this.httpAuth.loginUser(true)
+   
+
+        
+      } else {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Incorrect username or password.'
+        });
+      }
+    } else {
+      this.loginForm.markAllAsTouched(); 
     }
   }
-  submitForm(){
-
+    }
+    generateToken(){
+      return Math.random().toString(36).substring(2) + new Date().getTime().toString(36);
+    }
   }
-}
+ 
+ 
+
+
+

@@ -28,12 +28,12 @@ export class OrdersTableComponent {
   @Output() clickEditIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickViewIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickSyncIcon: EventEmitter<boolean> = new EventEmitter();
-  constructor(private _router: Router) { 
+  constructor(private _router: Router , ) { 
 
 
   }
   ngOnInit(): void {
-   console.log(this.expandTable)
+
     
   }
   pageChange(event: any) {

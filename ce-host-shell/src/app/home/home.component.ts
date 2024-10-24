@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '@services/auth.service';
+
 
 @Component({
   selector: 'app-home',
@@ -13,7 +16,12 @@ export class HomeComponent {
   menuShow: boolean = false;
   showLoginDialog: boolean = false;
   isComingSoon: boolean = false;
-  constructor() {
+  loginUserData:any = ''
+  profileMenu: any = [{ name: 'M.A. Bell', code: 'Bell' }, { name: 'Settings', code: 'ST' }];
+  constructor(
+    private httpAuth:AuthService,
+    private _router:Router
+  ) {
     this.items = [
       { label: 'About', },
       { label: 'Privacy', },
@@ -32,6 +40,17 @@ export class HomeComponent {
       { icon: 'pi pi-prime', title: 'Lorem Ipsum', },
       { icon: 'pi pi-prime', title: 'Add Shortcut', },
     ]
+    const userLoginData = localStorage.getItem("userlogin");
+    this.loginUserData = userLoginData ? JSON.parse(userLoginData) : null;
+    this.httpAuth.loginUser$.subscribe((response) => {
+      if(response == true){
+        this.showLoginDialog = false;
+        const userLoginData = localStorage.getItem("userlogin");
+        this.loginUserData = userLoginData ? JSON.parse(userLoginData) : null;
+        
+        
+      }
+   });
   }
 
   toggleMenu() {
@@ -49,5 +68,12 @@ export class HomeComponent {
   backtoHome(){
     this.isComingSoon = false;
     this.menuShow = false;
+  }
+  
+
+  onChangeMenu($event: any) {
+    if ($event?.value?.name == 'Settings') {
+      this._router.navigate(['/account/account-setting']);
+    }
   }
 }
