@@ -7,9 +7,10 @@
         [iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" [readonlyInput]="true"
         [ngClass]="{'ng-invalid ng-dirty': isInvalid}"></p-calendar>
 
-    <p-calendar  *ngIf="this.pickerType == 'rangePicker'"[iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" [readonlyInput]="true"
+    <p-calendar  *ngIf="this.pickerType == 'rangePicker'" [iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" 
         [placeholder]="placeholder" [ngClass]="{'ng-invalid ng-dirty': isInvalid}" selectionMode="range"
-        [formControlName]="formControlName">
+        [formControlName]="formControlName"  selectionMode="range" 
+        [readonlyInput]="true" >
     </p-calendar>
 
     <div *ngIf="isInvalid" class="text-danger">

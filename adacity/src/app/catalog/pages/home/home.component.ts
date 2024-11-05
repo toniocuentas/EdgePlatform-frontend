@@ -3,13 +3,15 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { RealEstateListing } from '@models/catalog';
+import { EMPTY, catchError, map, take } from 'rxjs';
+import { ActiveOrderService } from '@services/active-order.service';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
-  items: MenuItem[] | undefined;
+  tabsCategories:any[]=[]
   listingEventType:boolean = false
   activeItem: MenuItem | undefined;
   products: any =[];
@@ -41,21 +43,15 @@ export class HomeComponent implements OnInit {
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
   ];
-  constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder) { }
+  constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder ,private http:ActiveOrderService) { }
   ngOnInit() {
+    this.fetchCategory()
     this.products = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
     this._route.queryParams
     .subscribe((params: any) => {
       this.isFromAddMoreListing = !!params?.isFromAddMoreListing;
     });
-    this.items = [
-      { label: 'Real Estate Listing', icon: '' },
-      { label: 'Real Estate Agent', icon: '' },
-      { label: 'Real State Team', icon: '' },
-      { label: 'Broker', icon: '' },
-      { label: 'Office', icon: '' }
-    ];
-    this.activeItem = this.items[0];
+
     
     this.orderTemplates = [
       { name: 'Real Estate Listing - Youtube only', code: 'T1' },
@@ -97,6 +93,9 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  ngOnChanges(): void {
+
+  }
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
   }
@@ -118,8 +117,9 @@ export class HomeComponent implements OnInit {
 
 
   onClickEdit(product: any) {
+    const yearBuiltDate = new Date(product.YearBuilt);
     this.realEstateListingForm.patchValue({
-        // DatafeedListing: product.DatafeedListing,
+        DatafeedListing: product.DatafeedListing,
         // DfListingID: product.DfListingID,
         agentName: product.agentName,
         MLSNumber: product.MLSNumber,
@@ -133,7 +133,7 @@ export class HomeComponent implements OnInit {
         price: product.price,
         DisplayPrice: product.DisplayPrice,
         MarketingText: product.MarketingText,
-        YearBuilt: product.YearBuilt,
+        YearBuilt: yearBuiltDate,
         SQFT: product.SQFT,
         // Active: product.Active,
         WaterFront: product.WaterFront,
@@ -217,9 +217,9 @@ uploadImage(file: File): void {
   reader.onload = (event: any) => {
     const url = event.target.result;
     if(this.selectedOrientation == 'horizontal'){
-      this.horizontalUploadImageArray.push ({ image: url, selectedOrientation: 'horizontal' });
+      this.horizontalUploadImageArray.push ({ image: url, selectedOrientation: 'horizontal' , flag:this.horizontalUploadImageArray.length <= 5 ? true:false });
     }else{
-      this.verticalUploadImageArray.push ({ image: url, selectedOrientation: 'vertical' });
+      this.verticalUploadImageArray.push ({ image: url, selectedOrientation: 'vertical' , flag:this.verticalUploadImageArray.length <= 5 ? true:false });
     }
   };
 }
@@ -230,6 +230,24 @@ triggerFileInput(): void {
 
 onSubmit(){
 
+}
+
+
+
+
+fetchCategory(){
+  this.http.getCategoryList().pipe(
+    take(1),
+    map((response: any) => {
+    this.tabsCategories =response
+    this.activeItem = response[0]
+    }),
+    catchError((err) => {
+      const error = err.error?.message || 'An unknown error occurred'; 
+      console.log('Error', error);
+      return EMPTY;
+    })
+  ).subscribe();
 }
 
 }

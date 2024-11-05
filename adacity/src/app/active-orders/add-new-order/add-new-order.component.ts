@@ -1,19 +1,26 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit,  ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ActiveOrderService } from 'app/services/active-order.service';
 import { MessageService } from 'primeng/api';
-
+import { EMPTY, catchError, map, take } from 'rxjs';
+import { TabViewChangeEvent } from 'primeng/tabview';
 @Component({
   selector: 'app-add-new-order',
   templateUrl: './add-new-order.component.html',
   styleUrl: './add-new-order.component.scss',
   providers: [MessageService]
 })
-export class AddNewOrderComponent implements OnInit, OnChanges {
+export class AddNewOrderComponent implements OnInit {
   listingForm!: FormGroup;
   addNewForm!:FormGroup
   addTemplateForm!:FormGroup
+  newOrderplatforms:any
   isLoading:boolean = false
+  platforms: any[] = [];
+  selectedPlatFormIndex:any =null
+  listAdsHorizontalImage:any[]=[]
+  ListAdsverticalImage:any[]=[]
   platformsList: Array<string> | undefined;
   selectedTemplate: any = ''
   categoriesList: any;
@@ -34,6 +41,8 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   selectedOrientation: string = 'horizontal';
   editItemLabel: string = 'Edit Item';
   catalogProduct:any
+  newOrder:any[]=[]
+  selectedCategory:any=[]
   steps: any = [
     { image: 'assets/house.png', selectedStatus: true },
     { image: 'assets/house.png', selectedStatus: true },
@@ -43,12 +52,16 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   ]
   @ViewChild('fileInput') fileInput!: ElementRef;
   platform: any = []
-  constructor(private cdr: ChangeDetectorRef, private _router: Router, private messageService: MessageService,private fb: FormBuilder) {
-    this.adList = [];//, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }
-    this.adTemplateList = [{ name: 'Ad-Template-1', icon: '' }, { name: 'Ad-Template-2', icon: '' }];//, { label: 'Ad-Template-2', icon: '' }, { label: 'Ad-Template-3', icon: '' }
-    this.activeAdItem = this.adList[0];
-    this.platformList = [];
-    this.activePlatformItem = this.platformList[0];
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private _router: Router,
+    private messageService: MessageService,
+    private fb: FormBuilder,
+    private http:ActiveOrderService,
+    ) {
+    // this.adList = [];//, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }
+    // this.activeAdItem = this.adList[0];
+
     this.imagesTabList = [
       { label: 'Too long shorten.', icon: 'pi pi-check-circle' },
       { label: 'Add descriptive words.', icon: 'pi pi-check-circle' },
@@ -56,40 +69,14 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       { label: 'Describe more features.', icon: 'pi pi-check-circle' },
       { label: 'Add number of baths/bedrooms.', icon: 'pi pi-times-circle' }
     ];
-    this.platform = [
-      { name: 'Youtube' },
-      { name: 'Instagram' },
-      { name: 'Twitter' },
-      { name: 'Facebook' },
-      { name: 'LinkedIn' },
-      { name: 'TikTok' },
-      { name: 'Snapchat' },
-      { name: 'Pinterest' },
-      { name: 'Reddit' },
-      { name: 'Twitch' },
-      { name: 'WhatsApp' },
-      { name: 'Telegram' },
-      { name: 'Discord' },
-      { name: 'Vimeo' },
-      { name: 'WeChat' },
-      { name: 'Tumblr' },
-      { name: 'Flickr' },
-      { name: 'Quora' },
-      { name: 'MySpace' },
-      { name: 'Meetup' }
-    ];
-
+  
     this.activeImageTabList = this.imagesTabList[0];
   }
   ngOnInit(): void {
-    this.catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
-    this.categoriesList  = [
-      { label: 'Real Estate Listing', icon: '' },
-      { label: 'Real Estate Agent', icon: '' },
-      { label: 'Real State Team', icon: '' },
-      { label: 'Broker', icon: '' },
-      { label: 'Office', icon: '' }
-    ];
+    this.fetchCategory()
+    this.fetchPlatForms()
+   
+
     this.itemsList = [
       { name: 'Item 1', code: 'Item1' },
       { name: 'Item 2', code: 'Item2' },
@@ -99,7 +86,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     this.addNewForm = this.fb.group({
       adName: ['', Validators.required],
       price: ['', Validators.required],
-      dateRange: [null], 
+      dateRange: [null, Validators.required], 
       targetUrl: ['', Validators.required],
       marketingText: ['', Validators.required],
       orientation:[''],
@@ -124,7 +111,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       price: ['',Validators.required],
       DisplayPrice: [''],
       MarketingText: ['',Validators.required],
-      YearBuilt: ['',Validators.required],
+      YearBuilt: [null,Validators.required],
       SQFT: ['',Validators.required],
       // Active: [''],
       WaterFront: [''],
@@ -140,9 +127,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     });
 
   }
-  ngOnChanges() {
-    // console.log(this.platformList);
-  }
+
   showAdTemplateDialog() {
     this.isSelectAdMenu = true;
   }
@@ -151,23 +136,53 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
   }
 
   showCreateAddsDialog() {
+     this.fetchAddTemplateList()
     this.isSelectAdMenu = true
   }
 
   addMoreAd() {
+    this.addTemplate(this.selectedPlatFormIndex !=null ? this.selectedPlatFormIndex :this.platformList[0]?.id)
     const newAdNumber = this.adList.length + 1;
     this.adList = [...this.adList, { label: `Ad-${newAdNumber}`, icon: '' }];
-    this.activeAdItem = this.adList[0];
+    this.activeAdItem = this.adList[0]; 
     this.steps.forEach((steps: { image: any; }) => {
-      this.selectdAddItem.push({ image: steps.image, selectedStatus: true });
+      this.selectdAddItem.push({ image: steps.image, selectedStatus: true , });
     });
     this.isSelectAdMenu = false;
     this.cdr.detectChanges();
   }
-  gotoReviewOrder() {
-    this._router.navigate(['/adacity/active-orders/review-order']);
-  }
 
+  gotoReviewOrder() {
+    let object = {
+      categoryId: this.selectedCategory.id,
+      itemId: this.listingForm.value.id,
+      address:this.listingForm.value.address,
+      addList: this.adList,
+      modified: 'John Doe - 8/23/2024',
+      platform: this.newOrderplatforms,
+        adName:this.addNewForm.get('adName')?.value,
+        price:`$${this.addNewForm.get('price')?.value}`,
+        approximatedTotalClicks: 600,
+        approximatedTotalViews: 300,
+        approximatedTotalImpressions: 5000,
+        date:this.formatDateRange(this.addNewForm.get('dateRange')?.value),
+        targetURL:this.addNewForm.get('targetUrl')?.value,
+        marketingText: this.addNewForm.get('marketingText')?.value,
+        isInProgress:true,
+        status:'<span class="badge bg-warning">In Progress</span>',
+        platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
+      }
+      localStorage.setItem('Review Order', JSON.stringify(object));
+      this.http.saveNewOrder(object)
+      // new Promise((resolve) => {
+      //   this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Create New Order' });
+      //   setTimeout(() => resolve(true), 1000); 
+      // }).then(() => {
+      //   this._router.navigate(['/adacity/active-orders/home']);
+      // });
+      
+    this._router.navigate(['/adacity/active-orders/review-order'])
+  }
   onChipsAdd(event: any) {
     if (event.originalEvent == undefined || event.originalEvent.selected == false) {
       const platformName = event.itemValue.name;
@@ -179,16 +194,19 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     }
     else {
       const platformName = event?.itemValue?.name
+      const platformId = event?.itemValue?.id;
       if (platformName) {
         const exists = this.platformList.some((chip: { label: string }) => chip.label === platformName);
         if (!exists) {
-          this.platformList.push({ label: platformName, icon: '' });
+          this.platformList.push({ id:platformId , label: platformName, icon: '' });
           this.cdr.detectChanges();
         }
       }
     }
 
   }
+
+
   onChipsAllAdd($event: any) {
     if ($event.checked === true) {
       this.platformList = [];
@@ -199,25 +217,68 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       this.platformList = [];
     }
   }
-
+  
 
   showEditListingForm() {
     this.isEditListingFormVisible = true;
-    this.editItemLabel = 'Cancel';
+    // this.editItemLabel = 'Cancel';
+  }
+  hideEditListingForm(){
+    this.isEditListingFormVisible = false;
+  }
+  
+
+  editListingForm() {
+      const id = this.listingForm.value.id;
+      let catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+      const index = catalogProduct.findIndex((item: any) => item.id === id);
+      if (index !== -1) {
+        catalogProduct[index] = {
+          ...catalogProduct[index],
+          DatafeedListing: this.listingForm.value.DatafeedListing,
+          agentName: this.listingForm.value.agentName,
+          MLSNumber: this.listingForm.value.MLSNumber,
+          address: this.listingForm.value.address,
+          city: this.listingForm.value.city,
+          State: this.listingForm.value.State,
+          Zip: this.listingForm.value.Zip,
+          Bedrooms: this.listingForm.value.Bedrooms,
+          Bathrooms: this.listingForm.value.Bathrooms,
+          HalfBaths: this.listingForm.value.HalfBaths,
+          price: this.listingForm.value.price,
+          DisplayPrice: this.listingForm.value.DisplayPrice,
+          MarketingText: this.listingForm.value.MarketingText,
+          YearBuilt: this.listingForm.value.YearBuilt,
+          SQFT: this.listingForm.value.SQFT,
+          WaterFront: this.listingForm.value.WaterFront,
+          Luxury: this.listingForm.value.Luxury,
+          PropertyPage: this.listingForm.value.PropertyPage,
+          Notes: this.listingForm.value.Notes,
+        };
+    
+        localStorage.setItem('RealEstateListingFormData', JSON.stringify(catalogProduct));
+        this.isEditListingFormVisible = false;
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Update Real Estate Listing' });
+
+      } else {
+        this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'Please Enter Valid Data.' });
+      }
+    
+    
+    
   }
 
-  toggleCheck(index: number): void {
-    const item = this.selectdAddItem[index];
 
+
+  toggleCheck(product:any, index: number): void {
+    const item = this.listAdsHorizontalImage[index];
     if (item) {
-      const selectedCount = this.selectdAddItem.filter((i: { selectedStatus: any; }) => i.selectedStatus).length;
-      if (!item.selectedStatus && selectedCount >= 6) {
+      const selectedCount = this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length;
+      if (!item.flag && selectedCount >= 6) {
         this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'You can only select up to 6 images.' });
         return;
       }
-
-      item.selectedStatus = !item.selectedStatus;
-
+      item.flag = !item.flag;
     }
   }
 
@@ -226,13 +287,13 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
 
   }
   getSelectedCount(): number {
-    if(this.selectdAddItem.filter((i: { selectedStatus: any; }) => i.selectedStatus).length == 6){
+    if(this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length == 6){
       this.isLoading = true
       setTimeout(() => {
         this.isLoading = false;
     }, 15000);
     }
-    return this.selectdAddItem.filter((i: { selectedStatus: any; }) => i.selectedStatus).length;
+    return this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length;
   }
 
 
@@ -251,7 +312,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     reader.readAsDataURL(file);
     reader.onload = (event: any) => {
       const url = event.target.result;
-      this.selectdAddItem.push({ image: url, selectedStatus: false });
+      this.listAdsHorizontalImage.push({ image: url, selectedOrientation: 'horizontal' , flag:this.listAdsHorizontalImage.length <= 5 ? true:false });
     };
   }
 
@@ -266,10 +327,15 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
       this.listingForm.markAllAsTouched();
     }
   }
+
+
   onItemSelect($event:any){
    const product = $event.value
+   const yearBuiltDate = new Date(product.YearBuilt);
+   this.listAdsHorizontalImage = product.horizontalImage
+    this.ListAdsverticalImage = product.verticalImage
    this.listingForm.patchValue({
-    // DatafeedListing: product.DatafeedListing,
+    DatafeedListing: product.DatafeedListing,
     // DfListingID: product.DfListingID,
     agentName: product.agentName,
     MLSNumber: product.MLSNumber,
@@ -283,7 +349,7 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     price: product.price,
     DisplayPrice: product.DisplayPrice,
     MarketingText: product.MarketingText,
-    YearBuilt: product.YearBuilt,
+    YearBuilt: yearBuiltDate,
     SQFT: product.SQFT,
     // Active: product.Active,
     WaterFront: product.WaterFront,
@@ -292,5 +358,155 @@ export class AddNewOrderComponent implements OnInit, OnChanges {
     Notes: product.Notes,
     id:product.id
 });
+this.addNewForm.patchValue({
+  price: product.price,
+  marketingText:product.MarketingText,
+
+});
   }
-}
+
+  onCategoryChange($event:any){
+    this.selectedCategory = $event.value
+    this.catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+  }
+
+  onTabChange(event: any) {
+    const tabEvent = event as TabViewChangeEvent;
+    const selectedIndex = tabEvent.index;
+    const selectedPlatform = this.platformList[selectedIndex];
+    this.selectedPlatFormIndex = selectedPlatform.id
+  }
+  
+    
+  onTabPanelClick(tes:any){
+   console.log(tes)
+  }
+  fetchCategory(){
+    this.http.getCategoryList().pipe(
+      take(1),
+      map((response: any) => {
+       this.categoriesList =response
+      }),
+      catchError((err) => {
+        const error = err.error?.message || 'An unknown error occurred'; 
+        console.log('Error', error);
+        return EMPTY;
+      })
+    ).subscribe();
+  }
+
+
+  fetchPlatForms(){
+    this.http.getPlatforms().pipe(
+      take(1),
+      map((response: any) => {
+       this.platforms =response
+      }),
+      catchError((err) => {
+        const error = err.error?.message || 'An unknown error occurred'; 
+        console.log('Error', error);
+        return EMPTY;
+      })
+    ).subscribe();
+  }
+
+  fetchAddTemplateList(){
+    this.http.getAdTemplate().pipe(
+      take(1),
+      map((response: any) => {
+       this.adTemplateList =response
+      }),
+      catchError((err) => {
+        const error = err.error?.message || 'An unknown error occurred'; 
+        console.log('Error', error);
+        return EMPTY;
+      })
+    ).subscribe();
+  }
+
+  saveNewOrder() {
+    let object = {
+      categoryId: this.selectedCategory.id,
+      itemId: this.listingForm.value.id,
+      address:this.listingForm.value.address,
+      modified: 'John Doe - 8/23/2024',
+      platform: this.newOrderplatforms,
+        adName:this.addNewForm.get('adName')?.value,
+        price:`$${this.addNewForm.get('price')?.value}`,
+        approximatedTotalClicks: 600,
+        approximatedTotalViews: 300,
+        approximatedTotalImpressions: 5000,
+        date:this.formatDateRange(this.addNewForm.get('dateRange')?.value),
+        targetURL:this.addNewForm.get('targetUrl')?.value,
+        marketingText: this.addNewForm.get('marketingText')?.value,
+        isInProgress:true,
+        status:'<span class="badge bg-warning">In Progress</span>',
+        platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
+      }
+      this.http.saveNewOrder(object)
+      new Promise((resolve) => {
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Create New Order' });
+        setTimeout(() => resolve(true), 1000); 
+      }).then(() => {
+        this._router.navigate(['/adacity/active-orders/home']);
+      });
+      
+    }
+     
+    addTemplate(id: any) {
+      if (!this.newOrderplatforms) {
+          this.newOrderplatforms = [];
+      }
+  
+      const templateName = this.addTemplateForm.get("addTemplate")?.value;
+      const existingPlatform = this.newOrderplatforms.find((platform: { platformId: any; }) => platform.platformId === id);
+      const templateCount = existingPlatform ? existingPlatform.addtamplate.length : 0;
+  
+      const templateObject = {
+          addtemplate: {
+              id: templateCount + 1,
+              add: `Add-${templateCount + 1}`,
+              name: templateName,
+    
+          },
+          videoId: 2,
+          description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iusto beatae dolore voluptates explicabo nesciunt, odio fugiat expedita voluptas praesentium, magnam maiores quam voluptatibus, illo id quae doloremque ipsum? Nulla",
+          approximatedTotalClicks: 200,
+          approximatedTotalViews: 20,
+          approximatedTotalImpressions: 1000
+      };
+  
+      if (existingPlatform) {
+          existingPlatform.addtamplate.push(templateObject);
+      } else {
+          const platformObject = {
+              platformId: id,
+              addtamplate: [templateObject]
+          };
+          this.newOrderplatforms.push(platformObject);
+      }
+  }
+  
+  
+    
+    
+    
+     formatDateRange(dates: string[]): string {
+      const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: '2-digit' };
+      const startDate = new Date(dates[0]);
+      const endDate = new Date(dates[1]);
+      const formattedStart = startDate.toLocaleDateString('en-GB', options);
+      const formattedEnd = endDate.toLocaleDateString('en-GB', options);
+      return `${formattedStart} - ${formattedEnd}`;
+    }
+    
+    
+   
+    }
+  
+
+    
+
+
+
+

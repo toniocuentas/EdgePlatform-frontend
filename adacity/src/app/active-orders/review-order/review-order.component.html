@@ -19,7 +19,7 @@
                     </div>
                     <div class="d-flex align-items-center">
                         <h6 class="mb-0 fw-bold">Address : </h6>
-                        <span class="ms-2">1408 Main Street Scott City, MO</span>
+                        <span class="ms-2">{{this.newOrderData?.address}}</span>
                     </div>
                     <h6 class="fw-bold my-4">Platform</h6>
                     <div class="card w-100 p-4" *ngIf="showStats">
@@ -125,14 +125,15 @@
                             </div>
                         </div>
                     </div>
-
+              
                 
                     <div class="container" *ngIf="!showStats" >
                         <div class="card p-4  w-100"  >
                             <div class="container" >
                                 <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
                                     <div class="d-flex w-100 align-items-center">
-                                        <img src="icons/youtube.png" alt="youtube">
+                                        <div [innerHTML]="this.newOrderData?.platforms"></div>
+                                
                                         <h6 class="fw-bold px-2 mb-0">Youtube</h6>
                                         <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
                                     </div>
@@ -142,22 +143,22 @@
                                     <div class="w-75">
                                         <div class="d-flex align-items-center">
                                             <span class="fw-bold">Price: </span>
-                                            <span class="ms-3">$50</span>
+                                            <span class="ms-3">{{this.newOrderData?.price}}</span>
                                             <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
-                                                <span>Approximated Clicks: 600</span>
+                                                <span>Approximated Clicks: {{this.newOrderData?.approximatedTotalClicks}}</span>
                                                 <span class="mx-4">|</span>
-                                                <span>Views: 300</span>
+                                                <span>Views: {{this.newOrderData?.approximatedTotalImpressions}}</span>
                                                 <span class="mx-4">|</span>
-                                                <span>Impressions: 5,000</span>
+                                                <span>Impressions: {{this.newOrderData?.approximatedTotalViews}}</span>
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-center my-3">
                                             <span class="fw-bold">Date Range: </span>
-                                            <span class="ms-3"> 03 Feb 24 - 14 Feb 24</span>
+                                            <span class="ms-3"> {{this.newOrderData?.date}}</span>
                                         </div>
                                         <div class="d-flex align-items-center my-3">
                                             <span class="fw-bold">Target URL: </span>
-                                            <span class="ms-3"> https://:Loremipsum.com</span>
+                                            <span class="ms-3"> {{this.newOrderData?.targetURL}}</span>
                                         </div>
                                     </div>
                                     <div class="w-25">
@@ -167,18 +168,7 @@
                                 <div class="w-100">
                                     <span class="fw-bold">Ad Copy: </span>
                                     <span>
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                        inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
-                                        officia
-                                        harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                        inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
-                                        officia
-                                        harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore aliquam sequi,
-                                        inventore, molestias praesentium, dignissimos necessitatibus dolor possimus iste
-                                        officia
-                                        harum nostrum temporibus et? Expedita, porro. Error culpa illum magnam?
+                                       {{this.newOrderData?.marketingText}}
                                     </span>
                                 </div>
                             </div>
@@ -200,7 +190,7 @@
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!isFromSync">
                             <div class="d-flex">
                                 <span class="fw-bold">Total Cost: </span>
-                                <span> $50</span>
+                                <span>{{this.newOrderData?.price}}</span>
                             </div>
                             <div class="d-flex">
                                 <p-button [routerLink]="['/adacity/active-orders/home']" [outlined]="true" [label]="'Close'" />

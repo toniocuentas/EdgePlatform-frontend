@@ -22,13 +22,9 @@
       "ES2022",
       "dom"
     ],"paths": {
-      // "@env/*": ["environments/*"],
-      // "@components/*": ["app/components/*"],
-      // "@services": ["services"],
-      // "@core/*": ["app/core/*"],
+      "@services/*": ["app/services/*"],
       "@models/*": ["app/models/*"],
-      // "@views/*": ["app/modules/*"],
-      // "@utils/*": ["app/utils/*"]
+
     }
 
   },

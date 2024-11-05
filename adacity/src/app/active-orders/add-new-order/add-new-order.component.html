@@ -20,12 +20,14 @@
                             <div class="flex flex-column gap-2">
                                 <label for="category">Category</label>
                                 <p-dropdown 
-                                    [options]="categoriesList" 
-                                    optionLabel="label"
-                                    [ngClass]="{'ng-dirty ng-invalid': addNewForm.get('category')?.invalid && addNewForm.get('category')?.touched}" 
-                                    placeholder="Select Category" 
-                                    formControlName="category">
-                                </p-dropdown>
+                                [options]="categoriesList" 
+                                optionLabel="label"
+                                [ngClass]="{'ng-dirty ng-invalid': addNewForm.get('category')?.invalid && addNewForm.get('category')?.touched}" 
+                                placeholder="Select Category" 
+                                formControlName="category"
+                                (onChange)="onCategoryChange($event)"
+                            ></p-dropdown>
+                            
                             
                             </div>
                             <div *ngIf="addNewForm.get('category')?.invalid && addNewForm.get('category')?.touched" class="text-danger">
@@ -57,7 +59,7 @@
                                 <p-multiSelect 
                                 formControlName="platforms"
                                 [ngClass]="{'ng-dirty ng-invalid': addNewForm.get('platforms')?.invalid && addNewForm.get('platforms')?.touched}"
-                                 [filter]="true" [options]="platform" optionLabel="name"
+                                 [filter]="true" [options]="platforms" optionLabel="name"
                                     placeholder="Please Select Platforms" 
                                     (onChange)="onChipsAdd($event)" optionLabel="name" display="chip" [maxSelectedLabels]="10"
                                     (onSelectAllChange)="onChipsAllAdd($event)" />
@@ -70,13 +72,18 @@
               
                   
                     <div class="w-100 primary-tabview mt-4" *ngIf="platformList.length != []">
-                        <p-tabView>
-                            <p-button label="Add New Ad" (click)="showCreateAddsDialog()" class="create-add-button"
-                                [outlined]="true" />
-                            <p-tabPanel *ngFor="let platform of platformList" [header]="platform?.label">
+                        <p-tabView (onChange)="onTabChange($event)" >
+                            <p-button 
+                              label="Add New Ad" 
+                              (click)="showCreateAddsDialog()" 
+                              class="create-add-button" 
+                              [outlined]="true">
+                            </p-button>
+                            
+                            <p-tabPanel *ngFor="let platform of platformList; let i = index" [header]="platform?.label">
 
                                 <div class="container" *ngIf="adList.length != []">
-                                    <p-tabMenu [model]="adList" [activeItem]="activeAdItem" class="tabs" />
+                                    <p-tabMenu [model]="adList" [activeItem]="activeAdItem" class="tabs"   />
 
                                     <div class="container mt-4">
 
@@ -90,8 +97,8 @@
                                                         <label for="horizontal" class="ml-2">Horizontal</label>
                                                     </div>
                                                     <div class="flex align-items-center ms-2">
-                                                        <p-radioButton name="orientation" inputId="vertical"
-                                                           formControlName="orientation" [(ngModel)]="selectedOrientation" value="vertical" />
+                                                        <p-radioButton name="orientation" [disabled]="true" inputId="vertical"
+                                                           formControlName="orientation"  value="vertical" />
                                                         <label for="vertical" class="ml-2">Vertical</label>
                                                     </div>
                                                 </div>
@@ -101,15 +108,13 @@
                                                 (click)="showEditImageDialog()"></i>
                                         </div>
                                         <div class="d-flex w-100 flex-wrap images-list mt-4">
-                                            <ng-container *ngFor="let item of selectdAddItem">
-                                                <ng-container *ngIf="item.selectedStatus">
-
+                                            <ng-container *ngFor="let item of  this.selectedOrientation == 'horizontal'?listAdsHorizontalImage:ListAdsverticalImage">
                                                     <div class="image-section mr-2 mt-2">
-                                                        <div class="check">&check;</div>
+                                                        <div class="check" *ngIf="item.flag">&check;</div>
                                                         <img [src]="item.image" alt="">
 
                                                     </div>
-                                                </ng-container>
+                                   
                                             </ng-container>
 
 
@@ -139,14 +144,17 @@
                                                 <div class="col-6">
                                                     <div class="flex flex-column gap-2">
                                                         <app-input 
-                                                            label="Price"
-                                                            type="text"
-                                                            formControlName="price"
-                                                            placeholder="Price"
-                                                            [isValid]="addNewForm.controls['price'].valid"
-                                                            clientError="Price is required *" 
-                                                            [parentForm]="addNewForm">
-                                                        </app-input>
+                                                        label="Price"
+                                                        type="text"
+                                                        formControlName="price"
+                                                        placeholder="Price"
+                                                        id="Price"
+                                                        mode="decimal" 
+                                                        [isValid]="addNewForm.controls['price'].valid"
+                                                        clientError="Price required *" 
+                                                        [parentForm]="addNewForm">
+                                                    </app-input>
+                                                      
                                                     </div>
                                                     <div class="d-flex justify-content-evenly pale-yellow mt-2 py-1 pt-4">
                                                         <small>Approximated Clicks: 600</small>
@@ -216,8 +224,10 @@
                     </div> -->
               
                     <div class="flex justify-content-end gap-2 mb-3 mt-4" *ngIf="adList.length != []">
-                        <p-button label="Save & Close" [outlined]="true" severity="secondary"
-                            [routerLink]="['/adacity/active-orders/home']" />
+                        <!-- <p-button label="Save & Close" [outlined]="true" severity="secondary"
+                            [routerLink]="['/adacity/active-orders/home']" /> -->
+                             <p-button label="Save & Close" [outlined]="true" severity="secondary" (click)="saveNewOrder()"></p-button>
+                          
                         <!-- <p-button label="Save" [outlined]="true" /> -->
                         <p-button label="Review Order" [disabled]="this.addNewForm.invalid" (click)="gotoReviewOrder()" />
 
@@ -306,16 +316,16 @@
                                         <label for="horizontal" class="ml-2">Horizontal</label>
                                     </div>
                                     <div class="flex align-items-center ms-2">
-                                        <p-radioButton name="orientation" inputId="vertical"
-                                            [(ngModel)]="selectedOrientation" value="vertical" />
+                                        <p-radioButton [disabled]="true" name="orientation" inputId="vertical"
+                                            value="vertical" />
                                         <label for="vertical" class="ml-2">Vertical</label>
                                     </div>
                                 </div>
                                 <div class="flex flex-column gap-2 w-100">
                                     <div class="d-flex images-container flex-wrap w-100">
                                         <div class="stepper-grid-images"
-                                            *ngFor="let item of selectdAddItem; let i = index" (click)="toggleCheck(i)">
-                                            <div class="check-main" *ngIf="item.selectedStatus">&check;</div>
+                                            *ngFor="let item of  this.selectedOrientation == 'horizontal' ? listAdsHorizontalImage:ListAdsverticalImage let i =index"(click)="toggleCheck( item ,i)">
+                                            <div class="check-main" *ngIf="item.flag">&check;</div>
                                             <img [src]="item.image" alt="" />
                                         </div>
 
@@ -360,22 +370,23 @@
                             <ng-template pTemplate="content" let-prevCallback="prevCallback"
                                 let-nextCallback="nextCallback">
                                 <div class="flex flex-column gap-2">
-                                    <div class="d-flex w-100 flex-wrap image-row">
-                                        <ng-container *ngFor="let item of selectdAddItem">
-
-                                            <ng-container *ngIf="item.selectedStatus">
-                                                <div class="image-section mb-2">
-                                                    <div class="check">&check;</div>
-                                                    <img [src]="item.image" alt="">
-
-                                                </div>
-                                            </ng-container>
-                                        </ng-container>
-
+                                    <div class="flex flex-column gap-2 w-100">
+                                        <div class="d-flex images-container flex-wrap w-100">
+                                            <div class="stepper-grid-images"
+                                                *ngFor="let item of  listAdsHorizontalImage">
+                                                <div class="check-main" *ngIf="item.flag">&check;</div>
+                                                <img [src]="item.image" alt="" />
+                                            </div>
+    
+    
+                                
+    
+    
+                                        </div>
                                     </div>
                                     <div class="container p-0 img-section" *ngIf="isLoading">
                                         <p-progressSpinner ariaLabel="loading" strokeWidth="4"  animationDuration="15s" />
-                                        <img src="assets/main-img.png" alt="" >
+                                        <img src="assets/order-main.png" alt="" >
                                     </div>
                                     <div class="container p-0 img-section" *ngIf="!isLoading">
                                       
@@ -681,8 +692,12 @@
                                     <p-button (click)="prevCallback.emit()" label="Back" severity="secondary"
                                         icon="pi pi-arrow-left" />
                                     <div class="d-flex">
-                                        <p-button (click)="showEditListingForm()" outlined="true"
+                                        <p-button (click)="showEditListingForm()" outlined="true" *ngIf="this.isEditListingFormVisible != true"
                                             [label]="editItemLabel" />
+                                            <p-button (click)="hideEditListingForm()" outlined="true" *ngIf="this.isEditListingFormVisible == true"
+                                            label="Cancel" />
+                                            <p-button (click)="editListingForm()" outlined="true" *ngIf="this.isEditListingFormVisible == true"
+                                            label="Update" />
                                         <p-button (click)="nextCallback.emit()" [disabled]="listingForm.invalid" label="Next" icon="pi pi-arrow-right"
                                             iconPos="right" />
                                     </div>

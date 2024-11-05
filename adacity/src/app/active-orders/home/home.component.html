@@ -49,8 +49,41 @@
                         (clickViewIcon)="onClickViewIcon()" 
                         (clickSyncIcon)="onClickSync()">
                       </app-orders-table>
+                    </div>
+                    
+                    <div class="mt-2" *ngIf="activeIndex == 1">
+                      <app-orders-table 
+                        [data]="filteredProducts" 
+                        [showSelectAll]="false" 
+                        [columns]="tableColumns" 
+                        [showActions]="true"
+                        [showEyeIcon]="true"
+                        [showMaximizeIcon]="true" 
+                        [showMenuIcon]="true" 
+                        [showSyncIcon]="true" 
+                        [rows]="10"
+                        (clickRow)="onSelectRow($event)" 
+                        (clickViewIcon)="onClickViewIcon()" 
+                        (clickSyncIcon)="onClickSync()">
+                      </app-orders-table>
                     </div> 
-                    <div class="mt-2" *ngIf="activeIndex == 1 || activeIndex == 2">
+                    <div class="mt-2" *ngIf="activeIndex == 2">
+                      <app-orders-table 
+                        [data]="filteredProducts" 
+                        [showSelectAll]="false" 
+                        [columns]="tableColumns" 
+                        [showActions]="true"
+                        [showEyeIcon]="true"
+                        [showMaximizeIcon]="true" 
+                        [showMenuIcon]="true" 
+                        [showSyncIcon]="true" 
+                        [rows]="10"
+                        (clickRow)="onSelectRow($event)" 
+                        (clickViewIcon)="onClickViewIcon()" 
+                        (clickSyncIcon)="onClickSync()">
+                      </app-orders-table>
+                    </div> 
+                    <div class="mt-2" *ngIf="activeIndex == 3">
                       <app-orders-table 
                         [data]="filteredProducts" 
                         [showSelectAll]="false" 

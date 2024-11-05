@@ -22,6 +22,7 @@ export class ReviewOrderComponent implements OnInit{
   activePlatformItem:any;
   items: MenuItem[] | undefined;
   activeItem: any;
+  newOrderData:any
   budget: any[] = [
     { name: '$250' },
     { name: '$350' },
@@ -185,7 +186,13 @@ export class ReviewOrderComponent implements OnInit{
     
  
     this.activeItem = this.items[0];
+    const newOrderData = localStorage.getItem('Review Order');
+    this.newOrderData = newOrderData ? JSON.parse(newOrderData) : [];
+    this.adList = this.newOrderData?.addList
+    this.activeAdItem = this.adList[0];
   }
+
+
 
   showPaymentMethodModal(){
     this.isPaymentModalVisible = true;
@@ -204,4 +211,6 @@ export class ReviewOrderComponent implements OnInit{
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
   }
+
+  
 }

@@ -62,6 +62,7 @@ const modules = [
   MenuModule,
   MenubarModule,
   TabMenuModule,
+  TabViewModule,
   TableModule,
   DialogModule,
   DropdownModule,
@@ -84,7 +85,6 @@ const modules = [
   StepperModule,
   RadioButtonModule,
   InputSwitchModule,
-  TabViewModule,
   MultiSelectModule,
   ProgressSpinnerModule
 ];
