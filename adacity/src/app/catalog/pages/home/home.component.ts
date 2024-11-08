@@ -1,9 +1,10 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { RealEstateListing } from '@models/catalog';
 import { EMPTY, catchError, map, take } from 'rxjs';
+import { DriverService } from '@services/driver.service';
 import { ActiveOrderService } from '@services/active-order.service';
 @Component({
   selector: 'app-home',
@@ -43,7 +44,10 @@ export class HomeComponent implements OnInit {
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
   ];
-  constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder ,private http:ActiveOrderService) { }
+  driverCurrentIndex = 0;
+
+  constructor(private _router: Router, private _route:ActivatedRoute, private fb :FormBuilder ,private http:ActiveOrderService, private driver: DriverService,
+    private cdr: ChangeDetectorRef) { }
   ngOnInit() {
     this.fetchCategory()
     this.products = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
@@ -91,6 +95,77 @@ export class HomeComponent implements OnInit {
       id: [''],
 
     });
+  }
+
+  ngAfterViewInit() {
+    this.driver
+      .addStep({
+        element: 'h3',
+        popover: {
+          title: 'Catalog page',
+          description:
+            'This page allows you to add real estate listings, agents, and brokers.',
+        },
+      })
+      .addStep({
+        element: 'p-tabmenu ul',
+        popover: {
+          title: 'Choosing category',
+          description: 'You can choose your category here',
+        },
+      })
+      .addStep({
+        element: 'p-tabmenu ul li a[aria-label="Real Estate Listing"]',
+        popover: {
+          title: 'Real Estate Listing',
+          description: 'Let us add a new "Real Estate Listing"',
+        },
+      })
+      .addStep({
+        element: '#add-new-button',
+        popover: {
+          title: 'Add new catalog',
+          description: 'Click here to add a new catalog',
+          onNextClick: () => {
+            const driverObj = this.driver.getDriverObj()!;
+            driverObj.destroy();
+          },
+          onPopoverRender: () => {
+            const driverObj = this.driver.getDriverObj()!;
+            this.driverCurrentIndex = driverObj.getActiveIndex()! + 1;
+          },
+        },
+      })
+      .addStep({
+        element: '.p-dialog-content .col-md-6',
+        popover: {
+          title: 'Complete info',
+          description: 'Fill out all the required fields here',
+        },
+      })
+      .addStep({
+        element: '#save-btn',
+        popover: {
+          title: 'Save Listing',
+          description:
+            'After filling out all the information, click here to save the listing',
+          onNextClick: () => {
+            const driverObj = this.driver.getDriverObj()!;
+            driverObj.destroy();
+          },
+          onPopoverRender: () => {
+            const driverObj = this.driver.getDriverObj()!;
+            this.driverCurrentIndex = driverObj.getActiveIndex()! + 1;
+          },
+        },
+      })
+      .addStep({
+        popover: {
+          title: 'Congrats!',
+          description: 'You have succesfully created a listing 🎉',
+        },
+      })
+      .startDriver();
   }
 
   ngOnChanges(): void {
@@ -158,6 +233,8 @@ export class HomeComponent implements OnInit {
     }
     else{
       this.showAddListingDialog();
+      this.cdr.detectChanges();
+      this.driver.startDriver(this.driverCurrentIndex);
     }
   }
 
@@ -191,6 +268,7 @@ export class HomeComponent implements OnInit {
     this.verticalUploadImageArray = [];
     this.horizontalUploadImageArray = [];
     this.isAddListingVisible = false;
+    this.driver.startDriver(this.driverCurrentIndex);
 }
 
 

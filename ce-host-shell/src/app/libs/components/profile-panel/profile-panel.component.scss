@@ -1,0 +1,61 @@
+::ng-deep {
+    .my-custom-class{
+    .p-button.p-button-outlined {
+        border-radius: 30px;
+        border       : 1px solid var(--Text-Light, #99A1B7);
+        height       : 40px;
+        font-size    : 13px;
+
+        color: var(--Black, var(--Black, #000));
+
+        .p-button-label {
+            font-weight: 400;
+            font-size: 13px;
+        }
+    }
+}
+
+    .edit{
+    .p-button-rounded {
+        background-color: #ffffff;
+        height          : 30px;
+        width           : 30px;
+        border-radius   : 100%;
+        color           : #99A1B7;
+    }
+}
+}
+
+.icon-card {
+    cursor: pointer;
+}
+
+h5 {
+    margin: 20px 0px;
+}
+
+.link {
+    gap   : 15px;
+    margin: 25px 0px 0px 25px;
+
+    p {
+        font-size  : 14px;
+        font-weight: 400;
+        line-height: 0px;
+        margin     : 0px;
+        cursor     : pointer;
+    }
+}
+
+.profile-img {
+    display: block;
+    margin : auto;
+
+    .edit {
+        position   : absolute;
+        position   : absolute;
+        margin-top : 60px;
+        margin-left: 80px;
+    }
+
+}

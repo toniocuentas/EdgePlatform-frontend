@@ -14,6 +14,7 @@ import { OrdersTableComponent } from './orders-table/orders-table.component';
 import { InputComponent } from './input/input.component';
 import { SelectComponent } from './select/select.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ProfilePanelComponent } from './profile-panel/profile-panel.component';
 
 const exports = [
   TabsComponent,
@@ -28,7 +29,9 @@ const exports = [
   InputComponent,
   SelectComponent,
   FormsModule,
-  ReactiveFormsModule
+  ReactiveFormsModule,
+  ProfilePanelComponent
+
 ];
 
 @NgModule({
@@ -43,7 +46,8 @@ const exports = [
     SidebarComponent,
     OrdersTableComponent,
     InputComponent,
-    SelectComponent
+    SelectComponent,
+    ProfilePanelComponent
   ],
   imports: [
     CommonModule,

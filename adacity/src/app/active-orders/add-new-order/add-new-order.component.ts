@@ -168,6 +168,7 @@ export class AddNewOrderComponent implements OnInit {
         date:this.formatDateRange(this.addNewForm.get('dateRange')?.value),
         targetURL:this.addNewForm.get('targetUrl')?.value,
         marketingText: this.addNewForm.get('marketingText')?.value,
+        orderId:Date.now().toString().slice(-4),
         isInProgress:true,
         status:'<span class="badge bg-warning">In Progress</span>',
         platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
@@ -440,6 +441,7 @@ this.addNewForm.patchValue({
         targetURL:this.addNewForm.get('targetUrl')?.value,
         marketingText: this.addNewForm.get('marketingText')?.value,
         isInProgress:true,
+        orderId:Date.now().toString().slice(-4),
         status:'<span class="badge bg-warning">In Progress</span>',
         platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
       }

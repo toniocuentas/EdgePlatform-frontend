@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '@services/auth.service';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 
 @Component({
@@ -12,11 +13,11 @@ export class HomeComponent {
   items: any;
   icons: any;
   activeItem: any;
-  historyList: any;
-  menuShow: boolean = false;
+  historyList: any
   showLoginDialog: boolean = false;
   isComingSoon: boolean = false;
   loginUserData:any = ''
+  @ViewChild('profile', { static: false }) profile!: OverlayPanel;
   profileMenu: any = [{ name: 'M.A. Bell', code: 'Bell' }, { name: 'Settings', code: 'ST' }];
   constructor(
     private httpAuth:AuthService,
@@ -47,27 +48,26 @@ export class HomeComponent {
         this.showLoginDialog = false;
         const userLoginData = localStorage.getItem("userlogin");
         this.loginUserData = userLoginData ? JSON.parse(userLoginData) : null;
-        
-        
+      }else if  (response == false){
+        this.loginUserData = null
+        this.profile.hide();
       }
    });
   }
 
-  toggleMenu() {
-    this.menuShow = !this.menuShow;
-  }
+
 
   openLoginDialog(){
     this.showLoginDialog = true;
   }
 
-  navigateToComingSoon(){
+  navigateToComingSoon(menu:any){
+    menu.hide()
     this.isComingSoon = true;
-    this.menuShow = false;
   }
   backtoHome(){
     this.isComingSoon = false;
-    this.menuShow = false;
+
   }
   
 

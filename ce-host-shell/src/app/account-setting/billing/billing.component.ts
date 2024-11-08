@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import cardValidator from 'card-validator';
 import { MessageService } from 'primeng/api';
 
 @Component({
@@ -11,68 +12,53 @@ export class BillingComponent implements OnInit {
   addBank!: FormGroup;
   isNewCardPayment: boolean = false;
   selectedCard: any = '';
+  maxLength: number = 19;
+  maxCvvLength: number = 3;
+  imask: any;
+  issuerIconUrl: string | null = null;
+  cardname: string | null = null;
+  cards: any[] = [];
+  
 
   tableColumns = [
     { field: 'date', header: 'Date' },
-    { field: 'name', header: 'Cart Holder Name' },
-    { field: 'type', header: 'Cart Type' },
-    { field: 'amount', header: 'Amount' },
+    { field: 'name', header: 'Card Holder Name' },
+    { field: 'type', header: 'Card Type' },
+    { field: 'amount', header: 'Amount' }
+  ];
+
+  tableData = [
+    { date: '2024-10-01', name: 'John Doe', type: 'Visa', amount: '$150.00' }
   ];
 
   month = [
-    { name: 'January' },
-    { name: 'February' },
-    { name: 'March' },
-    { name: 'April' },
-    { name: 'May' },
-    { name: 'June' },
-    { name: 'July' },
-    { name: 'August' },
-    { name: 'September' },
-    { name: 'October' },
-    { name: 'November' },
-    { name: 'December' }
+    { name: 'January' }, { name: 'February' }, { name: 'March' }, { name: 'April' },
+    { name: 'May' }, { name: 'June' }, { name: 'July' }, { name: 'August' },
+    { name: 'September' }, { name: 'October' }, { name: 'November' }, { name: 'December' }
   ];
   
-  years = [
-    { name: 2024 },
-    { name: 2025 },
-    { name: 2026 },
-    { name: 2027 },
-    { name: 2028 },
-    { name: 2029 },
-    { name: 2030 },
-    { name: 2031 },
-    { name: 2032 },
-    { name: 2033 },
-    { name: 2034 },
-    { name: 2035 },
-    { name: 2036 },
-    { name: 2037 },
-    { name: 2038 },
-    { name: 2039 },
-    { name: 2040 }
-  ];
-  
-  cards: any[] = [];
-
-  tableData = [
-    { date: '2024-10-01', name: 'John Doe', type: 'Visa', amount: '$150.00' },
-  ];
+  years = Array.from({ length: 17 }, (_, i) => ({ name: 2024 + i }));
 
   constructor(private fb: FormBuilder, private messageService: MessageService) {}
 
   ngOnInit(): void {
+    this.initForm();
+    this.loadCards();
+  }
+
+  initForm() {
     this.addBank = this.fb.group({
       nameOnCard: ['', Validators.required],
-      cardNumber: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      cardNumber: ['', [Validators.required]],
       month: ['', Validators.required],
       year: ['', Validators.required],
-      cvc: ['', [Validators.required, Validators.pattern('^[0-9]{3}$')]],
+      cvc: ['', [
+        Validators.required,
+        Validators.pattern('^[0-9]*$'), // Ensures only digits
+        Validators.maxLength(3)         // Limits input to 3 characters
+      ]],
       isPrimary: [false]
     });
-
-    this.loadCards();
   }
 
   loadCards() {
@@ -92,6 +78,7 @@ export class BillingComponent implements OnInit {
       cvc: card.cvc,
       isPrimary: card.isPrimary
     });
+    this.issuerIconUrl= card.issuerIconUrl
     this.isNewCardPayment = true;
   }
 
@@ -104,7 +91,9 @@ export class BillingComponent implements OnInit {
         month: this.addBank.value.month,
         year: this.addBank.value.year,
         cvc: this.addBank.value.cvc,
-        isPrimary: this.addBank.value.isPrimary
+        isPrimary: this.addBank.value.isPrimary,
+        issuerIconUrl: this.issuerIconUrl,
+        name: this.cardname
       };
 
       if (this.selectedCard) {
@@ -116,10 +105,12 @@ export class BillingComponent implements OnInit {
       }
 
       localStorage.setItem('paymentMethod', JSON.stringify(this.cards));
-      this.resetForm()
-      this.isNewCardPayment = false;
-      this.selectedCard = null;
+      this.resetForm();
     }
+  }
+
+  handleDialogClose() {
+    this.resetForm();
   }
 
   deleteBankDetails(card: any) {
@@ -129,9 +120,41 @@ export class BillingComponent implements OnInit {
   }
 
   cancelEdit() {
-     this.resetForm()
+    this.resetForm();
+  }
+
+  resetForm() {
+    this.addBank.reset();
+    this.selectedCard = '';
+    this.addBank.markAsPristine();
+    this.addBank.markAsUntouched();
+    this.issuerIconUrl = null;
     this.isNewCardPayment = false;
   }
+
+  validateCardNumber() {
+    const cardNumber = this.addBank.controls['cardNumber'].value;
+    const validationRes = cardValidator.number(cardNumber);
+
+    if (validationRes.card) {
+      this.maxLength = validationRes.card.lengths?.[0] + (validationRes.card.gaps?.length || 0) || 19;
+      this.maxCvvLength = validationRes.card.code?.size || 3;
+      let maskArray = new Array(this.maxLength).fill('0');
+      validationRes.card.gaps?.reverse().forEach(gap => {
+        maskArray.splice(gap, 0, ' ');
+      });
+      this.imask = { mask: maskArray.join('') };
+      this.cardname = validationRes.card.niceType;
+      this.issuerIconUrl = `https://cdn.flnf.hu/assets/${validationRes.card.type}.svg`;
+    } else {
+      this.maxLength = 19;
+      this.maxCvvLength = 3;
+      this.issuerIconUrl = null;
+    }
+  }
+
+
+
 
   getMonthNumber(month: string): string {
     const monthMap: Record<string, number> = {
@@ -152,11 +175,34 @@ export class BillingComponent implements OnInit {
     const monthNumber = monthMap[month];
     return monthNumber ? monthNumber.toString().padStart(2, '0') : '00';
   }
-
-  resetForm(){
-    this.addBank.reset()
-    this.selectedCard = ''
-    this.addBank.markAsPristine();
-    this.addBank.markAsUntouched()
+  keyPress(event: any) {
+    const cvcValue = this.addBank.value.cvc;
+    if (cvcValue && cvcValue.length >= 3 && event.keyCode !== 8 && event.keyCode !== 46) {
+      event.preventDefault();
+      return;
+    }
+    const pattern = /[0-9]/;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (!pattern.test(inputChar)) {
+      event.preventDefault();
+    }
   }
+  
+  
+  onPrimaryCardChange(event: any) {
+    const isPrimarySelected = event.checked;
+    if (isPrimarySelected) {
+      const primaryCard = this.cards.find(card => card.isPrimary);
+      if (primaryCard) {
+        this.messageService.add({severity: 'error',
+        summary: 'Error', detail: 'A primary card already exists. You cannot select another card as primary' });
+        this.addBank.get('isPrimary')?.setValue(false); 
+      } else {
+      }
+    } else {
+    }
+  }
+
+
+  
 }

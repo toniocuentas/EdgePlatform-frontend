@@ -222,38 +222,55 @@
         <div class="container-fluid">
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <span>Date</span>
-                <span>06 Sep 24</span>
+                <span>{{getFormattedDate()}}</span>
             </div>
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <span>Payment method</span>
                 <div class="flex flex-column gap-2">
-                    <p-dropdown [options]="payMethodsList" optionLabel="name" placeholder="Select Payment Method">
-                        <ng-template pTemplate="selectedItem">
-                            <div class="flex align-items-center gap-2" *ngIf="selectedPayMethod">
-                                <img src="icons/visa-card.png" style="width: 38px" />
-                                <div>{{ selectedPayMethod.name }}</div>
+                    <p-dropdown 
+                    [options]="payMethodsList" 
+                    optionLabel="name" 
+                    [(ngModel)]="payment" 
+                    [showClear]="true" 
+                    (onChange)="onChange($event)"
+                    placeholder="Select a Payment Method">
+                    <ng-template pTemplate="selectedItem">
+                        <div class="flex align-items-center gap-2" *ngIf="payment">
+                            <img 
+                                [src]="payment.issuerIconUrl" 
+                                style="width: 30px" 
+                                alt="Issuer Icon" />
+                            <div>{{ payment.name }} **** {{ payment?.cardNumber | slice:0:4 }}</div>
+                        </div>
+                    </ng-template>
+                    <ng-template let-method pTemplate="item">
+                        <div class="flex align-items-center justify-content-around">
+                            <div>
+                                <img 
+                                [src]="method.issuerIconUrl" 
+                                style="width: 30px" 
+                                alt="Issuer Icon" />
+                                {{ method.name }}
                             </div>
-                        </ng-template>
-                        <ng-template let-payMethod pTemplate="item">
-                            <div class="flex align-items-center gap-2">
-                                <img src="icons/visa-card.png" style="width: 38px" />
-                                <div>{{ payMethod.name }}</div>
-                            </div>
-                        </ng-template>
-                    </p-dropdown>
+                           
+                            <div> **** {{ method?.cardNumber | slice:0:4 }}</div>
+                        </div>
+                    </ng-template>
+                </p-dropdown>
+                
                 </div>
             </div>
-            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom" *ngIf="selectedPayMethod !=null">
                 <span>Card number</span>
-                <span>**** **** **** 1234</span>
+                <span> ****  ****   ****  {{ selectedPayMethod?.cardNumber | slice:0:4 }}</span>
             </div>
-            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
+            <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom" *ngIf="selectedPayMethod !=null">
                 <span>Cardholder name</span>
-                <span>Lorem Ipsum</span>
+                <span>{{selectedPayMethod?.nameOnCard}}</span>
             </div>
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <h6 class="mb-0 fw-bold">Total Amount</h6>
-                <h6 class="mb-0 fw-bold">$50</h6>
+                <h6 class="mb-0 fw-bold">{{this.newOrderData !=null ? this.newOrderData?.price : '$50' }}</h6>
             </div>
         </div>
         <div class="w-100 mt-3">

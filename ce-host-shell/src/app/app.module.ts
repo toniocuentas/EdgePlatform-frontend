@@ -18,7 +18,8 @@ import { MessageService } from 'primeng/api';
     BrowserAnimationsModule,
     AppRoutingModule,
     PrimengModule,
-    SharedComponentsLibraryModule
+    SharedComponentsLibraryModule,
+
   ],
   providers: [MessageService],
   bootstrap: [AppComponent]

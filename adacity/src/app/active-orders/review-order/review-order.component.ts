@@ -2,13 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { MenuItem } from 'primeng/api';
+import { every } from 'rxjs';
 @Component({
   selector: 'app-review-order',
   templateUrl: './review-order.component.html',
   styleUrl: './review-order.component.scss'
 })
 export class ReviewOrderComponent implements OnInit{
-
+  payment: any;
+  selectedPayment:any = null
   adList:any
   activeAdItem:any;
   showStats:boolean = false;
@@ -23,22 +25,24 @@ export class ReviewOrderComponent implements OnInit{
   items: MenuItem[] | undefined;
   activeItem: any;
   newOrderData:any
+  billingCard:any
+  payMethodsList:any
   budget: any[] = [
     { name: '$250' },
     { name: '$350' },
     { name: '$450' },
     { name: '$550' }
   ];
-  payMethodsList = [
-    { name: 'Visa', code: 'Cat1' },
-    { name: 'Mastercard', code: 'Cat2' },
-    { name: 'Paypal ', code: 'Cat3' }
-  ];
+  // payMethodsList = [
+  //   { name: 'Visa', code: 'Cat1' },
+  //   { name: 'Mastercard', code: 'Cat2' },
+  //   { name: 'Paypal ', code: 'Cat3' }
+  // ];
 
   constructor(private _route:ActivatedRoute ,private _router:Router ,private _location: Location) {
     this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
     this.activeAdItem = this.adList[0];
-    this.selectedPayMethod = this.payMethodsList[0];
+    // this.selectedPayMethod = this.payMethodsList[0];
     this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
     this.activeAdItem = this.adList[0];
     this.platformList = [{ label: 'Youtube', icon: 'pi pi-youtube' }];
@@ -195,7 +199,14 @@ export class ReviewOrderComponent implements OnInit{
 
 
   showPaymentMethodModal(){
+    this.payMethodsList = JSON.parse(localStorage.getItem('paymentMethod') || 'null');
+    this.selectedPayMethod = this.payMethodsList.find((paymentMethod: { isPrimary: boolean; }) => paymentMethod.isPrimary === true);
+    this.payment =this.payMethodsList.find((paymentMethod: { isPrimary: boolean; }) => paymentMethod.isPrimary === true);
     this.isPaymentModalVisible = true;
+  }
+  onChange($event:any){
+  this.selectedPayMethod = $event.value
+
   }
 
   toggleContent(){
@@ -212,5 +223,12 @@ export class ReviewOrderComponent implements OnInit{
     this.activeItem = event;
   }
 
+  getFormattedDate(): string {
+    const date = new Date();
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = date.toLocaleString('en-US', { month: 'short' });
+    const year = date.getFullYear().toString().slice(-2);
+    return `${day} ${month} ${year}`;
+  }
   
 }

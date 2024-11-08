@@ -30,6 +30,11 @@
         align-items: center;
         gap        : 15px;
         margin-top : 10px;
+        img{
+          height: 40px;
+          width: 50px;
+      
+        }
       }
 
       .card-expiry {
@@ -144,4 +149,16 @@
     font-weight: 400;
   }
 
+}
+.issuer-icon{
+  position: absolute;
+    right: 0px;
+    margin-top: 42px;
+    margin-right: 30px;
+    img{
+      height: 30px;
+      width: 50px;
+      border-radius: 10px;
+  
+    }
 }

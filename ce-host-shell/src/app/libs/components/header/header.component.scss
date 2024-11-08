@@ -7,36 +7,9 @@
             }
         }
     }
-    .profile-menu{
-        & .p-inputtext{
-            background-color:transparent !important;
-            padding: 3px;
-        }
-        & .p-dropdown-trigger{
-            padding-left: 5px;
-            background-color: transparent;
-        }
-        & .p-dropdown-items{
-            padding: 0;
-            margin: 0;
-        }
-        // & .p-dropdown{
-        //     border:none !important;
-        //     box-shadow: none !important;
-        // }
-        // & .p-dropdown:not(.p-disabled).p-focus {
-        //     box-shadow: none !important;
-        //     border: none !important;
-        // }
-    }
+ 
   
 
-    
-    .profile-menu {
-     background:transparent;
-     border: none;
-      }
- 
 }
 
 .bread-crumb{
@@ -51,4 +24,6 @@
         color: #E04E08;
         }
 }
-
+.mx-2{
+    cursor: pointer;
+}

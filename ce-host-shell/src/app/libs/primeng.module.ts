@@ -33,7 +33,8 @@ import { Sidebar, SidebarModule } from 'primeng/sidebar';
 import { Table, TableModule } from 'primeng/table';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { ImageModule } from 'primeng/image';
-
+import { InputMaskModule } from 'primeng/inputmask';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 
 const modules = [
   AccordionModule,
@@ -70,6 +71,8 @@ const modules = [
   TableModule,
   InputSwitchModule,
   ImageModule,
+  InputMaskModule,
+  OverlayPanelModule
   
 ];
 

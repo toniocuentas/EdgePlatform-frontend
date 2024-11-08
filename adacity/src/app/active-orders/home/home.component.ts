@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import { Component ,OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ActiveOrderService } from '@services/active-order.service';
 import { MenuItem } from 'primeng/api';
 import { EMPTY, catchError, map, take } from 'rxjs';
+import { DriverService } from '@services/driver.service';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   isSkipped: boolean = false;
   activeIndex: number = 0;
   filteredProducts: any[] = [];
@@ -41,7 +42,7 @@ export class HomeComponent {
   tableColumns = [
     { field: 'platforms', header: 'Platforms' },
     { field: 'address', header: 'Address' },
-    { field: 'date', header: 'Date' },
+    // { field: 'date', header: 'Date' },
     { field: 'status', header: 'Status' },
     { field: 'modified', header: 'Modified' },
   ];
@@ -62,13 +63,15 @@ export class HomeComponent {
   ];
   constructor(
     private _router:Router,
+    private driver: DriverService,
     private _route: ActivatedRoute,
     private http:ActiveOrderService
     
     ){
-   
+
   }
   ngOnInit() {
+    console.log(1)
   this.fetchProduct()
 
     this.updateTabCounts();
@@ -79,6 +82,7 @@ export class HomeComponent {
     .subscribe((params: any) => {
       if(!!params?.isFromAddIcon){
         this.showStartNewOrderMenuDialog();
+  
       }
     });
 
@@ -195,8 +199,12 @@ export class HomeComponent {
 
   }
 
-
-  
+  ngAfterViewInit() {
+    // this.driver
+    //   .addStep('#filterbtn', 'Title', 'Lorem ipsum dolor sit.')
+    //   .addStep('#addNewbtn', 'Title', 'Lorem ipsum dolor sit.')
+    //   .startDriver();
+  } 
 
   setActiveTab(index: number): void {
     this.activeIndex = index;
@@ -230,12 +238,15 @@ export class HomeComponent {
   
 
   updateTabCounts(): void {
+    const newOrderData = localStorage.getItem('New Order');
+    const filteredProducts = newOrderData ? JSON.parse(newOrderData) : [];
+    this.orderstabs[1].count = filteredProducts.length;
     if (!this.products || !Array.isArray(this.products)) {
       this.orderstabs.forEach(tab => tab.count = 0);
       return;
     }
     this.orderstabs[0].count = this.products.filter(product => product.isInProgress && !product.isComplete).length;
-    this.orderstabs[1].count = this.products.filter(product => product.isActive && !product.isComplete).length;
+    // this.orderstabs[1].count = this.filteredProducts.length;
     this.orderstabs[2].count = this.products.filter(product => product.isComplete).length;
   }
 

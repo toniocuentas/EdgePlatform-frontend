@@ -13,4 +13,7 @@ export class AuthService {
   loginUser(order: any) {
     this.loginUserData.next(order);
   }
+  logOut(order:any){
+    this.loginUserData.next(order);
+  }
 }
