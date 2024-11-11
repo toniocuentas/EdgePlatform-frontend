@@ -1,14 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { MenuItem } from 'primeng/api';
+import { MenuItem, MessageService } from 'primeng/api';
 import { every } from 'rxjs';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 @Component({
   selector: 'app-review-order',
   templateUrl: './review-order.component.html',
   styleUrl: './review-order.component.scss'
 })
 export class ReviewOrderComponent implements OnInit{
+  confirmOrder!:FormGroup
   payment: any;
   selectedPayment:any = null
   adList:any
@@ -39,7 +41,13 @@ export class ReviewOrderComponent implements OnInit{
   //   { name: 'Paypal ', code: 'Cat3' }
   // ];
 
-  constructor(private _route:ActivatedRoute ,private _router:Router ,private _location: Location) {
+  constructor(
+    private _route:ActivatedRoute,
+    private _router:Router,
+    private _location: Location,
+    private fb:FormBuilder,
+    private messageService:MessageService
+    ) {
     this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
     this.activeAdItem = this.adList[0];
     // this.selectedPayMethod = this.payMethodsList[0];
@@ -194,6 +202,9 @@ export class ReviewOrderComponent implements OnInit{
     this.newOrderData = newOrderData ? JSON.parse(newOrderData) : [];
     this.adList = this.newOrderData?.addList
     this.activeAdItem = this.adList[0];
+    this.confirmOrder = this.fb.group({
+      checkDisclimer: [false, Validators.requiredTrue], 
+    });
   }
 
 
@@ -230,5 +241,42 @@ export class ReviewOrderComponent implements OnInit{
     const year = date.getFullYear().toString().slice(-2);
     return `${day} ${month} ${year}`;
   }
+  confirmNewOrder(){
+    const orders = JSON.parse(localStorage.getItem('New Order') || '[]');
+    const orderIndex = orders.findIndex((order: any) => order.orderId === this.newOrderData?.orderId);
+    if (orderIndex !== -1) {
+      const orderPaymentObj = {
+        OrderId: this.newOrderData?.orderId,
+        Date: this.getFormattedDate(),
+        PaymentMethod: this.selectedPayMethod?.name,
+        CardNumber: this.selectedPayMethod?.cardNumber,
+        CardHolderName: this.selectedPayMethod?.nameOnCard,
+        TotalAmount: this.newOrderData?.price
+      };
+    
+      orders[orderIndex].isActive = true;
+      orders[orderIndex].isInProgress = false;
+      orders[orderIndex].status = '<span class="badge bg-warning">Submitted</span>';
+      orders[orderIndex].orderPayment = orderPaymentObj;
+      localStorage.setItem('New Order', JSON.stringify(orders));
+      new Promise((resolve) => {
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been submitted successfully.' });
+        setTimeout(() => resolve(true), 1000); 
+      }).then(() => {
+        localStorage.removeItem('Review Order');
+        this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 2 } });
+      });
+     
+    } else {
+      this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Order not found' });
+    }
+    
+
+    
+  }
+ 
   
+
+
+  // <span class="badge bg-warning">Submitted</span>
 }

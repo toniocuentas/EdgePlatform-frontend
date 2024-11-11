@@ -170,6 +170,7 @@ export class AddNewOrderComponent implements OnInit {
         marketingText: this.addNewForm.get('marketingText')?.value,
         orderId:Date.now().toString().slice(-4),
         isInProgress:true,
+        isActive:false,
         status:'<span class="badge bg-warning">In Progress</span>',
         platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
       }
@@ -185,39 +186,38 @@ export class AddNewOrderComponent implements OnInit {
     this._router.navigate(['/adacity/active-orders/review-order'])
   }
   onChipsAdd(event: any) {
-    if (event.originalEvent == undefined || event.originalEvent.selected == false) {
+    if (event.originalEvent === undefined || event.originalEvent.selected === false) {
       const platformName = event.itemValue.name;
       const index = this.platformList.findIndex((chip: { label: any; }) => chip.label === platformName);
       if (index >= 0) {
         this.platformList.splice(index, 1);
-        this.cdr.detectChanges();
       }
-    }
-    else {
-      const platformName = event?.itemValue?.name
+    } else {
+      const platformName = event?.itemValue?.name;
       const platformId = event?.itemValue?.id;
       if (platformName) {
         const exists = this.platformList.some((chip: { label: string }) => chip.label === platformName);
         if (!exists) {
-          this.platformList.push({ id:platformId , label: platformName, icon: '' });
-          this.cdr.detectChanges();
+          this.platformList.push({ id: platformId, label: platformName, icon: '' });
         }
       }
     }
-
   }
-
-
-  onChipsAllAdd($event: any) {
+  
+  onChipsAllAdd($event: any ,platform:any) {
     if ($event.checked === true) {
-      this.platformList = [];
-      this.platform.forEach((platform: { name: any; }) => {
-        this.platformList.push({ label: platform.name, icon: '' });
+       platform.forEach((platform: { name: any; id: any }) => {
+        const exists = this.platformList.some((chip: { label: string }) => chip.label === platform.name);
+        if (!exists) {
+          this.platformList.push({ label: platform.name, icon: '', id: platform.id });
+        }
       });
     } else {
       this.platformList = [];
     }
   }
+  
+  
   
 
   showEditListingForm() {
@@ -441,16 +441,18 @@ this.addNewForm.patchValue({
         targetURL:this.addNewForm.get('targetUrl')?.value,
         marketingText: this.addNewForm.get('marketingText')?.value,
         isInProgress:true,
+        isActive:false,
         orderId:Date.now().toString().slice(-4),
         status:'<span class="badge bg-warning">In Progress</span>',
         platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
       }
       this.http.saveNewOrder(object)
       new Promise((resolve) => {
-        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Create New Order' });
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been saved successfully' });
         setTimeout(() => resolve(true), 1000); 
       }).then(() => {
-        this._router.navigate(['/adacity/active-orders/home']);
+        this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 1 } });
+
       });
       
     }

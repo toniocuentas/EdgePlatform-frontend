@@ -62,7 +62,7 @@
                                  [filter]="true" [options]="platforms" optionLabel="name"
                                     placeholder="Please Select Platforms" 
                                     (onChange)="onChipsAdd($event)" optionLabel="name" display="chip" [maxSelectedLabels]="10"
-                                    (onSelectAllChange)="onChipsAllAdd($event)" />
+                                    (onSelectAllChange)="onChipsAllAdd($event,platforms)" />
                             </div>
                             <div *ngIf="addNewForm.get('platforms')?.invalid && addNewForm.get('platforms')?.touched" class="text-danger">
                                 <p *ngIf="addNewForm.get('platforms')?.errors?.['required']">Please select at least one platform *</p>

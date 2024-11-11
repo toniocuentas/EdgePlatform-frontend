@@ -24,7 +24,13 @@
                     <div class="w-100 d-flex justify-content-between search-section">
                       <div>
                         <p-inputGroup>
-                          <input type="text" pInputText placeholder="Keyword" />
+                          <input 
+                          type="text" 
+                          pInputText 
+                          placeholder="Keyword" 
+                          [(ngModel)]="searchKeyword" 
+                          (input)="searchTable()"
+                        />
                           <button type="button" class="search-button" pButton icon="pi pi-search"></button>
                         </p-inputGroup>
                       </div>
@@ -121,7 +127,7 @@
               
               </div>
            
-              <ng-container *ngFor="let item of activeItem.data">
+              <ng-container *ngFor="let item of activeItem?.data">
               
               <div class="row mt-2 mb-2">
                 <div class="col-md-1"> 

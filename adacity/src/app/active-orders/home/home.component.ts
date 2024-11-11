@@ -2,7 +2,7 @@ import { Component ,OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ActiveOrderService } from '@services/active-order.service';
 import { MenuItem } from 'primeng/api';
-import { EMPTY, catchError, map, take } from 'rxjs';
+import { EMPTY, catchError, firstValueFrom, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
 
 @Component({
@@ -23,6 +23,7 @@ export class HomeComponent implements OnInit {
   easyOrderList: any;
   items: MenuItem[] | undefined;
   activeItem: any;
+  searchKeyword: string = '';
   budget: any[] = [
     { name: '$250' },
     { name: '$350' },
@@ -64,21 +65,22 @@ export class HomeComponent implements OnInit {
   constructor(
     private _router:Router,
     private driver: DriverService,
-    private _route: ActivatedRoute,
-    private http:ActiveOrderService
+    private route: ActivatedRoute,
+    private http:ActiveOrderService,
+
     
     ){
 
   }
-  ngOnInit() {
-    console.log(1)
-  this.fetchProduct()
+  async ngOnInit() {
+   const { type: type } = await firstValueFrom(this.route.queryParams);
 
+    this.fetchProduct()
     this.updateTabCounts();
     this.setActiveTab(this.activeIndex);
     const skipChoice = sessionStorage.getItem('skipAddOrder');
     this.isSkipped = skipChoice === 'true';
-    this._route.queryParams
+    this.route.queryParams
     .subscribe((params: any) => {
       if(!!params?.isFromAddIcon){
         this.showStartNewOrderMenuDialog();
@@ -199,12 +201,6 @@ export class HomeComponent implements OnInit {
 
   }
 
-  ngAfterViewInit() {
-    // this.driver
-    //   .addStep('#filterbtn', 'Title', 'Lorem ipsum dolor sit.')
-    //   .addStep('#addNewbtn', 'Title', 'Lorem ipsum dolor sit.')
-    //   .startDriver();
-  } 
 
   setActiveTab(index: number): void {
     this.activeIndex = index;
@@ -212,18 +208,17 @@ export class HomeComponent implements OnInit {
       this.filteredProducts = [];
       return;
     }
-    
-    switch (index) {
+        switch (index) {
       case 0: 
-        this.filteredProducts = this.products.filter(product => product.isInProgress  || product.isComplete || product.isActive );
+        this.filteredProducts = this.products.filter(product => product.isInProgress || product.isComplete || product.isActive);
         break;
       case 1: 
-      const newOrderData = localStorage.getItem('New Order');
-      this.filteredProducts = newOrderData ? JSON.parse(newOrderData) : [];
-      
+        const newOrderData = localStorage.getItem('New Order');
+        this.filteredProducts = newOrderData ? JSON.parse(newOrderData).filter((order: { isInProgress: boolean }) => order.isInProgress === true) : [];
         break;
       case 2: 
-        this.filteredProducts = this.products.filter(product => product.isActive && !product.isComplete);
+        const isActive = localStorage.getItem('New Order');
+        this.filteredProducts = isActive ? JSON.parse(isActive).filter((order: { isActive: boolean }) => order.isActive === true) : [];
         break;
       case 3: 
         this.filteredProducts = this.products.filter(product => product.isComplete);
@@ -232,23 +227,43 @@ export class HomeComponent implements OnInit {
         this.filteredProducts = [];
         break;
     }
-  
+    this.filterBySearchKeyword();
     this.updateTabCounts();
   }
-  
+
+
+  searchTable(): void {
+    if (!this.searchKeyword.trim()) {
+      this.setActiveTab(this.activeIndex);
+    } else {
+      this.filterBySearchKeyword(); 
+    }
+  }
+  filterBySearchKeyword(): void {
+    if (this.searchKeyword.trim()) {
+      this.filteredProducts = this.filteredProducts.filter(product =>
+        Object.values(product).some(value =>
+          String(value).toLowerCase().includes(this.searchKeyword.toLowerCase())
+        )
+      );
+    }
+  }
 
   updateTabCounts(): void {
     const newOrderData = localStorage.getItem('New Order');
     const filteredProducts = newOrderData ? JSON.parse(newOrderData) : [];
-    this.orderstabs[1].count = filteredProducts.length;
+    this.orderstabs[1].count = filteredProducts.filter((product: { isInProgress: boolean }) => product.isInProgress === true).length;
+    this.orderstabs[2].count = filteredProducts.filter((product: { isActive: boolean }) => product.isActive === true).length;
+
     if (!this.products || !Array.isArray(this.products)) {
       this.orderstabs.forEach(tab => tab.count = 0);
       return;
     }
+
     this.orderstabs[0].count = this.products.filter(product => product.isInProgress && !product.isComplete).length;
-    // this.orderstabs[1].count = this.filteredProducts.length;
-    this.orderstabs[2].count = this.products.filter(product => product.isComplete).length;
   }
+
+
 
 
 
