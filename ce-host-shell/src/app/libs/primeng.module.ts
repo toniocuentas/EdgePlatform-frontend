@@ -72,7 +72,7 @@ const modules = [
   InputSwitchModule,
   ImageModule,
   InputMaskModule,
-  OverlayPanelModule
+  OverlayPanelModule,
   
 ];
 

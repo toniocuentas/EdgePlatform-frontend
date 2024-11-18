@@ -13,6 +13,7 @@ export class AppComponent {
     this.applyTheme();
   }
 
+  
   toggleTheme() {
     this.isDarkTheme = !this.isDarkTheme;
     localStorage.setItem('theme', this.isDarkTheme ? 'dark' : 'light');

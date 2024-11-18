@@ -14,15 +14,17 @@
         <tr>
             <td *ngIf="showSelectAll"><p-checkbox [binary]="true" inputId="binary" [ngModel]="checkedAll"/></td>
             <td *ngFor="let col of columns" 
-            [innerHTML]="col.field === 'address' && product.isInProgress ? product.orderId + ' | ' + product[col.field] : product[col.field]" 
+            [innerHTML]="col.field === 'address' && product.isInProgress ? product.orderId + ' | ' + product[col.field] : product[col.field] &&
+            col.field === 'address' && product.isActive ? product.orderId + ' | ' + product[col.field] : product[col.field]
+            " 
             class="cursor" 
             [ngStyle]="{'white-space': 'nowrap'}">
         </td>   
             <td class="d-flex" *ngIf="!!showActions">
                 <i class="text-primary cursor pi pi-pencil mx-2" *ngIf="showEditIcon" pTooltip="Edit Item" tooltipPosition="top" (click)="onClickEdit(product)"></i>
                 <i class="text-primary cursor pi pi-plus mx-2" *ngIf="showAddIcon" pTooltip="Create Order" tooltipPosition="top" (click)="onClickAdd()"></i>
-                <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView()"></i>
-                <i class="text-primary cursor pi pi-window-maximize mx-2"  *ngIf="(showMaximizeIcon && !showSyncIcon) || (showSyncIcon && !product['isComplete'])" pTooltip="Extend Order" tooltipPosition="top" (click)="openDetails()"></i>
+                <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView(product)"></i>
+                <i class="text-primary cursor pi pi-window-maximize mx-2"  *ngIf="(showMaximizeIcon && !showSyncIcon) || (showSyncIcon && !product['isComplete']) && product.isInProgress == false" pTooltip="Extend Order" tooltipPosition="top" (click)="openDetails()"></i>
                 <i class="text-primary cursor pi pi-sync px-2" pTooltip="Rerun Order" tooltipPosition="top" *ngIf="!!product['isComplete'] && showSyncIcon" (click)="onClickSync()"></i>
                 <i class="text-primary cursor pi pi-ellipsis-v px-2" *ngIf="showMenuIcon" pTooltip="Menu" tooltipPosition="top"></i>
             </td>
@@ -51,11 +53,11 @@
     <ng-template pTemplate="body" let-product let-expanded="expanded">
         <tr>
             <td>
-                <p-button icon="pi pi-times" [pRowToggler]="product" [rounded]="true" [text]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"  />
+                <p-button class="edit" icon="pi pi-times" [pRowToggler]="product" [rounded]="true" [text]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"  />
             </td>
             <td *ngFor="let col of columns" [innerHTML]="product[col.field]"  class="cursor" [ngStyle]="{'white-space': 'nowrap'}"></td>
             <td class="d-flex">
-                <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView()"></i>
+                <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView(product)"></i>
                 <i class="text-primary cursor  pi pi-pen-to-square mx-2" *ngIf="showMenuIcon" pTooltip="Edit Item" tooltipPosition="top" (click)="onClickEdit(product)"></i>
                 <i class="text-primary cursor pi pi-ellipsis-v px-2" *ngIf="showMenuIcon" pTooltip="Menu" tooltipPosition="top"></i>
                 
@@ -78,7 +80,7 @@
                         <ng-template pTemplate="body" let-order>
                             <tr>
                                 <td *ngFor="let col of expandcolumn" [innerHTML]="product[col.field]"  class="cursor" [ngStyle]="{'white-space': 'nowrap'}"></td>
-                                <td><i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView()"></i>
+                                <td><i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView(product)"></i>
                                     <i class="text-primary cursor  pi pi-pen-to-square mx-2" *ngIf="showMenuIcon" pTooltip="Edit Item" tooltipPosition="top" (click)="onClickEdit(product)"></i>
                              
                             </tr>

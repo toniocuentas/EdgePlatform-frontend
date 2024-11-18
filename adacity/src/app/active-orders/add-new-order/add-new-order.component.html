@@ -1,12 +1,12 @@
 <div class="container-fluid main-container d-flex ps-0">
-    <app-sidebar [activeEl]="'active-orders'"></app-sidebar>
-    <div class="container content-bag">
-        <app-header [title]="'Orders'"></app-header>
-        
-        <div class="container table-container-card card mb-4 pt-4">
+    <!-- <app-sidebar [activeEl]="'active-orders'"></app-sidebar> -->
+    <div class="container-fluid content-bag">
+        <!-- <app-header [title]="'Orders'"></app-header>
+         -->
+        <div class="container-fluid table-container-card card mb-4 pt-4">
             <div class="d-flex w-100 mb-4">
-                <div class="mx-2" [routerLink]="['/adacity/active-orders/home']">
-                    <i class="pi pi-chevron-left"></i>
+                <div class="mx-2" >
+                    <i  [routerLink]="['/adacity/active-orders/home']"class="pi pi-chevron-left"></i>
                 </div>
                 
                 <div style="width: 95%;">
@@ -199,12 +199,12 @@
                                             <div class="w-100">
                                                 <div class="flex flex-column">
                                                     <app-textarea 
-                                                        label="Marketing Text"
+                                                        label="Ad Copy"
                                                         rows="5"
                                                         formControlName="marketingText"
-                                                        placeholder="Marketing Text"
+                                                        placeholder="Ad Copy"
                                                         [isValid]="addNewForm.controls['marketingText'].valid"
-                                                        clientError="Marketing text is required *" 
+                                                        clientError="Ad copy text is required *" 
                                                         [parentForm]="addNewForm">
                                                     </app-textarea>
                                                 </div>
@@ -599,12 +599,12 @@
                                             <div class="col-md-12">
                                                 <div class="w-100 flex flex-column">
                                                     <app-textarea 
-                                                    label="Marketing Text"
+                                                    label="Ad Copy"
                                                     rows="5"
                                                     formControlName="MarketingText"
-                                                    placeholder="Marketing Text"
+                                                    placeholder="Ad Copy"
                                                     [isValid]="listingForm.controls['MarketingText'].valid"
-                                                    clientError="Marketing text required *" 
+                                                    clientError="Ad copy text required *" 
                                                     [parentForm]="listingForm">
                                                     </app-textarea>
                                                    

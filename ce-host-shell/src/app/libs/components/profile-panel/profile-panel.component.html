@@ -3,7 +3,7 @@
         <p  class="text-center">johndoe&#64;example.com</p>
         <div class="w-100 flex flex-column">
             <div class="profile-img">
-                <p-button class="edit" icon="pi pi-pencil" [rounded]="true"
+                <p-button class="edit"    (click)="openInNewTab('/account/account-setting')" icon="pi pi-pencil" [rounded]="true" 
                     [text]="true" [raised]="true" />
     
                 <svg width="98" height="98" viewBox="0 0 98 98" fill="none"
@@ -29,7 +29,7 @@
         <h5 class="text-center">Hi! M.A. Bell</h5>
         <div class="action d-flex justify-content-between">
             <p-button
-            [routerLink]="'/account/account-setting'"
+            (click)="openInNewTab('/account/account-setting')"
             label="Manage Account" 
             [outlined]="true" 
             class="my-custom-class"
@@ -65,5 +65,31 @@
         </div>
     
     </ng-container>
+
+
+
+    <ng-container *ngIf="profilePanel == 'tabs'">
+        <div class="row">
+            <div class="col-4 p-4 text-center" (click)="navigateToComingSoon()">
+                <div class="icon-card">
+                    <img src="assets/logo-mini.png" alt="">
+                </div>
+                <p>Admin</p>
+            </div>
+            <div class="col-4 p-4 text-center">
+                <div class="icon-card checked" [routerLink]="'/adacity/catalog/home'">
+                    <img src="assets/A.png" alt="">
+                </div>
+                <p>Adacity</p>
+            </div>
+            <div class="col-4 p-4 text-center" (click)="navigateToComingSoon()">
+                <div class="icon-card checked">
+                    <img src="assets/V.png" alt="">
+                </div>
+                <p>Vidacity</p>
+            </div>
+        </div>
+
+        </ng-container>
     
     <p-toast />

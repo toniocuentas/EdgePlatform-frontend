@@ -7,29 +7,7 @@
             }
         }
     }
-    .profile-menu{
-        & .p-inputtext{
-            background-color:transparent !important;
-            padding: 3px;
-        }
-        & .p-dropdown-trigger{
-            padding-left: 5px;
-            background-color: transparent;
-        }
-        & .p-dropdown-items{
-            padding: 0;
-            margin: 0;
-        }
-        // & .p-dropdown{
-        //     border:none !important;
-        //     box-shadow: none !important;
-        // }
-        // & .p-dropdown:not(.p-disabled).p-focus {
-        //     box-shadow: none !important;
-        //     border: none !important;
-        // }
-    }
-  
+ 
     .p-inputtextarea{
         outline: none;
         box-shadow: none !important;
@@ -38,17 +16,7 @@
         outline: none;
         box-shadow: none !important;
     }
-    .p-dropdown{
-    
-        outline: none;
-        box-shadow: none !important;
-        background-color: #F3F6F9 !important;
-    }
-    
-    .profile-menu {
-     background:transparent;
-     border: none;
-      }
+ 
  
 }
 

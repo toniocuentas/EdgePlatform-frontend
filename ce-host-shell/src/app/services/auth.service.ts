@@ -7,6 +7,8 @@ import { Subject } from 'rxjs';
 export class AuthService {
   private loginUserData = new Subject<any>();
   loginUser$ = this.loginUserData.asObservable(); 
+  private isComingSoon = new Subject<any>();
+  isComingSoon$ = this.isComingSoon.asObservable(); 
   constructor() { }
 
 
@@ -15,5 +17,8 @@ export class AuthService {
   }
   logOut(order:any){
     this.loginUserData.next(order);
+  }
+  openComingSoon(type:boolean){
+    this.isComingSoon.next(type);
   }
 }

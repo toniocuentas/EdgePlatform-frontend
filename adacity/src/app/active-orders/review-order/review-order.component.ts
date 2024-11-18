@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { MenuItem, MessageService } from 'primeng/api';
-import { every } from 'rxjs';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { LoaderService } from '@services/loader.service';
 @Component({
   selector: 'app-review-order',
   templateUrl: './review-order.component.html',
@@ -29,6 +29,7 @@ export class ReviewOrderComponent implements OnInit{
   newOrderData:any
   billingCard:any
   payMethodsList:any
+  type:any = null
   budget: any[] = [
     { name: '$250' },
     { name: '$350' },
@@ -46,12 +47,10 @@ export class ReviewOrderComponent implements OnInit{
     private _router:Router,
     private _location: Location,
     private fb:FormBuilder,
-    private messageService:MessageService
+    private messageService:MessageService,
+    public loader:LoaderService,
     ) {
-    this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
-    this.activeAdItem = this.adList[0];
-    // this.selectedPayMethod = this.payMethodsList[0];
-    this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
+    this.adList = [{ label: '1408, Main Street Scott City, MO, 1700292289', icon: ''},{ label: '1408, Main Street Scott City, MO, 1700292289', icon: '' }];
     this.activeAdItem = this.adList[0];
     this.platformList = [{ label: 'Youtube', icon: 'pi pi-youtube' }];
     this.activePlatformItem = this.platformList[0];
@@ -61,6 +60,14 @@ export class ReviewOrderComponent implements OnInit{
     .subscribe((params: any) => {
         this.isFromSync = !!params?.isFromSync;
         this.isViewSingleOrder = !!params?.isViewSingleOrder;
+        this.type = params?.type;
+        if (this.type == 1 || this.type == 2) {
+          const reviewOrder = params?.order ? JSON.parse(params.order) : null;
+          this.newOrderData = reviewOrder
+          this.adList = this.newOrderData?.addList
+          this.activeAdItem = this.adList[0];
+        }
+        
         if(this.isViewSingleOrder){
           this.disclaimer = 'These stats are approximations and not a guarantee.';
         }
@@ -198,14 +205,18 @@ export class ReviewOrderComponent implements OnInit{
     
  
     this.activeItem = this.items[0];
-    const newOrderData = localStorage.getItem('Review Order');
-    this.newOrderData = newOrderData ? JSON.parse(newOrderData) : [];
-    this.adList = this.newOrderData?.addList
-    this.activeAdItem = this.adList[0];
+    if(this.type == null){
+      const newOrderData = localStorage.getItem('Review Order');
+      this.newOrderData = newOrderData ? JSON.parse(newOrderData) : null;
+      this.adList = this.newOrderData?.addList
+      this.activeAdItem = this.adList[0];
+    }
+
+    
     this.confirmOrder = this.fb.group({
-      checkDisclimer: [false, Validators.requiredTrue], 
+      checkDisclimer: [false, Validators.requiredTrue]
     });
-  }
+  }    
 
 
 
@@ -228,7 +239,11 @@ export class ReviewOrderComponent implements OnInit{
     this.isReOrderModalVisible = true;
   }
   backAddNewOrder(){
+    if(this.type !=null){
+      this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: this.type } });
+    }else{
     this._location.back()
+    }
   }
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
@@ -258,25 +273,19 @@ export class ReviewOrderComponent implements OnInit{
       orders[orderIndex].isInProgress = false;
       orders[orderIndex].status = '<span class="badge bg-warning">Submitted</span>';
       orders[orderIndex].orderPayment = orderPaymentObj;
+      this.loader.start();
       localStorage.setItem('New Order', JSON.stringify(orders));
+      localStorage.removeItem('Review Order');
+      localStorage.removeItem('listingForm')
+      localStorage.removeItem('addNewForm')
       new Promise((resolve) => {
+        this.loader.stop();
         this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been submitted successfully.' });
-        setTimeout(() => resolve(true), 1000); 
-      }).then(() => {
-        localStorage.removeItem('Review Order');
+        setTimeout(() => resolve(true), 1000);
+      })
+      .then(() => {
         this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 2 } });
       });
-     
-    } else {
-      this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Order not found' });
     }
-    
-
-    
   }
- 
-  
-
-
-  // <span class="badge bg-warning">Submitted</span>
 }

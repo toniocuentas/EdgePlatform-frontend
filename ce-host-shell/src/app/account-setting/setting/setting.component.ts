@@ -30,7 +30,6 @@ export class SettingComponent {
 
   saveChanges() {
     if (this.profile.valid) {
-      console.log(this.profile.value);
     }
   }
 

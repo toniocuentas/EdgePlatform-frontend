@@ -43,6 +43,7 @@ import { InputSwitchModule } from 'primeng/inputswitch';
 import { TabViewModule } from 'primeng/tabview';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 const modules = [
   AccordionModule,
   AutoCompleteModule,
@@ -86,7 +87,8 @@ const modules = [
   RadioButtonModule,
   InputSwitchModule,
   MultiSelectModule,
-  ProgressSpinnerModule
+  ProgressSpinnerModule,
+  OverlayPanelModule
 ];
 
 @NgModule({

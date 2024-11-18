@@ -2,7 +2,7 @@
     <div class="tabs">
         <div class="tab" [ngClass]="{'active': tab.active}" *ngFor="let tab of items">
             <span (click)="changeTab(tab)">
-                <!-- <i [ngClass]="tab.icon" class="mx-2"></i> -->
+
                 <span>{{tab.label}}</span>
             </span>
             <!-- <i class="pi pi-times ms-3 tab-close-icon" (click)="closeTab(tab)"></i> -->

@@ -1,16 +1,17 @@
+
+
 <div class="container-fluid main-container d-flex ps-0">
-    <app-sidebar [activeEl]="'active-orders'"></app-sidebar>
-    <div class="container content-bag">
-        <app-header [title]="'Orders'"></app-header>
-  
-        <div class="container card m-4 pt-4">
+    <div class="container-fluid content-bag">
+    
+        <div class="container-fluid table-container-card card mb-4 pt-4">
             <div class="d-flex w-100 mb-4">
                 <div class="mx-2">
                     <i class="pi pi-chevron-left cursor" (click)="backAddNewOrder()"></i>
                 </div>
                 <div style="width: 95%;">
                     <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync ? 'justify-content-between' : 'justify-content-start'">
-                        <h5 class="fw-bold">Review Order</h5>
+                        <h5 class="fw-bold">
+                            {{this.type == null ? 'Review Order':'View Order'}}</h5>
                         <div class="flex" *ngIf="!!isFromSync">
                             <label for="" class="mx-2">Content</label>
                             <p-inputSwitch (onChange)="toggleContent()"/>
@@ -198,8 +199,17 @@
                                 <span>{{this.newOrderData?.price}}</span>
                             </div>
                             <div class="d-flex">
-                                <p-button [routerLink]="['/adacity/active-orders/home']" [outlined]="true" [label]="'Close'" />
-                                <p-button [label]="'Place Order'"  [disabled]="this.confirmOrder.invalid"  (click)="showPaymentMethodModal()" />
+                                <p-button (click)="backAddNewOrder()" [outlined]="true" [label]="'Close'" />
+                                <p-button 
+                                [label]="'Edit Order'" 
+                                 *ngIf="this.type != null" 
+                              />
+                                <p-button 
+                                [label]="'Place Order'" 
+                                [disabled]="this.confirmOrder.invalid" 
+                                (click)="showPaymentMethodModal()" 
+                              />
+                              
                             </div>
                         </div>
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!!isFromSync">

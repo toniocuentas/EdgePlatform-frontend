@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-tabs',
@@ -8,6 +8,9 @@ import { Component, Input } from '@angular/core';
 export class TabsComponent {
   @Input() items: any;
   @Input() activeItem: any;
+  @Output() tabChange = new EventEmitter<any>();
+
+
   constructor() {
   }
   ngOnInit() {
@@ -23,6 +26,7 @@ export class TabsComponent {
     }
   }
   changeTab(tab: any) {
+    this.tabChange.emit(tab);
     const index = this.items.indexOf(tab);
     const activeItem = this.items.find((item: { active: any; }) => item.active);
     if (activeItem) {
@@ -31,4 +35,5 @@ export class TabsComponent {
     this.items[index].active = true;
     this.activeItem = tab;
   }
+
 }

@@ -13,9 +13,7 @@ export class ProfileSettingsComponent {
 
   ngOnInit(): void {
     this.items = [
-      { label: 'Preferences', icon: '' },
-      { label: 'Lorem Ipsum', icon: '' },
-      
+      { label: 'Preferences', icon: '' }      
     ];
     this.activeItem = this.items[0];
     

@@ -10,19 +10,6 @@
     overflow-x: hidden;
 }
 
-body,
-.content-bag {
-    scrollbar-width   : none;
-    /* Firefox */
-    -ms-overflow-style: none;
-    /* Internet Explorer 10+ */
-}
-
-body::-webkit-scrollbar,
-.content-bag::-webkit-scrollbar {
-    display: none;
-    /* WebKit-based browsers */
-}
 
 ::ng-deep {
     .p-inputgroup {
@@ -258,7 +245,10 @@ body::-webkit-scrollbar,
 }
 
 .table-container-card {
-    padding: 0px;
+    padding-top: 0px ;
+    padding-left: 0px;
+    padding-bottom: 0px;
+    
     .table-data{
         width: 100%;
     }

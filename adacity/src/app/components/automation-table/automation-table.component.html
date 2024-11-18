@@ -1,0 +1,27 @@
+<p-table [value]="tableData" [paginator]="true" [rows]="10" [showFirstLastIcon]="false"
+         [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
+  <ng-template pTemplate="header">
+    <tr class="header-row">
+      <th *ngFor="let col of tableColumns" [ngStyle]="{'white-space': 'nowrap'}">{{ col.header }}</th>
+      <th>Action</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-rule>
+    <tr class="automation-table-row">
+      <td>{{ rule.ruleName }}</td>
+      <td><span class="status" [ngClass]="{'pending': rule.status === 'Pending'}">{{ rule.status }}</span></td>
+      <td>{{ rule.lastRun }}</td>
+      <td>{{ rule.createdBy }}</td>
+      <td><p-inputSwitch [(ngModel)]="rule.state"/></td>
+      <td>
+        <i class="text-primary cursor pi pi-eye mx-2" pTooltip="View Log" tooltipPosition="top"></i>
+        <i class="text-primary cursor pi pi-pencil mx-2" pTooltip="Edit" tooltipPosition="top"></i>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6" class="text-center">No Data Found</td>
+    </tr>
+  </ng-template>
+</p-table>

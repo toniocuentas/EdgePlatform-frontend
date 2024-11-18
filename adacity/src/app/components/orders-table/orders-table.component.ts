@@ -55,11 +55,12 @@ export class OrdersTableComponent {
     this.clickEditIcon.emit(product);
   }
 
-  onClickView() {
-    this.clickViewIcon.emit();
-  }
+
   onClickSync(){
     this.clickSyncIcon.emit();
+  }
+  onClickView(product: any) {
+    this.clickViewIcon.emit(product);
   }
 
 

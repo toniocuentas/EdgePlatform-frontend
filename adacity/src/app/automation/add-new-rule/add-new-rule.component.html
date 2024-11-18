@@ -1,0 +1,52 @@
+<div class="container-fluid main-container d-flex ps-0">
+  <div class="container-fluid content-bag">
+    <div class="container table-container-card card mb-4 pt-4">
+      <div class="d-flex flex-column w-100 mb-4">
+        <div class="d-flex w-100 justify-content-start">
+          <div class="pt-1 mx-3 cursor" [routerLink]="['/adacity/automation/home']">
+            <i class="pi pi-chevron-left" style="font-size: 18px"></i>
+          </div>
+          <h5 class="fw-bold w-100">Create your own Rule</h5>
+        </div>
+        <div class="container p-0">
+          <div class="row mb-4">
+            <div class="d-flex flex-column col p-0 mx-4">
+              <label for="ruleName">Rule Name</label>
+              <input type="text" pInputText id="ruleName" placeholder="Rule Name"/>
+            </div>
+            <div class="d-flex flex-column col p-0 mx-4">
+              <label>Applies to</label>
+              <p-dropdown
+                [options]="appliesToOptions"
+                placeholder="Select" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="gray-line"></div>
+          </div>
+          <div class="row">
+            <p-button
+              class="when-bt"
+              label="When"
+            >
+              <i class="pi pi-plus-circle plus-icon"></i>
+            </p-button>
+          </div>
+          <div class="row">
+            <div class="gray-line"></div>
+          </div>
+          <div class="row mb-5">
+            <p-button
+              class="when-bt"
+              label="Use"
+              [disabled]="true"
+            >
+              <i class="pi pi-plus-circle plus-icon"></i>
+            </p-button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit,  ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ActiveOrderService } from 'app/services/active-order.service';
@@ -13,14 +13,14 @@ import { TabViewChangeEvent } from 'primeng/tabview';
 })
 export class AddNewOrderComponent implements OnInit {
   listingForm!: FormGroup;
-  addNewForm!:FormGroup
-  addTemplateForm!:FormGroup
-  newOrderplatforms:any
-  isLoading:boolean = false
+  addNewForm!: FormGroup
+  addTemplateForm!: FormGroup
+  newOrderplatforms: any
+  isLoading: boolean = false
   platforms: any[] = [];
-  selectedPlatFormIndex:any =null
-  listAdsHorizontalImage:any[]=[]
-  ListAdsverticalImage:any[]=[]
+  selectedPlatFormIndex: any = null
+  listAdsHorizontalImage: any[] = []
+  ListAdsverticalImage: any[] = []
   platformsList: Array<string> | undefined;
   selectedTemplate: any = ''
   categoriesList: any;
@@ -40,9 +40,9 @@ export class AddNewOrderComponent implements OnInit {
   stepActive: number = 0;
   selectedOrientation: string = 'horizontal';
   editItemLabel: string = 'Edit Item';
-  catalogProduct:any
-  newOrder:any[]=[]
-  selectedCategory:any=[]
+  catalogProduct: any
+  newOrder: any[] = []
+  selectedCategory: any = []
   steps: any = [
     { image: 'assets/house.png', selectedStatus: true },
     { image: 'assets/house.png', selectedStatus: true },
@@ -57,8 +57,8 @@ export class AddNewOrderComponent implements OnInit {
     private _router: Router,
     private messageService: MessageService,
     private fb: FormBuilder,
-    private http:ActiveOrderService,
-    ) {
+    private http: ActiveOrderService,
+  ) {
     // this.adList = [];//, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }
     // this.activeAdItem = this.adList[0];
 
@@ -69,30 +69,30 @@ export class AddNewOrderComponent implements OnInit {
       { label: 'Describe more features.', icon: 'pi pi-check-circle' },
       { label: 'Add number of baths/bedrooms.', icon: 'pi pi-times-circle' }
     ];
-  
+
     this.activeImageTabList = this.imagesTabList[0];
   }
   ngOnInit(): void {
     this.fetchCategory()
     this.fetchPlatForms()
-   
+
 
     this.itemsList = [
       { name: 'Item 1', code: 'Item1' },
       { name: 'Item 2', code: 'Item2' },
       { name: 'Item 3', code: 'Item3' }
     ];
-    
+
     this.addNewForm = this.fb.group({
       adName: ['', Validators.required],
       price: ['', Validators.required],
-      dateRange: [null, Validators.required], 
+      dateRange: [null, Validators.required],
       targetUrl: ['', Validators.required],
       marketingText: ['', Validators.required],
-      orientation:[''],
-      category:['',Validators.required],
-      itemCatalog:['',Validators.required],
-      platforms:['',Validators.required]
+      orientation: [''],
+      category: ['', Validators.required],
+      itemCatalog: ['', Validators.required],
+      platforms: ['', Validators.required]
 
     });
 
@@ -100,31 +100,56 @@ export class AddNewOrderComponent implements OnInit {
       DatafeedListing: [''],
       // DfListingID: ['',Validators.required],
       agentName: ['Agent Name'],
-      MLSNumber: ['',Validators.required],
-      address: ['',Validators.required],
-      city: ['',Validators.required],
-      State: ['',Validators.required],
-      Zip: ['',Validators.required],
-      Bedrooms: ['',Validators.required],
-      Bathrooms: ['',Validators.required],
-      HalfBaths: ['',Validators.required],
-      price: ['',Validators.required],
+      MLSNumber: ['', Validators.required],
+      address: ['', Validators.required],
+      city: ['', Validators.required],
+      State: ['', Validators.required],
+      Zip: ['', Validators.required],
+      Bedrooms: ['', Validators.required],
+      Bathrooms: ['', Validators.required],
+      HalfBaths: ['', Validators.required],
+      price: ['', Validators.required],
       DisplayPrice: [''],
-      MarketingText: ['',Validators.required],
-      YearBuilt: [null,Validators.required],
-      SQFT: ['',Validators.required],
+      MarketingText: ['', Validators.required],
+      YearBuilt: [null, Validators.required],
+      SQFT: ['', Validators.required],
       // Active: [''],
       WaterFront: [''],
       Luxury: [''],
-      PropertyPage: ['',Validators.required],
-      Notes: ['',Validators.required],
+      PropertyPage: ['', Validators.required],
+      Notes: ['', Validators.required],
       id: [''],
     });
 
     this.addTemplateForm = this.fb.group({
       addTemplate: ['', Validators.required],
-      checkDisclimer: [false, Validators.requiredTrue], 
+      checkDisclimer: [false, Validators.requiredTrue],
     });
+
+    const savedListingForm = localStorage.getItem('listingForm');
+    const savedAddNewForm = localStorage.getItem('addNewForm');
+    const reviewOrder = localStorage.getItem('Review Order')
+    if (reviewOrder) {
+      const orderObject = JSON.parse(reviewOrder)
+      this.adList = orderObject.addList
+      this.activeAdItem = this.adList[0];
+      this.platformList.push({ id: 0, label: 'Youtube', icon: '' });
+    }
+    if (savedListingForm) {
+      this.listingForm.patchValue(JSON.parse(savedListingForm));
+    }
+    if (savedAddNewForm) {
+      this.catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+      const newOrderObject = JSON.parse(savedAddNewForm)
+      this.addNewForm.patchValue(newOrderObject);
+      this.listAdsHorizontalImage = newOrderObject.itemCatalog.horizontalImage
+      this.ListAdsverticalImage = newOrderObject.itemCatalog.verticalImage
+      if (newOrderObject?.dateRange) {
+        const [start, end] = newOrderObject.dateRange.map((date: string | number | Date) => new Date(date));
+        this.addNewForm.controls['dateRange'].setValue([start, end]);
+      }
+
+    }
 
   }
 
@@ -136,17 +161,22 @@ export class AddNewOrderComponent implements OnInit {
   }
 
   showCreateAddsDialog() {
-     this.fetchAddTemplateList()
-    this.isSelectAdMenu = true
+    if(this.adList < 1){
+      this.fetchAddTemplateList()
+      this.isSelectAdMenu = true
+    }else{
+      this.messageService.add({ severity: 'info', summary: 'Info Message', detail: 'You can add only one Ad at the moment. More Ads feature is coming soon.' });
+    }
+  
   }
 
   addMoreAd() {
-    this.addTemplate(this.selectedPlatFormIndex !=null ? this.selectedPlatFormIndex :this.platformList[0]?.id)
+    this.addTemplate(this.selectedPlatFormIndex != null ? this.selectedPlatFormIndex : this.platformList[0]?.id)
     const newAdNumber = this.adList.length + 1;
     this.adList = [...this.adList, { label: `Ad-${newAdNumber}`, icon: '' }];
-    this.activeAdItem = this.adList[0]; 
+    this.activeAdItem = this.adList[0];
     this.steps.forEach((steps: { image: any; }) => {
-      this.selectdAddItem.push({ image: steps.image, selectedStatus: true , });
+      this.selectdAddItem.push({ image: steps.image, selectedStatus: true, });
     });
     this.isSelectAdMenu = false;
     this.cdr.detectChanges();
@@ -156,35 +186,34 @@ export class AddNewOrderComponent implements OnInit {
     let object = {
       categoryId: this.selectedCategory.id,
       itemId: this.listingForm.value.id,
-      address:this.listingForm.value.address,
+      address: this.listingForm.value.address,
       addList: this.adList,
       modified: 'John Doe - 8/23/2024',
       platform: this.newOrderplatforms,
-        adName:this.addNewForm.get('adName')?.value,
-        price:`$${this.addNewForm.get('price')?.value}`,
-        approximatedTotalClicks: 600,
-        approximatedTotalViews: 300,
-        approximatedTotalImpressions: 5000,
-        date:this.formatDateRange(this.addNewForm.get('dateRange')?.value),
-        targetURL:this.addNewForm.get('targetUrl')?.value,
-        marketingText: this.addNewForm.get('marketingText')?.value,
-        orderId:Date.now().toString().slice(-4),
-        isInProgress:true,
-        isActive:false,
-        status:'<span class="badge bg-warning">In Progress</span>',
-        platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
-      }
-      localStorage.setItem('Review Order', JSON.stringify(object));
-      this.http.saveNewOrder(object)
-      // new Promise((resolve) => {
-      //   this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Create New Order' });
-      //   setTimeout(() => resolve(true), 1000); 
-      // }).then(() => {
-      //   this._router.navigate(['/adacity/active-orders/home']);
-      // });
-      
+      adName: this.addNewForm.get('adName')?.value,
+      price: `$${this.addNewForm.get('price')?.value}`,
+      approximatedTotalClicks: 600,
+      approximatedTotalViews: 300,
+      approximatedTotalImpressions: 5000,
+      date: this.formatDateRange(this.addNewForm.get('dateRange')?.value),
+      targetURL: this.addNewForm.get('targetUrl')?.value,
+      marketingText: this.addNewForm.get('marketingText')?.value,
+      orderId: Date.now().toString().slice(-4),
+      isInProgress: true,
+      isActive: false,
+      status: '<span class="badge bg-warning">In Progress</span>',
+      platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
+    }
+    localStorage.setItem('Review Order', JSON.stringify(object));
+    localStorage.setItem('listingForm', JSON.stringify(this.listingForm.value));
+    localStorage.setItem('addNewForm', JSON.stringify(this.addNewForm.value));
+    this.http.saveNewOrder(object)
     this._router.navigate(['/adacity/active-orders/review-order'])
   }
+
+
+
+
   onChipsAdd(event: any) {
     if (event.originalEvent === undefined || event.originalEvent.selected === false) {
       const platformName = event.itemValue.name;
@@ -203,10 +232,10 @@ export class AddNewOrderComponent implements OnInit {
       }
     }
   }
-  
-  onChipsAllAdd($event: any ,platform:any) {
+
+  onChipsAllAdd($event: any, platform: any) {
     if ($event.checked === true) {
-       platform.forEach((platform: { name: any; id: any }) => {
+      platform.forEach((platform: { name: any; id: any }) => {
         const exists = this.platformList.some((chip: { label: string }) => chip.label === platform.name);
         if (!exists) {
           this.platformList.push({ label: platform.name, icon: '', id: platform.id });
@@ -216,62 +245,62 @@ export class AddNewOrderComponent implements OnInit {
       this.platformList = [];
     }
   }
-  
-  
-  
+
+
+
 
   showEditListingForm() {
     this.isEditListingFormVisible = true;
     // this.editItemLabel = 'Cancel';
   }
-  hideEditListingForm(){
+  hideEditListingForm() {
     this.isEditListingFormVisible = false;
   }
-  
+
 
   editListingForm() {
-      const id = this.listingForm.value.id;
-      let catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
-      const index = catalogProduct.findIndex((item: any) => item.id === id);
-      if (index !== -1) {
-        catalogProduct[index] = {
-          ...catalogProduct[index],
-          DatafeedListing: this.listingForm.value.DatafeedListing,
-          agentName: this.listingForm.value.agentName,
-          MLSNumber: this.listingForm.value.MLSNumber,
-          address: this.listingForm.value.address,
-          city: this.listingForm.value.city,
-          State: this.listingForm.value.State,
-          Zip: this.listingForm.value.Zip,
-          Bedrooms: this.listingForm.value.Bedrooms,
-          Bathrooms: this.listingForm.value.Bathrooms,
-          HalfBaths: this.listingForm.value.HalfBaths,
-          price: this.listingForm.value.price,
-          DisplayPrice: this.listingForm.value.DisplayPrice,
-          MarketingText: this.listingForm.value.MarketingText,
-          YearBuilt: this.listingForm.value.YearBuilt,
-          SQFT: this.listingForm.value.SQFT,
-          WaterFront: this.listingForm.value.WaterFront,
-          Luxury: this.listingForm.value.Luxury,
-          PropertyPage: this.listingForm.value.PropertyPage,
-          Notes: this.listingForm.value.Notes,
-        };
-    
-        localStorage.setItem('RealEstateListingFormData', JSON.stringify(catalogProduct));
-        this.isEditListingFormVisible = false;
-        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Update Real Estate Listing' });
+    const id = this.listingForm.value.id;
+    let catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+    const index = catalogProduct.findIndex((item: any) => item.id === id);
+    if (index !== -1) {
+      catalogProduct[index] = {
+        ...catalogProduct[index],
+        DatafeedListing: this.listingForm.value.DatafeedListing,
+        agentName: this.listingForm.value.agentName,
+        MLSNumber: this.listingForm.value.MLSNumber,
+        address: this.listingForm.value.address,
+        city: this.listingForm.value.city,
+        State: this.listingForm.value.State,
+        Zip: this.listingForm.value.Zip,
+        Bedrooms: this.listingForm.value.Bedrooms,
+        Bathrooms: this.listingForm.value.Bathrooms,
+        HalfBaths: this.listingForm.value.HalfBaths,
+        price: this.listingForm.value.price,
+        DisplayPrice: this.listingForm.value.DisplayPrice,
+        MarketingText: this.listingForm.value.MarketingText,
+        YearBuilt: this.listingForm.value.YearBuilt,
+        SQFT: this.listingForm.value.SQFT,
+        WaterFront: this.listingForm.value.WaterFront,
+        Luxury: this.listingForm.value.Luxury,
+        PropertyPage: this.listingForm.value.PropertyPage,
+        Notes: this.listingForm.value.Notes,
+      };
 
-      } else {
-        this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'Please Enter Valid Data.' });
-      }
-    
-    
-    
+      localStorage.setItem('RealEstateListingFormData', JSON.stringify(catalogProduct));
+      this.isEditListingFormVisible = false;
+      this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Update Real Estate Listing' });
+
+    } else {
+      this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'Please Enter Valid Data.' });
+    }
+
+
+
   }
 
 
 
-  toggleCheck(product:any, index: number): void {
+  toggleCheck(product: any, index: number): void {
     const item = this.listAdsHorizontalImage[index];
     if (item) {
       const selectedCount = this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length;
@@ -288,11 +317,11 @@ export class AddNewOrderComponent implements OnInit {
 
   }
   getSelectedCount(): number {
-    if(this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length == 6){
+    if (this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length == 6) {
       this.isLoading = true
       setTimeout(() => {
         this.isLoading = false;
-    }, 15000);
+      }, 15000);
     }
     return this.listAdsHorizontalImage.filter((i: { flag: any; }) => i.flag).length;
   }
@@ -313,7 +342,7 @@ export class AddNewOrderComponent implements OnInit {
     reader.readAsDataURL(file);
     reader.onload = (event: any) => {
       const url = event.target.result;
-      this.listAdsHorizontalImage.push({ image: url, selectedOrientation: 'horizontal' , flag:this.listAdsHorizontalImage.length <= 5 ? true:false });
+      this.listAdsHorizontalImage.push({ image: url, selectedOrientation: 'horizontal', flag: this.listAdsHorizontalImage.length <= 5 ? true : false });
     };
   }
 
@@ -330,43 +359,51 @@ export class AddNewOrderComponent implements OnInit {
   }
 
 
-  onItemSelect($event:any){
-   const product = $event.value
-   const yearBuiltDate = new Date(product.YearBuilt);
-   this.listAdsHorizontalImage = product.horizontalImage
+  onItemSelect($event: any) {
+    const today = new Date();
+    const next7Days = new Date();
+    next7Days.setDate(today.getDate() + 7);
+    const product = $event.value
+    const yearBuiltDate = new Date(product.YearBuilt);
+    this.listAdsHorizontalImage = product.horizontalImage
     this.ListAdsverticalImage = product.verticalImage
-   this.listingForm.patchValue({
-    DatafeedListing: product.DatafeedListing,
-    // DfListingID: product.DfListingID,
-    agentName: product.agentName,
-    MLSNumber: product.MLSNumber,
-    address: product.address,
-    city: product.city,
-    State: product.State,
-    Zip: product.Zip,
-    Bedrooms: product.Bedrooms,
-    Bathrooms: product.Bathrooms,
-    HalfBaths: product.HalfBaths,
-    price: product.price,
-    DisplayPrice: product.DisplayPrice,
-    MarketingText: product.MarketingText,
-    YearBuilt: yearBuiltDate,
-    SQFT: product.SQFT,
-    // Active: product.Active,
-    WaterFront: product.WaterFront,
-    Luxury: product.Luxury,
-    PropertyPage: product.PropertyPage,
-    Notes: product.Notes,
-    id:product.id
-});
-this.addNewForm.patchValue({
-  price: product.price,
-  marketingText:product.MarketingText,
+    this.listingForm.patchValue({
+      DatafeedListing: product.DatafeedListing,
+      // DfListingID: product.DfListingID,
+      agentName: product.agentName,
+      MLSNumber: product.MLSNumber,
+      address: product.address,
+      city: product.city,
+      State: product.State,
+      Zip: product.Zip,
+      Bedrooms: product.Bedrooms,
+      Bathrooms: product.Bathrooms,
+      HalfBaths: product.HalfBaths,
+      price: product.price,
+      DisplayPrice: product.DisplayPrice,
+      MarketingText: product.MarketingText,
+      YearBuilt: yearBuiltDate,
+      SQFT: product.SQFT,
+      // Active: product.Active,
+      WaterFront: product.WaterFront,
+      Luxury: product.Luxury,
+      PropertyPage: product.PropertyPage,
+      Notes: product.Notes,
+      id: product.id
+    });
 
-});
+    this.addNewForm.patchValue({
+      price: product.price,
+      marketingText: product.MarketingText,
+      targetUrl: product.PropertyPage,
+      dateRange: [today, next7Days],
+      adName: ['Ad-1']
+
+
+    });
   }
 
-  onCategoryChange($event:any){
+  onCategoryChange($event: any) {
     this.selectedCategory = $event.value
     this.catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
   }
@@ -377,49 +414,45 @@ this.addNewForm.patchValue({
     const selectedPlatform = this.platformList[selectedIndex];
     this.selectedPlatFormIndex = selectedPlatform.id
   }
-  
-    
-  onTabPanelClick(tes:any){
-   console.log(tes)
+
+
+  onTabPanelClick(tes: any) {
   }
-  fetchCategory(){
+  fetchCategory() {
     this.http.getCategoryList().pipe(
       take(1),
       map((response: any) => {
-       this.categoriesList =response
+        this.categoriesList = response
       }),
       catchError((err) => {
-        const error = err.error?.message || 'An unknown error occurred'; 
-        console.log('Error', error);
+        const error = err.error?.message || 'An unknown error occurred';
         return EMPTY;
       })
     ).subscribe();
   }
 
 
-  fetchPlatForms(){
+  fetchPlatForms() {
     this.http.getPlatforms().pipe(
       take(1),
       map((response: any) => {
-       this.platforms =response
+        this.platforms = response
       }),
       catchError((err) => {
-        const error = err.error?.message || 'An unknown error occurred'; 
-        console.log('Error', error);
+        const error = err.error?.message || 'An unknown error occurred';
         return EMPTY;
       })
     ).subscribe();
   }
 
-  fetchAddTemplateList(){
+  fetchAddTemplateList() {
     this.http.getAdTemplate().pipe(
       take(1),
       map((response: any) => {
-       this.adTemplateList =response
+        this.adTemplateList = response
       }),
       catchError((err) => {
-        const error = err.error?.message || 'An unknown error occurred'; 
-        console.log('Error', error);
+        const error = err.error?.message || 'An unknown error occurred';
         return EMPTY;
       })
     ).subscribe();
@@ -429,87 +462,87 @@ this.addNewForm.patchValue({
     let object = {
       categoryId: this.selectedCategory.id,
       itemId: this.listingForm.value.id,
-      address:this.listingForm.value.address,
+      address: this.listingForm.value.address,
       modified: 'John Doe - 8/23/2024',
       platform: this.newOrderplatforms,
-        adName:this.addNewForm.get('adName')?.value,
-        price:`$${this.addNewForm.get('price')?.value}`,
-        approximatedTotalClicks: 600,
-        approximatedTotalViews: 300,
-        approximatedTotalImpressions: 5000,
-        date:this.formatDateRange(this.addNewForm.get('dateRange')?.value),
-        targetURL:this.addNewForm.get('targetUrl')?.value,
-        marketingText: this.addNewForm.get('marketingText')?.value,
-        isInProgress:true,
-        isActive:false,
-        orderId:Date.now().toString().slice(-4),
-        status:'<span class="badge bg-warning">In Progress</span>',
-        platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
-      }
-      this.http.saveNewOrder(object)
-      new Promise((resolve) => {
-        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been saved successfully' });
-        setTimeout(() => resolve(true), 1000); 
-      }).then(() => {
-        this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 1 } });
-
-      });
-      
+      adName: this.addNewForm.get('adName')?.value,
+      price: `$${this.addNewForm.get('price')?.value}`,
+      approximatedTotalClicks: 600,
+      approximatedTotalViews: 300,
+      approximatedTotalImpressions: 5000,
+      date: this.formatDateRange(this.addNewForm.get('dateRange')?.value),
+      targetURL: this.addNewForm.get('targetUrl')?.value,
+      marketingText: this.addNewForm.get('marketingText')?.value,
+      isInProgress: true,
+      isActive: false,
+      orderId: Date.now().toString().slice(-4),
+      status: '<span class="badge bg-warning">In Progress</span>',
+      platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
     }
-     
-    addTemplate(id: any) {
-      if (!this.newOrderplatforms) {
-          this.newOrderplatforms = [];
-      }
-  
-      const templateName = this.addTemplateForm.get("addTemplate")?.value;
-      const existingPlatform = this.newOrderplatforms.find((platform: { platformId: any; }) => platform.platformId === id);
-      const templateCount = existingPlatform ? existingPlatform.addtamplate.length : 0;
-  
-      const templateObject = {
-          addtemplate: {
-              id: templateCount + 1,
-              add: `Add-${templateCount + 1}`,
-              name: templateName,
-    
-          },
-          videoId: 2,
-          description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iusto beatae dolore voluptates explicabo nesciunt, odio fugiat expedita voluptas praesentium, magnam maiores quam voluptatibus, illo id quae doloremque ipsum? Nulla",
-          approximatedTotalClicks: 200,
-          approximatedTotalViews: 20,
-          approximatedTotalImpressions: 1000
-      };
-  
-      if (existingPlatform) {
-          existingPlatform.addtamplate.push(templateObject);
-      } else {
-          const platformObject = {
-              platformId: id,
-              addtamplate: [templateObject]
-          };
-          this.newOrderplatforms.push(platformObject);
-      }
+    this.http.saveNewOrder(object)
+    new Promise((resolve) => {
+      this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been saved successfully' });
+      setTimeout(() => resolve(true), 1000);
+    }).then(() => {
+      this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 1 } });
+
+    });
+
   }
-  
-  
-    
-    
-    
-     formatDateRange(dates: string[]): string {
-      const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: '2-digit' };
-      const startDate = new Date(dates[0]);
-      const endDate = new Date(dates[1]);
-      const formattedStart = startDate.toLocaleDateString('en-GB', options);
-      const formattedEnd = endDate.toLocaleDateString('en-GB', options);
-      return `${formattedStart} - ${formattedEnd}`;
-    }
-    
-    
-   
-    }
-  
 
-    
+  addTemplate(id: any) {
+    if (!this.newOrderplatforms) {
+      this.newOrderplatforms = [];
+    }
+
+    const templateName = this.addTemplateForm.get("addTemplate")?.value;
+    const existingPlatform = this.newOrderplatforms.find((platform: { platformId: any; }) => platform.platformId === id);
+    const templateCount = existingPlatform ? existingPlatform.addtamplate.length : 0;
+
+    const templateObject = {
+      addtemplate: {
+        id: templateCount + 1,
+        add: `Add-${templateCount + 1}`,
+        name: templateName,
+
+      },
+      videoId: 2,
+      description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iusto beatae dolore voluptates explicabo nesciunt, odio fugiat expedita voluptas praesentium, magnam maiores quam voluptatibus, illo id quae doloremque ipsum? Nulla",
+      approximatedTotalClicks: 200,
+      approximatedTotalViews: 20,
+      approximatedTotalImpressions: 1000
+    };
+
+    if (existingPlatform) {
+      existingPlatform.addtamplate.push(templateObject);
+    } else {
+      const platformObject = {
+        platformId: id,
+        addtamplate: [templateObject]
+      };
+      this.newOrderplatforms.push(platformObject);
+    }
+  }
+
+
+
+
+
+  formatDateRange(dates: string[]): string {
+    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: '2-digit' };
+    const startDate = new Date(dates[0]);
+    const endDate = new Date(dates[1]);
+    const formattedStart = startDate.toLocaleDateString('en-GB', options);
+    const formattedEnd = endDate.toLocaleDateString('en-GB', options);
+    return `${formattedStart} - ${formattedEnd}`;
+  }
+
+
+
+}
+
+
+
 
 
 

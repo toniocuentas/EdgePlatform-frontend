@@ -7,7 +7,6 @@ import { PrimengModule } from '../components/primeng.module';
 import { AddNewOrderComponent } from './add-new-order/add-new-order.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ReviewOrderComponent } from './review-order/review-order.component';
-import { RouteReuseStrategy } from '@angular/router';
 
 
 
@@ -25,6 +24,7 @@ import { RouteReuseStrategy } from '@angular/router';
     ActiveOrdersRoutingModule,
     SharedComponentsModule,
     PrimengModule,
+
   ],
 
 })

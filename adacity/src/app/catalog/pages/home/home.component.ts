@@ -30,6 +30,7 @@ export class HomeComponent implements OnInit {
   verticalUploadImageArray:any = []
   horizontalUploadImageArray:any = []
   listings!: RealEstateListing
+  searchKeyword: string = '';
   @ViewChild('fileInput') fileInput!: ElementRef;
   guideKeys: any = [{ icon: 'pi pi-pencil', label: 'Edit Item' }, { icon: 'pi pi-plus', label: 'Create Order' }];
   tableColumns = [
@@ -182,6 +183,20 @@ export class HomeComponent implements OnInit {
     this.isAddEasyOrderVisible = true;
   }
 
+  searchTable(): void {
+    if (this.searchKeyword.trim()) {
+      this.products = this.products.filter((product: Record<string, any>) =>
+        Object.values(product).some(value =>
+          String(value).toLowerCase().includes(this.searchKeyword.toLowerCase())
+        )
+      );
+    } else {
+      this.products = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+    }
+  }
+  
+  
+
   onSelectRow($event: any) {
     this._router.navigate(['/adacity/catalog/review-order']);
   }
@@ -269,6 +284,7 @@ export class HomeComponent implements OnInit {
     this.horizontalUploadImageArray = [];
     this.isAddListingVisible = false;
     this.driver.startDriver(this.driverCurrentIndex);
+    this.isAddListingVisible = false
 }
 
 

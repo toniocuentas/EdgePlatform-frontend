@@ -1,7 +1,5 @@
 <div class="container-fluid main-container d-flex ps-0">
-    <app-sidebar [activeEl]="'profile'"></app-sidebar>
-    <div class="container content-bag">
-        <app-header [title]="'Setting'"></app-header>
+    <div class="container-fluid content-bag">
         <div class=" w-100 mt-2 pt-5">
             <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)" />
             <div class="w-100 d-flex justify-content-between py-3">

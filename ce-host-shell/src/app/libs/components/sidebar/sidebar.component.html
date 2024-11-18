@@ -1,5 +1,6 @@
 <div class="card flex justify-content-center">
-    <p-sidebar #sidebarRef [visible]="true" [dismissible]="false" [showCloseIcon]="false" [modal]="false">
+    <p-sidebar #sidebarRef [visible]="true"
+    [transitionOptions]="'0ms'" [modal]="false">
         <ng-template pTemplate="headless">
             <div class="flex flex-column h-full">
                 <div class="overflow-y-auto">

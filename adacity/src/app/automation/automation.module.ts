@@ -4,12 +4,14 @@ import { HomeComponent } from './home/home.component';
 import { SharedComponentsModule } from '../components/shared-components.module';
 import { PrimengModule } from '../components/primeng.module';
 import { AutomationRoutingModule } from './automation-routing.module';
+import { AddNewRuleComponent } from './add-new-rule/add-new-rule.component';
 
 
 
 @NgModule({
   declarations: [
-    HomeComponent
+    HomeComponent,
+    AddNewRuleComponent
   ],
   imports: [
     CommonModule,

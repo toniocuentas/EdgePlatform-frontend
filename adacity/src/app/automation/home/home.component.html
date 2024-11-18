@@ -1,7 +1,24 @@
 <div class="container-fluid d-flex ps-0">
-    <app-sidebar [activeEl]="'automation'"></app-sidebar>
-    <div class="container content-bag">
-        <app-header [title]="'Automation'"></app-header>
+    <div class="container-fluid content-bag">
+        <div class="table-container-card w-100 mt-2" *ngIf="!isComingSoon">
+            <div class="table-data">
+                <div class="w-100 d-flex justify-content-between search-section px-3 pt-3">
+                  <div>
+                    <p-inputGroup>
+                      <input type="text" pInputText placeholder="Search" />
+                      <button type="button" class="search-button" pButton icon="pi pi-search"></button>
+                    </p-inputGroup>
+                  </div>
+                  <div class="d-flex">
+                    <p-button label="Create New" icon="pi pi-plus" [routerLink]="['/adacity/automation/add-new-rule']"/>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <app-automation-table [tableData]="rulesEntries">
+                  </app-automation-table>
+                </div>
+            </div>
+        </div>
         <div class="container" *ngIf="isComingSoon">
             <app-coming-soon (backButtonClick)="backFromComingSoon()"></app-coming-soon>
         </div>

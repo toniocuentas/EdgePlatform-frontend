@@ -3,8 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { AddNewOrderComponent } from './add-new-order/add-new-order.component';
 import { ReviewOrderComponent } from './review-order/review-order.component';
+import { SidebarComponent } from 'app/components/sidebar/sidebar.component';
 
 const routes: Routes = [
+
+    {
+        path: "",
+        component: SidebarComponent,
+        children: [
     {
         path: 'home',
         component:HomeComponent
@@ -17,6 +23,8 @@ const routes: Routes = [
         path: 'review-order',
         component:ReviewOrderComponent
     },
+]
+    }
 ];
 
 @NgModule({

@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HistoryComponent } from './history/history.component';
-import { NavigatorComponent } from './navigator/navigator.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { RouterModule } from '@angular/router';
 import { LoginDialogueComponent } from './login-dialogue/login-dialogue.component';
@@ -15,10 +14,12 @@ import { InputComponent } from './input/input.component';
 import { SelectComponent } from './select/select.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProfilePanelComponent } from './profile-panel/profile-panel.component';
+import { AboutUsComponent } from './about-us/about-us.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { TermsComponent } from './terms/terms.component';
 
 const exports = [
   TabsComponent,
-  NavigatorComponent,
   HistoryComponent,
   LoginDialogueComponent,
   ButtonComponent,
@@ -37,7 +38,6 @@ const exports = [
 @NgModule({
   declarations: [
     HistoryComponent,
-    NavigatorComponent,
     TabsComponent,
     LoginDialogueComponent,
     ButtonComponent,
@@ -47,7 +47,10 @@ const exports = [
     OrdersTableComponent,
     InputComponent,
     SelectComponent,
-    ProfilePanelComponent
+    ProfilePanelComponent,
+    AboutUsComponent,
+    PrivacyPolicyComponent,
+    TermsComponent
   ],
   imports: [
     CommonModule,

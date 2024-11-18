@@ -7,6 +7,7 @@ import { AdacityModule } from './adacity/adacity.module';
 import { PrimengModule } from './components/primeng.module';
 import { SharedComponentsModule } from './components/shared-components.module';
 
+
 @NgModule({
   declarations: [
     AppComponent
@@ -16,7 +17,9 @@ import { SharedComponentsModule } from './components/shared-components.module';
     AdacityModule,
     AppRoutingModule,
     SharedComponentsModule,
-    PrimengModule
+    PrimengModule,
+   
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

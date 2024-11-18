@@ -31,7 +31,7 @@ export class HomeComponent implements OnInit {
     { name: '$550' }
   ];
   orderstabs:any[] = [
-    { count: 4, status: 'Bluk' },
+    { count: 4, status: 'Bulk' },
     { count: 4, status: 'InProgress' },
     { count: 4, status: 'Active' },
     { count: 4, status: 'Completed' }
@@ -49,7 +49,7 @@ export class HomeComponent implements OnInit {
   ];
 
   expandtableColumns = [
-    { field: 'blukOrderId', header: 'Name' },
+    { field: 'bulkOrderId', header: 'Name' },
     { field: 'status', header: 'Status' },
   ];
   orderTemplates = [
@@ -70,14 +70,23 @@ export class HomeComponent implements OnInit {
 
     
     ){
-
-  }
-  async ngOnInit() {
-   const { type: type } = await firstValueFrom(this.route.queryParams);
-
+      new Promise(async (resolve) => {
+        const { type } = await firstValueFrom(this.route.queryParams);
+        this.activeIndex = type !== undefined ? parseInt(type, 10) : 0;
+        setTimeout(() => resolve(true)); 
+    })
+    .then(() => {
+        if (this.activeIndex !== undefined && !isNaN(this.activeIndex)) {
+            this.setActiveTab(this.activeIndex);
+        } else {
+            this.setActiveTab(0);
+        }
+    });
+    
+    }
+   ngOnInit() {
     this.fetchProduct()
     this.updateTabCounts();
-    this.setActiveTab(this.activeIndex);
     const skipChoice = sessionStorage.getItem('skipAddOrder');
     this.isSkipped = skipChoice === 'true';
     this.route.queryParams
@@ -254,13 +263,8 @@ export class HomeComponent implements OnInit {
     const filteredProducts = newOrderData ? JSON.parse(newOrderData) : [];
     this.orderstabs[1].count = filteredProducts.filter((product: { isInProgress: boolean }) => product.isInProgress === true).length;
     this.orderstabs[2].count = filteredProducts.filter((product: { isActive: boolean }) => product.isActive === true).length;
-
-    if (!this.products || !Array.isArray(this.products)) {
-      this.orderstabs.forEach(tab => tab.count = 0);
-      return;
-    }
-
-    this.orderstabs[0].count = this.products.filter(product => product.isInProgress && !product.isComplete).length;
+    this.orderstabs[0].count = this.products.length;
+    this.orderstabs[3].count = this.products.filter((product: { isComplete: any; }) =>product.isComplete).length;
   }
 
 
@@ -269,6 +273,9 @@ export class HomeComponent implements OnInit {
 
   showAddListingDialog() {
     this.isStartNewOrderMenu = false;
+    localStorage.removeItem('Review Order');
+    localStorage.removeItem('listingForm')
+    localStorage.removeItem('addNewForm')
     this._router.navigate(['adacity/active-orders/add-new-order']);
   }
   showAddEasyOrderDialog() {
@@ -295,8 +302,8 @@ export class HomeComponent implements OnInit {
   onSelectRow($event:any){
     this.showDetailsDialog();
   }
-  onClickViewIcon(){
-    this._router.navigate(['/adacity/active-orders/review-order'],{queryParams:{isViewSingleOrder:true}});
+  onClickViewIcon(order:any){
+    this._router.navigate(['/adacity/active-orders/review-order'],{queryParams:{isViewSingleOrder:true ,type:this.activeIndex ,order:JSON.stringify(order)}});
   }
   onClickSync(){
     this._router.navigate(['/adacity/active-orders/review-order'], {queryParams:{isFromSync:true}});
