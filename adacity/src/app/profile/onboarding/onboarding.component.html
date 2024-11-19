@@ -1,0 +1,74 @@
+<h2>Welcome on board!</h2>
+<p>Here is your onboarding checklist</p>
+<div class="mb-5"><p-progressBar [value]="onboardingService.percent()" /></div>
+<p-panel [toggleable]="true" [collapsed]="true">
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      @if(onboardingService.progress().get('catalog_item')) {
+      <i class="pi pi-check-circle"></i>
+      } @else {
+      <i class="pi pi-circle"></i>
+      }
+      <span class="font-bold"> Add your first item </span>
+    </div>
+  </ng-template>
+  <p>Lorem ipsum dolor sit amet...</p>
+</p-panel>
+<div class="mb-3"></div>
+<p-panel [toggleable]="true" [collapsed]="true">
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      @if(onboardingService.progress().get('personalized_order')) {
+      <i class="pi pi-check-circle"></i>
+      } @else {
+      <i class="pi pi-circle"></i>
+      }
+      <span class="font-bold"> Create your first personalized order</span>
+    </div>
+  </ng-template>
+  <p>Lorem ipsum dolor sit amet...</p>
+</p-panel>
+<div class="mb-3"></div>
+
+<p-panel [toggleable]="true" [collapsed]="true">
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      @if(onboardingService.progress().get('easy_order')) {
+      <i class="pi pi-check-circle"></i>
+      } @else {
+      <i class="pi pi-circle"></i>
+      }
+      <span class="font-bold"> Create your first single easy order</span>
+    </div>
+  </ng-template>
+  <p>Lorem ipsum dolor sit amet...</p>
+</p-panel>
+<div class="mb-3"></div>
+
+<p-panel [toggleable]="true" [collapsed]="true">
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      @if(onboardingService.progress().get('bulk_order')) {
+      <i class="pi pi-check-circle"></i>
+      } @else {
+      <i class="pi pi-circle"></i>
+      }
+      <span class="font-bold"> Create your first bulk order</span>
+    </div>
+  </ng-template>
+  <p>Lorem ipsum dolor sit amet...</p>
+</p-panel>
+<div class="mb-3"></div>
+<p-panel [toggleable]="true" [collapsed]="true">
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      @if(onboardingService.progress().get('automation_rule')) {
+      <i class="pi pi-check-circle"></i>
+      } @else {
+      <i class="pi pi-circle"></i>
+      }
+      <span class="font-bold"> Automation Rule</span>
+    </div>
+  </ng-template>
+  <p>Lorem ipsum dolor sit amet...</p>
+</p-panel>

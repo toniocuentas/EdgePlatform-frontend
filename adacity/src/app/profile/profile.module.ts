@@ -4,12 +4,14 @@ import { ProfileSettingsComponent } from './profile-settings/profile-settings.co
 import { ProfileRoutingModule } from './profile-routing.module';
 import { SharedComponentsModule } from '../components/shared-components.module';
 import { PrimengModule } from '../components/primeng.module';
+import { OnboardingComponent } from './onboarding/onboarding.component';
 
 
 
 @NgModule({
   declarations: [
-    ProfileSettingsComponent
+    ProfileSettingsComponent,
+    OnboardingComponent
   ],
   imports: [
     CommonModule,

@@ -44,6 +44,7 @@ import { TabViewModule } from 'primeng/tabview';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { PanelModule } from 'primeng/panel';
 const modules = [
   AccordionModule,
   AutoCompleteModule,
@@ -88,16 +89,13 @@ const modules = [
   InputSwitchModule,
   MultiSelectModule,
   ProgressSpinnerModule,
-  OverlayPanelModule
+  PanelModule,
+  OverlayPanelModule,
 ];
 
 @NgModule({
   declarations: [],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule
-  ],
-  exports: [...modules]
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  exports: [...modules],
 })
-export class PrimengModule { }
+export class PrimengModule {}

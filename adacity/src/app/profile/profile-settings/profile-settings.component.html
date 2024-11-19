@@ -1,35 +1,42 @@
 <div class="container-fluid main-container d-flex ps-0">
-    <div class="container-fluid content-bag">
-        <div class=" w-100 mt-2 pt-5">
-            <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)" />
-            <div class="w-100 d-flex justify-content-between py-3">
-                <h4 class="p-heading">Show order flow options</h4>
-             </div>
-            <div class="w-100 d-flex justify-content-between py-1">
-                <div>
-                  <p>Personalized Order</p>
-                </div>
-                <div class="d-flex">
-                    <p-inputSwitch  />
-                </div>
-            </div>
-            <div class="w-100 d-flex justify-content-between py-1">
-                <div>
-                  <p>Use Your Website</p>
-                </div>
-                <div class="d-flex">
-                    <p-inputSwitch  />
-                </div>
-            </div>
-            <div class="w-100 d-flex justify-content-between py-1">
-                <div>
-                  <p>Easy Order</p>
-                </div>
-                <div class="d-flex">
-                    <p-inputSwitch  />
-                </div>
-            </div>
-            
+  <div class="container-fluid content-bag">
+    <div class="w-100 mt-2 pt-5">
+      <p-tabMenu
+        [model]="items"
+        [activeItem]="activeItem"
+        (activeItemChange)="onActiveItemChange($event)"
+      />
+      @switch(activeItem) { @case(items[0]) {
+      <div class="w-100 d-flex justify-content-between py-3">
+        <h4 class="p-heading">Show order flow options</h4>
+      </div>
+      <div class="w-100 d-flex justify-content-between py-1">
+        <div>
+          <p>Personalized Order</p>
         </div>
-</div>
+        <div class="d-flex">
+          <p-inputSwitch />
+        </div>
+      </div>
+      <div class="w-100 d-flex justify-content-between py-1">
+        <div>
+          <p>Use Your Website</p>
+        </div>
+        <div class="d-flex">
+          <p-inputSwitch />
+        </div>
+      </div>
+      <div class="w-100 d-flex justify-content-between py-1">
+        <div>
+          <p>Easy Order</p>
+        </div>
+        <div class="d-flex">
+          <p-inputSwitch />
+        </div>
+      </div>
+      } @case(items[1]) {
+      <app-onboarding />
+      }}
+    </div>
+  </div>
 </div>

@@ -12,6 +12,7 @@ import { RealEstateListing } from '@models/catalog';
 import { EMPTY, catchError, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
 import { ActiveOrderService } from '@services/active-order.service';
+import { OnboardingService } from '@services/onboarding.service';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -62,7 +63,8 @@ export class HomeComponent implements OnInit {
     private fb: FormBuilder,
     private http: ActiveOrderService,
     private driver: DriverService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private onboardingService: OnboardingService
   ) {}
   ngOnInit() {
     this.fetchCategory();
@@ -323,6 +325,7 @@ export class HomeComponent implements OnInit {
     this.cdr.detectChanges();
     this.driver.startDriver(this.driverCurrentIndex);
     this.isAddListingVisible = false;
+    this.onboardingService.completeCatalogItem();
   }
 
   onDateSelect(event: Date): void {

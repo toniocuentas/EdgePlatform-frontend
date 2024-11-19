@@ -4,20 +4,14 @@ import { MenuItem } from 'primeng/api';
 @Component({
   selector: 'app-profile-settings',
   templateUrl: './profile-settings.component.html',
-  styleUrl: './profile-settings.component.scss'
+  styleUrl: './profile-settings.component.scss',
 })
 export class ProfileSettingsComponent {
-  items: MenuItem[] | undefined;
-  activeItem: MenuItem | undefined;
-
-
-  ngOnInit(): void {
-    this.items = [
-      { label: 'Preferences', icon: '' }      
-    ];
-    this.activeItem = this.items[0];
-    
-  }
+  items: MenuItem[] = [
+    { label: 'Preferences', icon: '' },
+    { label: 'Onboarding Tasks', icon: '' },
+  ];
+  activeItem = this.items[0];
 
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
