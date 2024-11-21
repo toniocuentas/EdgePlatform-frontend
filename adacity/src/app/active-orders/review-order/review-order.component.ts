@@ -30,6 +30,7 @@ export class ReviewOrderComponent implements OnInit{
   billingCard:any
   payMethodsList:any
   type:any = null
+  extendOrder:boolean = false
   budget: any[] = [
     { name: '$250' },
     { name: '$350' },
@@ -61,11 +62,16 @@ export class ReviewOrderComponent implements OnInit{
         this.isFromSync = !!params?.isFromSync;
         this.isViewSingleOrder = !!params?.isViewSingleOrder;
         this.type = params?.type;
+        this.extendOrder = params?.extendOrder
         if (this.type == 1 || this.type == 2) {
           const reviewOrder = params?.order ? JSON.parse(params.order) : null;
           this.newOrderData = reviewOrder
-          this.adList = this.newOrderData?.addList
-          this.activeAdItem = this.adList[0];
+          if (this.newOrderData && this.newOrderData.platform && this.newOrderData.platform.length > 0) {
+            this.adList = this.newOrderData.platform[0]?.addList || [];
+            this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
+          }
+
+      
         }
         
         if(this.isViewSingleOrder){
@@ -208,10 +214,15 @@ export class ReviewOrderComponent implements OnInit{
     if(this.type == null){
       const newOrderData = localStorage.getItem('Review Order');
       this.newOrderData = newOrderData ? JSON.parse(newOrderData) : null;
-      this.adList = this.newOrderData?.addList
-      this.activeAdItem = this.adList[0];
+      if (this.newOrderData && this.newOrderData.platform && this.newOrderData.platform.length > 0) {
+        this.adList = this.newOrderData.platform[0]?.addList || [];
+        this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
+      }
+      
     }
 
+
+    
     
     this.confirmOrder = this.fb.group({
       checkDisclimer: [false, Validators.requiredTrue]
@@ -226,6 +237,25 @@ export class ReviewOrderComponent implements OnInit{
     this.payment =this.payMethodsList.find((paymentMethod: { isPrimary: boolean; }) => paymentMethod.isPrimary === true);
     this.isPaymentModalVisible = true;
   }
+  onTabChange(event: any) {
+    this.activeAdItem = event.item;
+  }
+
+  calculateTotalCost(): number {
+    if (this.newOrderData?.platform?.length > 0 && this.newOrderData.platform[0]?.addList) {
+      return this.newOrderData.platform[0].addList.reduce((total: number, item: { price: string | number }) => {
+        let price = item.price;
+        if (typeof price === 'string') {
+          price = parseFloat(price.replace('$', '').replace(',', ''));
+        } else if (typeof price === 'number') {
+          price = price;
+        }
+        return total + price;
+      }, 0);
+    }
+    return 0;
+  }
+  
   onChange($event:any){
   this.selectedPayMethod = $event.value
 
@@ -256,36 +286,50 @@ export class ReviewOrderComponent implements OnInit{
     const year = date.getFullYear().toString().slice(-2);
     return `${day} ${month} ${year}`;
   }
-  confirmNewOrder(){
-    const orders = JSON.parse(localStorage.getItem('New Order') || '[]');
-    const orderIndex = orders.findIndex((order: any) => order.orderId === this.newOrderData?.orderId);
-    if (orderIndex !== -1) {
-      const orderPaymentObj = {
-        OrderId: this.newOrderData?.orderId,
-        Date: this.getFormattedDate(),
-        PaymentMethod: this.selectedPayMethod?.name,
-        CardNumber: this.selectedPayMethod?.cardNumber,
-        CardHolderName: this.selectedPayMethod?.nameOnCard,
-        TotalAmount: this.newOrderData?.price
-      };
-    
-      orders[orderIndex].isActive = true;
-      orders[orderIndex].isInProgress = false;
-      orders[orderIndex].status = '<span class="badge bg-warning">Submitted</span>';
-      orders[orderIndex].orderPayment = orderPaymentObj;
-      this.loader.start();
-      localStorage.setItem('New Order', JSON.stringify(orders));
-      localStorage.removeItem('Review Order');
-      localStorage.removeItem('listingForm')
-      localStorage.removeItem('addNewForm')
-      new Promise((resolve) => {
-        this.loader.stop();
-        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been submitted successfully.' });
-        setTimeout(() => resolve(true), 1000);
-      })
-      .then(() => {
-        this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 2 } });
-      });
+ 
+
+  confirmNewOrder() {
+    let orders: any[];
+    orders = JSON.parse(localStorage.getItem('New Order') || '[]');
+    if (this.extendOrder === false) {
+      orders = [...orders];
+    } else {
+      if (this.newOrderData) {
+        const orderIndex = orders.findIndex((order: any) => order.orderId === this.newOrderData?.orderId);
+        if (orderIndex !== -1) {
+          const orderPaymentObj = {
+            OrderId: this.newOrderData?.orderId,
+            Date: this.getFormattedDate(),
+            PaymentMethod: this.selectedPayMethod?.name,
+            CardNumber: this.selectedPayMethod?.cardNumber,
+            CardHolderName: this.selectedPayMethod?.nameOnCard,
+            TotalAmount: this.newOrderData?.price
+          };
+  
+          orders[orderIndex].isActive = true;
+          orders[orderIndex].isInProgress = false;
+          orders[orderIndex].status = '<span class="badge bg-warning">Submitted</span>';
+          orders[orderIndex].orderPayment = orderPaymentObj;
+        } else {
+          orders.push(this.newOrderData);
+        }
+      }
     }
+
+    this.loader.start();
+    localStorage.setItem('New Order', JSON.stringify(orders));
+    localStorage.removeItem('Review Order');
+    localStorage.removeItem('listingForm');
+    localStorage.removeItem('addNewForm');
+  
+    new Promise((resolve) => {
+      this.loader.stop();
+      this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been submitted successfully.' });
+      setTimeout(() => resolve(true), 1000);
+    })
+    .then(() => {
+      this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 2 } });
+    });
   }
+  
 }

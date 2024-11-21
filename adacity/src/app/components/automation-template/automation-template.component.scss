@@ -1,0 +1,83 @@
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.5px;
+  margin-bottom: 30px;
+}
+p {
+  margin: 0;
+  padding-left: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: 0.5px;
+}
+.counters {
+  width: 100%;
+  height: 40px;
+  background-color: #F8EBA4;
+  p {
+    color: #847213;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    text-align: center;
+    flex-grow: 1;
+    border-right: 1px solid #9C8B32;
+    span {
+      font-weight: 700;
+    }
+  }
+  p:last-of-type {
+    border-right: none;
+  }
+}
+.container {
+  position: relative;
+}
+.info-bt {
+  font-size: 22px;
+  color: #E04E08;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+::ng-deep{
+  .p-element.p-dialog.p-component {
+    background-color: white;
+  }
+  .p-dialog-header {
+    margin: 0 50px;
+    padding: 40px 0 30px 0;
+    border-bottom: 1px solid #EAEAEA;
+    .p-dialog-title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.5px;
+    }
+    &-icon {
+      color: black;
+    }
+  }
+  .p-dialog-content {
+    padding: 50px 50px 40px 50px;
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    p {
+      padding: 0;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 30px;
+    }
+  }
+}
+

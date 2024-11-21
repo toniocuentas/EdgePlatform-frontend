@@ -80,10 +80,10 @@
                               [outlined]="true">
                             </p-button>
                             
-                            <p-tabPanel *ngFor="let platform of platformList; let i = index" [header]="platform?.label">
+                            <p-tabPanel  *ngFor="let platform of platformList; let i = index" [header]="platform?.label">
 
                                 <div class="container" *ngIf="adList.length != []">
-                                    <p-tabMenu [model]="adList" [activeItem]="activeAdItem" class="tabs"   />
+                                    <p-tabMenu  (activeItemChange)="activeItemChange($event)"  [model]="adList" [activeItem]="activeAdItem" class="tabs"   />
 
                                     <div class="container mt-4">
 
@@ -227,9 +227,8 @@
                         <!-- <p-button label="Save & Close" [outlined]="true" severity="secondary"
                             [routerLink]="['/adacity/active-orders/home']" /> -->
                              <p-button label="Save & Close" [outlined]="true" severity="secondary" (click)="saveNewOrder()"></p-button>
-                          
-                        <!-- <p-button label="Save" [outlined]="true" /> -->
-                        <p-button label="Review Order" [disabled]="this.addNewForm.invalid" (click)="gotoReviewOrder()" />
+                             <p-button label="Update Ad"   (click)="updateAd()"></p-button>
+                              <p-button label="Review Order" [disabled]="this.addNewForm.invalid" (click)="gotoReviewOrder()" />
 
                     </div>
                 </form>
@@ -237,7 +236,7 @@
   
             </div>
 
-            <p-dialog header="Select Ad Template"[draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
+            <p-dialog header="Ad Template"[draggable]="false" [modal]="true" [(visible)]="isSelectAdMenu"
                 [style]="{ width: '50%', 'margin-left':'19rem' }">
                 <form  [formGroup]="addTemplateForm">
                 <div class="flex flex-column gap-2">
@@ -249,23 +248,23 @@
                     [items]="adTemplateList"
                     placeholder="Select Ad Template"
                     label="Select Ad Template"
+                    (selectionChange)="onTemplateSelected($event)"
+                    
                     ></app-select>
                 </div>
                 <div class="w-100 my-3">
                     <span class="fw-bold">Desription</span>
                     <span>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iusto beatae dolore voluptates
-                        explicabo nesciunt, odio fugiat expedita voluptas praesentium, magnam maiores quam voluptatibus,
-                        illo id quae doloremque ipsum? Nulla.
+                        {{this.selectdAddItemData?.description}}
                     </span>
                 </div>
                 <img src="assets/order-main.png" alt="img" class="w-100">
                 <div class="pale-yellow p-1 my-3 w-100 d-flex align-items-center justify-content-evenly">
-                    <span>Approximate Total Clicks: 200</span>
+                    <span>Approximate Total Clicks: {{this.selectdAddItemData?.click}}</span>
                     <span>|</span>
-                    <span>Total Views: 20</span>
+                    <span>Total Views: {{this.selectdAddItemData?.views}}</span>
                     <span>|</span>
-                    <span>Total Impressions: 1,000</span>
+                    <span>Total Impressions: {{this.selectdAddItemData?.impressions}}</span>
                 </div>
                 <div class="w-100 d-flex align-items-center px-4 py-3 danger-disclaimer">
                     <i class="pi pi-info-circle"></i>

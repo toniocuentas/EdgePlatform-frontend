@@ -44,8 +44,8 @@ export class OrdersTableComponent {
     this._router.navigate(['/adacity/catalog/review-order'])
   }
 
-  openDetails() {
-    this.clickRow.emit(true);
+  openDetails(product:any) {
+    this.clickRow.emit(product);
   }
 
   onClickAdd() {
@@ -62,8 +62,23 @@ export class OrdersTableComponent {
   onClickView(product: any) {
     this.clickViewIcon.emit(product);
   }
-
-
+  getCellContent(col: any, product: any): string {
+    if (col.field === 'address') {
+      if (product.isInProgress || product.isActive) {
+        return product.orderId + ' | ' + product[col.field];
+      }
+    }
+  
+    if (col.field === 'platforms') {
+      if (product.platform && Array.isArray(product.platform)) {
+        return product.platform.map((platform: any) => platform.platforms).join(' ');
+      } else if (product.platforms) {
+        return product.platforms;
+      }
+    }
+    return product[col.field] || '';
+  }
+  
 
 
 

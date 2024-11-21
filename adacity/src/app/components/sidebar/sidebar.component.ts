@@ -56,6 +56,9 @@ export class SidebarComponent implements OnInit {
     }else if (currentRoute.startsWith('/adacity/active-orders/review-order')) {
       this.activeEl = 'active-orders';
       this.pageTitle = 'Orders';
+    }else if (currentRoute.startsWith('/adacity/active-orders/add-new-order')) {
+      this.activeEl = 'active-orders';
+      this.pageTitle = 'Orders';
     }else if (currentRoute.startsWith('/adacity/profile/profile-settings')){
       this.pageTitle = 'Settings';
     }

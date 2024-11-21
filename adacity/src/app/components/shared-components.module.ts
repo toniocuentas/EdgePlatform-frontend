@@ -16,6 +16,7 @@ import { Checkbox } from 'primeng/checkbox';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { ProfilePanelComponent } from './profile-panel/profile-panel.component';
 import { AutomationTableComponent } from './automation-table/automation-table.component';
+import { AutomationTemplateComponent } from './automation-template/automation-template.component';
 import { NgxUiLoaderModule } from "ngx-ui-loader";
 
 const exports = [
@@ -32,6 +33,7 @@ const exports = [
   CheckboxComponent,
   ProfilePanelComponent,
   AutomationTableComponent,
+  AutomationTemplateComponent,
   NgxUiLoaderModule
   
 ];
@@ -50,7 +52,7 @@ const exports = [
     CheckboxComponent,
     ProfilePanelComponent,
     AutomationTableComponent,
-    
+    AutomationTemplateComponent
   ],
   imports: [
     CommonModule,
@@ -58,8 +60,7 @@ const exports = [
     FormsModule,
     ReactiveFormsModule,
     CalendarModule,
-    NgxUiLoaderModule,
-
+    NgxUiLoaderModule
   ],
   exports: [...exports]
 })

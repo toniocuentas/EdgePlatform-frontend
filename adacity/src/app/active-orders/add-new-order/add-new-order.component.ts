@@ -15,7 +15,7 @@ export class AddNewOrderComponent implements OnInit {
   listingForm!: FormGroup;
   addNewForm!: FormGroup
   addTemplateForm!: FormGroup
-  newOrderplatforms: any
+  newOrderplatforms: any[]=[]
   isLoading: boolean = false
   platforms: any[] = [];
   selectedPlatFormIndex: any = null
@@ -29,6 +29,7 @@ export class AddNewOrderComponent implements OnInit {
   adTemplateList: any = [];
   activeAdItem: any;
   selectdAddItem: any = [];
+  selectdAddItemData: any = [];
   imagesTabList: any = [];
   activeImageTabList: any;
   platformList: any = [];
@@ -59,8 +60,6 @@ export class AddNewOrderComponent implements OnInit {
     private fb: FormBuilder,
     private http: ActiveOrderService,
   ) {
-    // this.adList = [];//, { label: 'Ad-2', icon: '' }, { label: 'Ad-3', icon: '' }
-    // this.activeAdItem = this.adList[0];
 
     this.imagesTabList = [
       { label: 'Too long shorten.', icon: 'pi pi-check-circle' },
@@ -127,13 +126,23 @@ export class AddNewOrderComponent implements OnInit {
     });
 
     const savedListingForm = localStorage.getItem('listingForm');
-    const savedAddNewForm = localStorage.getItem('addNewForm');
+     const savedAddNewForm = localStorage.getItem('addNewForm');
     const reviewOrder = localStorage.getItem('Review Order')
     if (reviewOrder) {
       const orderObject = JSON.parse(reviewOrder)
-      this.adList = orderObject.addList
-      this.activeAdItem = this.adList[0];
-      this.platformList.push({ id: 0, label: 'Youtube', icon: '' });
+      if (orderObject && orderObject.platform && orderObject.platform.length > 0) {
+        const addList = orderObject.platform[0]?.addList || [];
+        const platform = orderObject.platform[0]; 
+        this.newOrderplatforms = [platform]
+        this.platformList.push({ id: orderObject.platform[0]?.platformId, label: orderObject.platform[0]?.platformName, icon: '' });
+        this.adList = addList.map((add: { addId: any; label: any; }) => ({
+          id: add.addId,
+          label: add.label,
+          icon: '' 
+        }));
+         this.activeAdItem = this.adList[0]
+         this.activeItemChange(this.activeAdItem)
+      }
     }
     if (savedListingForm) {
       this.listingForm.patchValue(JSON.parse(savedListingForm));
@@ -159,22 +168,30 @@ export class AddNewOrderComponent implements OnInit {
   showEditImageDialog() {
     this.isImageEdit = true;
   }
-
   showCreateAddsDialog() {
-    if(this.adList < 1){
-      this.fetchAddTemplateList()
-      this.isSelectAdMenu = true
-    }else{
-      this.messageService.add({ severity: 'info', summary: 'Info Message', detail: 'You can add only one Ad at the moment. More Ads feature is coming soon.' });
-    }
+      this.fetchAddTemplateList();
+      this.isSelectAdMenu = true;
+    // if (this.adList.length < 2) {
+    //   this.fetchAddTemplateList();
+    //   this.isSelectAdMenu = true;
+    // } else {
+    //   this.messageService.add({ 
+    //     severity: 'info', 
+    //     summary: 'Info Message', 
+    //     detail: 'You can add only two Ad at the moment. More Ads feature is coming soon.' 
+    //   });
+    // }
+  }
   
+  onTemplateSelected(selectedValue: any): void {
+    this.selectdAddItemData = selectedValue
   }
 
   addMoreAd() {
-    this.addTemplate(this.selectedPlatFormIndex != null ? this.selectedPlatFormIndex : this.platformList[0]?.id)
-    const newAdNumber = this.adList.length + 1;
-    this.adList = [...this.adList, { label: `Ad-${newAdNumber}`, icon: '' }];
+    const add = this.addTemplateForm.get("addTemplate")?.value
+    this.adList = [...this.adList, { id:add?.id , label: add?.name, icon: '' }];
     this.activeAdItem = this.adList[0];
+    this.addTemplate(this.selectedPlatFormIndex != null ? this.selectedPlatFormIndex : this.platformList[0]?.id)
     this.steps.forEach((steps: { image: any; }) => {
       this.selectdAddItem.push({ image: steps.image, selectedStatus: true, });
     });
@@ -187,64 +204,24 @@ export class AddNewOrderComponent implements OnInit {
       categoryId: this.selectedCategory.id,
       itemId: this.listingForm.value.id,
       address: this.listingForm.value.address,
-      addList: this.adList,
       modified: 'John Doe - 8/23/2024',
-      platform: this.newOrderplatforms,
-      adName: this.addNewForm.get('adName')?.value,
-      price: `$${this.addNewForm.get('price')?.value}`,
-      approximatedTotalClicks: 600,
-      approximatedTotalViews: 300,
-      approximatedTotalImpressions: 5000,
-      date: this.formatDateRange(this.addNewForm.get('dateRange')?.value),
-      targetURL: this.addNewForm.get('targetUrl')?.value,
-      marketingText: this.addNewForm.get('marketingText')?.value,
-      orderId: Date.now().toString().slice(-4),
       isInProgress: true,
       isActive: false,
+      orderId: Date.now().toString().slice(-4),
       status: '<span class="badge bg-warning">In Progress</span>',
-      platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
+      platform: this.newOrderplatforms,
+
     }
-    localStorage.setItem('Review Order', JSON.stringify(object));
+  
+      localStorage.setItem('Review Order', JSON.stringify(object));
+  
+
     localStorage.setItem('listingForm', JSON.stringify(this.listingForm.value));
     localStorage.setItem('addNewForm', JSON.stringify(this.addNewForm.value));
     this.http.saveNewOrder(object)
     this._router.navigate(['/adacity/active-orders/review-order'])
   }
 
-
-
-
-  onChipsAdd(event: any) {
-    if (event.originalEvent === undefined || event.originalEvent.selected === false) {
-      const platformName = event.itemValue.name;
-      const index = this.platformList.findIndex((chip: { label: any; }) => chip.label === platformName);
-      if (index >= 0) {
-        this.platformList.splice(index, 1);
-      }
-    } else {
-      const platformName = event?.itemValue?.name;
-      const platformId = event?.itemValue?.id;
-      if (platformName) {
-        const exists = this.platformList.some((chip: { label: string }) => chip.label === platformName);
-        if (!exists) {
-          this.platformList.push({ id: platformId, label: platformName, icon: '' });
-        }
-      }
-    }
-  }
-
-  onChipsAllAdd($event: any, platform: any) {
-    if ($event.checked === true) {
-      platform.forEach((platform: { name: any; id: any }) => {
-        const exists = this.platformList.some((chip: { label: string }) => chip.label === platform.name);
-        if (!exists) {
-          this.platformList.push({ label: platform.name, icon: '', id: platform.id });
-        }
-      });
-    } else {
-      this.platformList = [];
-    }
-  }
 
 
 
@@ -397,7 +374,7 @@ export class AddNewOrderComponent implements OnInit {
       marketingText: product.MarketingText,
       targetUrl: product.PropertyPage,
       dateRange: [today, next7Days],
-      adName: ['Ad-1']
+      adName: `${product.id} | ${product.address}`
 
 
     });
@@ -414,10 +391,29 @@ export class AddNewOrderComponent implements OnInit {
     const selectedPlatform = this.platformList[selectedIndex];
     this.selectedPlatFormIndex = selectedPlatform.id
   }
-
-
-  onTabPanelClick(tes: any) {
+  activeItemChange(event: any){
+    this.activeAdItem = event
+    const reviewOrder = localStorage.getItem('Review Order')
+    if (reviewOrder) {
+      const orderObject = JSON.parse(reviewOrder);
+      const platform = orderObject.platform[0];
+      const addList = platform.addList || [];
+      const selectedAd = addList.find((add: { addId: number }) => add.addId === event.id);
+      if (selectedAd) {
+        this.addNewForm.patchValue({
+          adName: selectedAd.adName,
+          price: selectedAd.price,
+          dateRange: [  new Date(selectedAd.dateRange[0]),
+          new Date(selectedAd.dateRange[1])],
+          targetUrl: selectedAd.targetURL,
+          marketingText: selectedAd.marketingText
+        });
+      }
+    }
   }
+
+
+
   fetchCategory() {
     this.http.getCategoryList().pipe(
       take(1),
@@ -445,18 +441,25 @@ export class AddNewOrderComponent implements OnInit {
     ).subscribe();
   }
 
+
   fetchAddTemplateList() {
     this.http.getAdTemplate().pipe(
       take(1),
       map((response: any) => {
-        this.adTemplateList = response
+        this.adTemplateList = response.filter((item: { id: any }) =>
+          !this.adList.some((ad: { id: any }) => ad.id === item.id)
+        );
+        this.addTemplateForm.get("addTemplate")?.setValue(this.adTemplateList[0] || null);
+        this.selectdAddItemData = this.adTemplateList[0] || null
       }),
       catchError((err) => {
-        const error = err.error?.message || 'An unknown error occurred';
+        console.error(err);
         return EMPTY;
       })
     ).subscribe();
   }
+  
+  
 
   saveNewOrder() {
     let object = {
@@ -464,20 +467,11 @@ export class AddNewOrderComponent implements OnInit {
       itemId: this.listingForm.value.id,
       address: this.listingForm.value.address,
       modified: 'John Doe - 8/23/2024',
-      platform: this.newOrderplatforms,
-      adName: this.addNewForm.get('adName')?.value,
-      price: `$${this.addNewForm.get('price')?.value}`,
-      approximatedTotalClicks: 600,
-      approximatedTotalViews: 300,
-      approximatedTotalImpressions: 5000,
-      date: this.formatDateRange(this.addNewForm.get('dateRange')?.value),
-      targetURL: this.addNewForm.get('targetUrl')?.value,
-      marketingText: this.addNewForm.get('marketingText')?.value,
       isInProgress: true,
       isActive: false,
       orderId: Date.now().toString().slice(-4),
       status: '<span class="badge bg-warning">In Progress</span>',
-      platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
+      platform: this.newOrderplatforms,
     }
     this.http.saveNewOrder(object)
     new Promise((resolve) => {
@@ -490,38 +484,76 @@ export class AddNewOrderComponent implements OnInit {
 
   }
 
+  onChipsAdd(event: any) {
+    if (event.originalEvent === undefined || event.originalEvent.selected === false) {
+      const platformName = event.itemValue.name;
+      const index = this.platformList.findIndex((chip: { label: any; }) => chip.label === platformName);
+      if (index >= 0) {
+        this.platformList.splice(index, 1);
+      }
+    } else {
+      const platformName = event?.itemValue?.name;
+      const platformId = event?.itemValue?.id;
+      if (platformName) {
+        const exists = this.platformList.some((chip: { label: string }) => chip.label === platformName);
+        if (!exists) {
+          this.platformList.push({ id: platformId, label: platformName, icon: '' });
+        }
+      }
+    }
+  }
+  
+  onChipsAllAdd($event: any, platform: any) {
+    if ($event.checked === true) {
+      platform.forEach((platform: { name: any; id: any }) => {
+        const exists = this.platformList.some((chip: { label: string }) => chip.label === platform.name);
+        if (!exists) {
+          this.platformList.push({ label: platform.name, icon: '', id: platform.id });
+        }
+      });
+    } else {
+      this.platformList = [];
+    }
+  }
+
+ 
   addTemplate(id: any) {
     if (!this.newOrderplatforms) {
       this.newOrderplatforms = [];
     }
-
-    const templateName = this.addTemplateForm.get("addTemplate")?.value;
+    const selectedTemplate = this.addTemplateForm.get("addTemplate")?.value;    
     const existingPlatform = this.newOrderplatforms.find((platform: { platformId: any; }) => platform.platformId === id);
-    const templateCount = existingPlatform ? existingPlatform.addtamplate.length : 0;
-
     const templateObject = {
-      addtemplate: {
-        id: templateCount + 1,
-        add: `Add-${templateCount + 1}`,
-        name: templateName,
-
-      },
-      videoId: 2,
-      description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iusto beatae dolore voluptates explicabo nesciunt, odio fugiat expedita voluptas praesentium, magnam maiores quam voluptatibus, illo id quae doloremque ipsum? Nulla",
-      approximatedTotalClicks: 200,
-      approximatedTotalViews: 20,
-      approximatedTotalImpressions: 1000
+      label: selectedTemplate.name,
+      addId: selectedTemplate.id,
+      adName: this.addNewForm.get('adName')?.value,
+      price: this.addNewForm.get('price')?.value,
+      date: this.formatDateRange(this.addNewForm.get('dateRange')?.value),
+      dateRange:this.addNewForm.get('dateRange')?.value,
+      targetURL: this.addNewForm.get('targetUrl')?.value,
+      marketingText: this.addNewForm.get('marketingText')?.value,
+      videoId: selectedTemplate.videoId,
+      description: selectedTemplate.description,
+      approximatedTotalClicks: selectedTemplate.click,
+      approximatedTotalViews: selectedTemplate.views,
+      approximatedTotalImpressions: selectedTemplate.impressions
     };
-
     if (existingPlatform) {
-      existingPlatform.addtamplate.push(templateObject);
+      existingPlatform.addList.push(templateObject);
     } else {
       const platformObject = {
         platformId: id,
-        addtamplate: [templateObject]
+        platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">',
+        platformName: this.platformList.find((platform: { id: any; }) => platform.id === id)?.label,
+        addList: [templateObject]
       };
       this.newOrderplatforms.push(platformObject);
+      console.log(this.newOrderplatforms)
+      this.addTemplateForm.reset()
+      this.addTemplateForm.markAsPristine();
+      this.addTemplateForm.markAsUntouched();
     }
+   
   }
 
 
@@ -537,6 +569,63 @@ export class AddNewOrderComponent implements OnInit {
     return `${formattedStart} - ${formattedEnd}`;
   }
 
+  updateAd() {
+    const reviewOrder = localStorage.getItem('Review Order')
+    if(reviewOrder){
+      const orderObject = JSON.parse(reviewOrder);
+      const platform = orderObject.platform[0];
+      const addList = platform.addList || [];
+      const selectedAd = addList.find((ad: { addId: number }) => ad.addId === this.activeAdItem.id);
+      if (selectedAd) {
+        selectedAd.addName = this.addNewForm.get('addName')?.value;
+        selectedAd.price = this.addNewForm.get('price')?.value;
+        selectedAd.date = this.formatDateRange(this.addNewForm.get('dateRange')?.value);
+        selectedAd.targetURL = this.addNewForm.get('targetUrl')?.value;
+        selectedAd.marketingText = this.addNewForm.get('marketingText')?.value;
+        localStorage.setItem('Review Order', JSON.stringify(orderObject));
+        const updateOrder = JSON.parse(localStorage.getItem('Review Order') ?? '[]');
+        const platform = updateOrder.platform[0];
+        this.newOrderplatforms = [platform]
+        this.messageService.add({ 
+          severity: 'success', 
+          summary: 'Success', 
+          detail: `Update ${selectedAd.label} Ad Successfully` 
+        });
+        
+      }else{
+      this.updateOrder()
+      }
+    }else{
+     this.updateOrder()
+    }
+ 
+  }
+
+  updateOrder(){
+    if (this.activeAdItem) {
+      for (const platform of this.newOrderplatforms) {
+        const adToUpdate = platform.addList.find((ad: { addId: any; }) => ad.addId === this.activeAdItem.id);
+        if (adToUpdate) {
+          adToUpdate.addName = this.addNewForm.get('addName')?.value;
+          adToUpdate.price = this.addNewForm.get('price')?.value;
+          adToUpdate.date = this.formatDateRange(this.addNewForm.get('dateRange')?.value);
+          adToUpdate.targetURL = this.addNewForm.get('targetUrl')?.value;
+          adToUpdate.marketingText = this.addNewForm.get('marketingText')?.value;
+          this.messageService.add({ 
+            severity: 'success', 
+            summary: 'Success', 
+            detail: `Update ${adToUpdate.label} Ad Successfully` 
+          });
+          
+          
+          break; 
+        }
+
+      }
+    }
+  }
+  
+  
 
 
 }

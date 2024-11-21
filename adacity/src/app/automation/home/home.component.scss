@@ -18,7 +18,14 @@ body,
   /* Internet Explorer 10+ */
 }
 
-
+body::-webkit-scrollbar,
+.content-bag::-webkit-scrollbar {
+  display: none;
+  /* WebKit-based browsers */
+}
+.table-container-card {
+  padding: 0;
+}
 
 ::ng-deep {
   .p-inputgroup{

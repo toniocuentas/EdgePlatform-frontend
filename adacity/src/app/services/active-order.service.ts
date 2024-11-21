@@ -38,11 +38,63 @@ export class ActiveOrderService {
   ];
 
   adTemplateList = [
-    { id: 1, name: 'Social Media Campaign', icon: '' },
-    { id: 2, name: 'Search Engine Promotion', icon: '' },
-    { id: 3, name: 'Video Ad Showcase', icon: '' },
-    { id: 4, name: 'Display Advertising Layout', icon: '' },
-    { id: 5, name: 'Influencer Collaboration Template', icon: '' }
+    {
+      id: 1,
+      name: 'Social Media Campaign',
+      icon: '',
+      description: `Social Media Campaign is designed to increase brand awareness. 
+                    It utilizes platforms like Facebook, Instagram, and Twitter. 
+                    Campaigns include targeted ads and organic posts. 
+                    Goals focus on engaging followers and driving traffic. 
+                    Hashtags and creative visuals amplify reach. 
+                    Content is tailored to platform-specific audiences. 
+                    Tracking metrics like clicks and views is key. 
+                    Regular updates ensure content stays relevant. 
+                    A/B testing optimizes campaign effectiveness. 
+                    Builds long-term relationships with the audience.`,
+      click: 120,
+      views: 1500,
+      impressions: 3000,
+      videoId:1,
+    },
+    {
+      id: 2,
+      name: 'Video Ad Showcase',
+      icon: '',
+      description: `Video Ad Showcase delivers captivating video content. 
+                    It highlights products through dynamic storytelling. 
+                    Perfect for platforms like YouTube and TikTok. 
+                    Short, engaging videos catch user attention quickly. 
+                    Emphasis on product features and benefits. 
+                    Uses high-quality visuals and soundtracks. 
+                    Calls-to-action encourage immediate responses. 
+                    Analytics help measure viewer engagement. 
+                    Retargeting improves conversion rates. 
+                    Builds trust and enhances brand image.`,
+      click: 200,
+      views: 2500,
+      impressions: 5000,
+      videoId:2,
+    },
+    {
+      id: 3,
+      name: 'Facebook Ad Showcase',
+      icon: '',
+      description: `Facebook Ad Showcase targets a specific audience. 
+                    Uses advanced demographic and interest filters. 
+                    Ads include carousel, video, and single image formats. 
+                    Optimized for mobile and desktop users. 
+                    Offers real-time engagement and performance tracking. 
+                    Campaigns are tailored to business objectives. 
+                    Focus on increasing conversions and leads. 
+                    Split testing ensures maximum ROI. 
+                    Easy integration with Facebook Pixel for tracking. 
+                    Strengthens brand presence on social media.`,
+      click: 180,
+      views: 2200,
+      impressions: 4500,
+      videoId:3,
+    },
   ];
 
   products = [
@@ -110,7 +162,7 @@ export class ActiveOrderService {
     });
   }
 
-  saveNewOrder(formdata:any){
+  saveNewOrder(formdata: any) {
     const existingOrders = JSON.parse(localStorage.getItem('New Order') || '[]');
     existingOrders.push(formdata);
     localStorage.setItem('New Order', JSON.stringify(existingOrders));

@@ -23,6 +23,7 @@ export class HomeComponent implements OnInit {
   easyOrderList: any;
   items: MenuItem[] | undefined;
   activeItem: any;
+  extendOrder:any= ''
   searchKeyword: string = '';
   budget: any[] = [
     { name: '$250' },
@@ -299,16 +300,61 @@ export class HomeComponent implements OnInit {
   }
   
 
-  onSelectRow($event:any){
-    this.showDetailsDialog();
+onSelectRow($event: any) {
+  this.extendOrder = $event;
+
+  if (this.extendOrder?.platform && this.extendOrder.platform.length > 0) {
+    const platform = this.extendOrder.platform[0];
+    this.items = []
+  
+    this.items?.push({
+      id: platform.platformId,
+      label: platform.platformName,
+      icon: 'pi pi-youtube'
+    });
+  
+    this.activeItem = this.items?.[0];
   }
+
+  if (this.extendOrder && this.extendOrder.platform?.[0]?.addList) {
+    this.extendOrder.platform[0].addList.forEach((item:any) => {
+      if (item.dateRange && item.dateRange.length === 2) {
+        item.dateRange[0] = new Date(item.dateRange[0]);
+        item.dateRange[1] = new Date(item.dateRange[1]);
+      }
+    });
+  }
+  this.showDetailsDialog();
+}
+
   onClickViewIcon(order:any){
     this._router.navigate(['/adacity/active-orders/review-order'],{queryParams:{isViewSingleOrder:true ,type:this.activeIndex ,order:JSON.stringify(order)}});
   }
   onClickSync(){
-    this._router.navigate(['/adacity/active-orders/review-order'], {queryParams:{isFromSync:true}});
+    const orderId = Date.now().toString().slice(-4);
+    this.extendOrder.platform.forEach((platform: any) => {
+      platform.addList.forEach((item: any) => {
+        if (item.dateRange?.length === 2) {
+          const [start, end] = item.dateRange;
+          item.date = `${this.formatDate(start)} - ${this.formatDate(end)}`;
+        }
+        if (item.price) {
+          item.price = item.price;
+        }
+      });
+    });
+    this.extendOrder.orderId = orderId;
+    this._router.navigate(['/adacity/active-orders/review-order'], {queryParams:{isFromSync:true ,type:this.activeIndex ,extendOrder:true,  order:JSON.stringify(this.extendOrder)}});
     this.isDetailsVisible = false
   }
+
+   formatDate(date: string | Date): string {
+    const d = new Date(date);
+    return `${d.getDate()} ${d.toLocaleString('default', {
+      month: 'short',
+    })} ${d.getFullYear()}`;
+  }
+
   onClickUseWebsite(){
     this.isComingSoon = true;
   }

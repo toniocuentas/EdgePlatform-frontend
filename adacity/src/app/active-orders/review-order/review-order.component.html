@@ -95,32 +95,32 @@
                         <div class="ad-stats-container mb-4">
                             <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
                                 <div class="d-flex w-100 align-items-center">
-                                    <img src="icons/youtube.png" alt="youtube">
-                                    <h6 class="fw-bold px-2 mb-0">Youtube</h6>
-                                    <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
+                                    <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
+                                    <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6>
+                                    <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)" />
                                 </div>
-                                <i  class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i>
+                                <!-- <i  class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i> -->
                             </div>
                             <div class="container">
                                 <div class="d-flex py-4 align-items-center">
                                     <h6 class="mb-0 fw-bold">Date: </h6>
-                                    <span class="ms-2">03 Feb 24 - 14 Feb 24</span>
+                                    <span class="ms-2">{{ activeAdItem?.date }}</span>
                                 </div>
                                 <div class="d-flex w-100">
                                     <div
                                         class="stats-card stats-card-green d-flex flex-column align-items-center justify-content-center mx-4">
                                         <h6 class="fw-bold">Total Clicks</h6>
-                                        <h5 class="fw-bold">900</h5>
+                                        <h5 class="fw-bold"> {{ activeAdItem?.approximatedTotalClicks }}</h5>
                                     </div>
                                     <div
                                         class="stats-card stats-card-blue d-flex flex-column align-items-center justify-content-center mx-4">
                                         <h6 class="fw-bold">Total Views</h6>
-                                        <h5 class="fw-bold">3200</h5>
+                                        <h5 class="fw-bold"> {{ activeAdItem?.approximatedTotalViews }}</h5>
                                     </div>
                                     <div
                                         class="stats-card stats-card-purple d-flex flex-column align-items-center justify-content-center mx-4">
                                         <h6 class="fw-bold">Total Impressions</h6>
-                                        <h5 class="fw-bold">3800</h5>
+                                        <h5 class="fw-bold"> {{ activeAdItem?.approximatedTotalImpressions }}</h5>
                                     </div>
                                 </div>
                             </div>
@@ -128,56 +128,55 @@
                     </div>
               
                 
-                    <div class="container" *ngIf="!showStats" >
-                        <div class="card p-4  w-100"  >
-                            <div class="container" >
+                    <div class="container" *ngIf="!showStats">
+                        <div class="card p-4 w-100">
+                            <div class="container">
                                 <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
                                     <div class="d-flex w-100 align-items-center">
-                                        <div [innerHTML]="this.newOrderData?.platforms"></div>
-                                
-                                        <h6 class="fw-bold px-2 mb-0">Youtube</h6>
-                                        <p-tabMenu [model]="adList" [activeItem]="activeAdItem" />
+                                        <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
+                                        <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6>
+                                        <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)"></p-tabMenu>
                                     </div>
-                                    <i *ngIf="isFromSync" class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i>
+                                    <!-- <i *ngIf="isFromSync" class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i> -->
                                 </div>
+                    
                                 <div class="w-100 d-flex mt-3">
                                     <div class="w-75">
                                         <div class="d-flex align-items-center">
                                             <span class="fw-bold">Price: </span>
-                                            <span class="ms-3">{{this.newOrderData?.price}}</span>
+                                            <span class="ms-3">${{ activeAdItem?.price }}</span>
                                             <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
-                                                <span>Approximated Clicks: {{this.newOrderData?.approximatedTotalClicks}}</span>
+                                                <span>Approximated Clicks: {{ activeAdItem?.approximatedTotalClicks }}</span>
                                                 <span class="mx-4">|</span>
-                                                <span>Views: {{this.newOrderData?.approximatedTotalImpressions}}</span>
+                                                <span>Views: {{ activeAdItem?.approximatedTotalViews }}</span>
                                                 <span class="mx-4">|</span>
-                                                <span>Impressions: {{this.newOrderData?.approximatedTotalViews}}</span>
+                                                <span>Impressions: {{ activeAdItem?.approximatedTotalImpressions }}</span>
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-center my-3">
                                             <span class="fw-bold">Date Range: </span>
-                                            <span class="ms-3"> {{this.newOrderData?.date}}</span>
+                                            <span class="ms-3">{{ activeAdItem?.date }}</span>
                                         </div>
                                         <div class="d-flex align-items-center my-3">
                                             <span class="fw-bold">Target URL: </span>
-                                            <span class="ms-3"> {{this.newOrderData?.targetURL}}</span>
+                                            <span class="ms-3">{{ activeAdItem?.targetURL }}</span>
                                         </div>
                                     </div>
-                                    <div class="w-25">
-                                        <img src="" />
-                                    </div>
+                                    <!-- Uncomment the image section if needed -->
+                                    <!-- <div class="w-25">
+                                        <img src="{{ activeAdItem?.platforms }}" alt="platform image" />
+                                    </div> -->
                                 </div>
+                    
                                 <div class="w-100">
                                     <span class="fw-bold">Ad Copy: </span>
-                                    <span>
-                                       {{this.newOrderData?.marketingText}}
-                                    </span>
+                                    <span>{{ activeAdItem?.marketingText }}</span>
                                 </div>
                             </div>
                         </div>
-                        
-  
-  
                     </div>
+                    
+                    
                     <div  [ngClass]="!showStats ? 'container':''">
                         <div class="w-100 d-flex align-items-center px-4 py-3 mt-3 danger-disclaimer">
                             <i class="pi pi-info-circle"></i>
@@ -196,7 +195,7 @@
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!isFromSync">
                             <div class="d-flex">
                                 <span class="fw-bold">Total Cost: </span>
-                                <span>{{this.newOrderData?.price}}</span>
+                                <span>${{calculateTotalCost()}}</span>
                             </div>
                             <div class="d-flex">
                                 <p-button (click)="backAddNewOrder()" [outlined]="true" [label]="'Close'" />
@@ -215,11 +214,13 @@
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!!isFromSync">
                             <div class="d-flex align-items-center">
                                 <h6 class="fw-bold mb-0">Total Cost: </h6>
-                                <span class="ms-2"> $220</span>
+                                <span class="ms-2"> ${{calculateTotalCost()}}</span>
                             </div>
                             <div class="d-flex align-items-center">
-                                <p-button label="Cancel" outlined="true" />
-                                <p-button label="Re-order" />
+                                <p-button label="Cancel" outlined="true" (click)="backAddNewOrder()" />
+                                <p-button label="Re-order"  *ngIf="!this.extendOrder"   />
+                                <p-button   [disabled]="this.confirmOrder.invalid" 
+                                (click)="showPaymentMethodModal()"  *ngIf="this.extendOrder" label="Extend Order"/>
                             </div>
                         </div>
                     </div>
@@ -285,7 +286,7 @@
             </div>
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <h6 class="mb-0 fw-bold">Total Amount</h6>
-                <h6 class="mb-0 fw-bold">{{this.newOrderData !=null ? this.newOrderData?.price : '$50' }}</h6>
+                <h6 class="mb-0 fw-bold">{{this.newOrderData !=null ? '$' + calculateTotalCost() : '$50' }}</h6>
             </div>
         </div>
         <div class="w-100 mt-3">

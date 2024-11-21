@@ -9,6 +9,7 @@
    [placeholder]="placeholder"  
    [showClear]="true" 
    [ngClass]="{'ng-dirty ng-invalid': isInvalid}" 
+   (onChange)="onSelectionChange($event)"
    
  />
 
