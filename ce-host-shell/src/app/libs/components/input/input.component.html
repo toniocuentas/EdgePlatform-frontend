@@ -1,30 +1,33 @@
 <div [formGroup]="parentForm">
-  <label class="font-semibold mb-2" *ngIf="labelMode != 'CVC'">{{ label }}</label>
+  <label class="font-semibold mb-2" *ngIf="labelMode != 'CVC'">{{
+    label
+  }}</label>
 
   <!-- Default input for text or other types -->
-  <input *ngIf="type !== 'password' && mode === ''"
-    type="{{type}}"
+  <input
+    *ngIf="type !== 'password' && mode === ''"
+    type="{{ type }}"
     pInputText
-    [formControlName]="formControlName" 
-    [placeholder]="placeholder"  
-    [ngClass]="{'is-invalid': isInvalid}" 
+    [formControlName]="formControlName"
+    [placeholder]="placeholder"
+    [ngClass]="{ 'is-invalid': isInvalid }"
     class="flex-auto form-control input"
-  /> 
+  />
 
   <!-- PrimeNG input with password visibility toggle -->
   <p-inputGroup *ngIf="type === 'password' && mode === ''">
-    <input 
-      [type]="isPasswordVisible ? 'text' : 'password'" 
-      pInputText 
-      [formControlName]="formControlName" 
-      [placeholder]="placeholder" 
-      [ngClass]="{'is-invalid': isInvalid}" 
+    <input
+      [type]="isPasswordVisible ? 'text' : 'password'"
+      pInputText
+      [formControlName]="formControlName"
+      [placeholder]="placeholder"
+      [ngClass]="{ 'is-invalid': isInvalid }"
       class="flex-auto form-control input password-input"
     />
     <p-inputGroupAddon>
-      <i 
-        class="pi" 
-        [ngClass]="isPasswordVisible ? 'pi-eye' : 'pi-eye-slash'" 
+      <i
+        class="pi"
+        [ngClass]="isPasswordVisible ? 'pi-eye' : 'pi-eye-slash'"
         (click)="togglePasswordVisibility()"
         style="cursor: pointer"
       ></i>
@@ -32,20 +35,50 @@
   </p-inputGroup>
 
   <!-- p-inputNumber for other cases -->
-  <p-inputNumber *ngIf="mode !== ''"
-    [formControlName]="formControlName" 
-    [placeholder]="placeholder"  
-    [ngClass]="{'is-invalid': isInvalid}" 
-    id="{{id}}"
+  <p-inputNumber
+    *ngIf="mode !== ''"
+    [formControlName]="formControlName"
+    [placeholder]="placeholder"
+    [ngClass]="{ 'is-invalid': isInvalid }"
+    id="{{ id }}"
     autocomplete="off"
-    class="full-width-input-number" 
-    [minFractionDigits]="2"  
-    [maxFractionDigits]="5" 
+    class="full-width-input-number"
+    [minFractionDigits]="2"
+    [maxFractionDigits]="5"
     mode="decimal"
+    [disabled]="disabled"
   ></p-inputNumber>
 
   <!-- Error message -->
   <div *ngIf="isInvalid" class="text-danger">
     <p *ngIf="control?.errors?.['required']">{{ clientError }}</p>
+    <p *ngIf="control?.errors?.['minlength']">
+      Minimum length of {{control?.errors?.['minlength'].requiredLength }} is
+      required *
+    </p>
+
+    <p
+      *ngIf="control?.errors?.['pattern']?.requiredPattern == SPECIAL_CHAR_VALIDATOR"
+    >
+      At least one special character is required *
+    </p>
+    <p
+      *ngIf="control?.errors?.['pattern']?.requiredPattern == UPPERCASE_VALIDATOR"
+    >
+      At least one uppercase letter is required *
+    </p>
+    <p
+      *ngIf="control?.errors?.['pattern']?.requiredPattern == LOWERCASE_VALIDATOR"
+    >
+      At least one lowercase letter is required *
+    </p>
+    <p
+      *ngIf="control?.errors?.['pattern']?.requiredPattern == NUMBER_VALIDATOR"
+    >
+      At least one number is required *
+    </p>
+    <p *ngIf="control?.errors?.['passwordMismatch']">Password do not match *</p>
+
+    <p *ngIf="control?.errors?.['message']">{{control?.errors?.['message']}}</p>
   </div>
 </div>
