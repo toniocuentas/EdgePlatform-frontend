@@ -31,6 +31,7 @@
           <p-button
             icon="pi pi-sync"
             severity="secondary"
+            (click)="syncData()"
             *ngIf="!isFromAddMoreListing"
           />
           <p-button
@@ -177,14 +178,14 @@
           <div class="col-md-6 pb-3">
             <div class="w-100 flex flex-column">
               <app-input
-                label="Price"
+                label="Ad Cost"
                 type="text"
                 formControlName="price"
-                placeholder="Price"
+                placeholder="Ad Cost"
                 id="Price"
                 mode="decimal"
                 [isValid]="realEstateListingForm.controls['price'].valid"
-                clientError="Price required *"
+                clientError="Ad cost required *"
                 [parentForm]="realEstateListingForm"
               >
               </app-input>

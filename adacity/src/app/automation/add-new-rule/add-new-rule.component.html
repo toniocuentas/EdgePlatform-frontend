@@ -1,29 +1,44 @@
 <div class="container-fluid main-container d-flex ps-0">
-<!--  <app-sidebar [activeEl]="'automation'"></app-sidebar>-->
-  <div class="container content-bag">
-<!--    <app-header [title]="'Automation'"></app-header>-->
-    <div class="container table-container-card card mb-4 pt-4">
+  <div class="container-fluid content-bag">
+    <div class="container-fluid table-container-card card mb-4 pt-4">
       <div class="d-flex flex-column w-100 mb-4">
-        <div class="d-flex w-100 justify-content-start">
+        <div class="d-flex w-100 justify-content-start align-items-start">
           <div class="pt-1 mx-3 cursor" [routerLink]="['/adacity/automation/home']">
             <i class="pi pi-chevron-left" style="font-size: 18px"></i>
           </div>
-          <h5 class="fw-bold w-100">Create your own Rule</h5>
+          @if(editMode) {
+            <h5 class="fw-bold w-100">Rule Name: {{ ruleToEdit.name }}</h5>
+            <i class="pi pi-calendar-clock frequency-change-icon" (click)="op.toggle($event)"></i>
+          } @else {
+            <h5 class="fw-bold w-100">Create your own Rule</h5>
+          }
         </div>
-        <div class="container p-0">
+        <div class="p-0">
           <form [formGroup]="initialForm">
           <div class="row mx-0 mb-4">
             <div class="d-flex flex-column col p-0 mx-4">
-              <label for="ruleName">Rule Name</label>
-              <input type="text" pInputText id="ruleName" placeholder="Rule Name" formControlName="ruleName"/>
+              <app-input
+                label="Rule Name"
+                type="text"
+                formControlName="ruleName"
+                placeholder="Rule Name"
+                [isValid]="initialForm.controls['ruleName'].valid"
+                clientError="Rule name is required"
+                [parentForm]="initialForm"
+              >
+              </app-input>
             </div>
             <div class="d-flex flex-column col p-0 mx-4">
-              <label for="appliesTo">Applies to</label>
-              <p-dropdown
-                id="appliesTo"
+              <app-select
+                label="Applies to"
                 formControlName="appliesTo"
-                [options]="appliesToOptions"
-                placeholder="Select" />
+                placeholder="Select"
+                [isValid]="initialForm.controls['appliesTo'].valid"
+                clientError="Required"
+                [parentForm]="initialForm"
+                [items]="appliesToOptions"
+              >
+              </app-select>
             </div>
           </div>
           </form>
@@ -43,57 +58,75 @@
             <div class="gray-line"></div>
           </div>
           @if (initialForm.valid && showWhenForm){
-            <div>
-              <form [formGroup]="whenForm" (ngSubmit)="makeRuleString()">
-                <div class="row mx-0 mt-4">
-                  <div class="d-flex flex-column col p-0 mx-4">
-                    <label for="category">Category</label>
-                    <p-dropdown
-                      id="category"
-                      formControlName="category"
-                      [options]="selectCategory"
-                      placeholder="Select Category" />
-                  </div>
-                  <div class="d-flex flex-column col p-0 mx-4">
-                    <label for="field">Field</label>
-                    <p-dropdown
-                      id="field"
-                      formControlName="field"
-                      [options]="selectField"
-                      placeholder="Select Item" />
-                  </div>
-                </div>
-                <div class="row mx-0 mt-4">
-                  <div class="d-flex flex-column col p-0 mx-4">
-                    <label for="rule">Rule</label>
-                    <p-dropdown
-                      id="rule"
-                      formControlName="rule"
-                      [options]="selectRule"
-                      placeholder="Select" />
-                  </div>
-                  <div class="d-flex flex-column col p-0 mx-4">
-                    <label for="value">Value</label>
-                    <input type="text" pInputText id="value" placeholder="Enter Value" formControlName="value"/>
-                  </div>
-                </div>
-                <div class="d-flex justify-content-end me-2 my-4">
-                  <p-button
-                    class="add-rule"
-                    label="Add"
-                    type="submit"
+            <form [formGroup]="whenForm" (ngSubmit)="makeRuleString()">
+              <div class="row mx-0 mt-4">
+                <div class="col p-0 mx-4">
+                  <app-select
+                    label="Category"
+                    formControlName="category"
+                    placeholder="Select Category"
+                    [isValid]="whenForm.controls['category'].valid"
+                    clientError="A category is required"
+                    [parentForm]="whenForm"
+                    [items]="selectCategory"
                   >
-                  </p-button>
+                  </app-select>
                 </div>
-              </form>
-            </div>
+                <div class="col p-0 mx-4">
+                  <app-select
+                    label="Field"
+                    formControlName="field"
+                    placeholder="Select Item"
+                    [isValid]="whenForm.controls['field'].valid"
+                    clientError="A field is required"
+                    [parentForm]="whenForm"
+                    [items]="selectField"
+                  >
+                  </app-select>
+                </div>
+              </div>
+              <div class="row mx-0 mt-4">
+                <div class="col p-0 mx-4">
+                  <app-select
+                    label="Rule"
+                    formControlName="rule"
+                    placeholder="Select"
+                    [isValid]="whenForm.controls['rule'].valid"
+                    clientError="A rule is required"
+                    [parentForm]="whenForm"
+                    [items]="selectRule"
+                  >
+                  </app-select>
+                </div>
+                <div class="col p-0 mx-4">
+                  <app-input
+                    label="Value"
+                    type="text"
+                    formControlName="value"
+                    placeholder="Enter Value"
+                    [isValid]="whenForm.controls['value'].valid"
+                    clientError="A value is required"
+                    [parentForm]="whenForm"
+                  >
+                  </app-input>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end me-2 my-4">
+                <p-button
+                  class="add-rule"
+                  label="Add"
+                  type="submit"
+                >
+                </p-button>
+              </div>
+            </form>
           }
           @if (newRule != '') {
-            <div class="row mx-4 rule-string">
-              <div class="col-11 p-0">
+            <div class="d-flex p-0 rule-string">
+              <div class="p-0 flex-grow-1">
                 <p class="rule-string-p" [innerHTML]="newRule"></p>
               </div>
-              <div class="col-1 rule-string-right">
+              <div class="rule-string-right">
                 <div class="row m-0 mb-3 p-0"><i class="pi pi-times control-icon" (click)="clearNewRule()"></i></div>
                 <div class="row m-0 p-0"><i class="pi pi-pencil control-icon" (click)="editNewRule()"></i></div>
               </div>
@@ -117,43 +150,58 @@
               <div class="gray-line mb-4"></div>
             </div>
             <div class="row mx-4 p-0">
-              <label for="templateSelect" class="p-0">Template</label>
-              <p-dropdown
-                formControlName="template"
-                class="p-0"
-                id="templateSelect"
-                [options]="selectTemplate"
-                placeholder="Select Template" />
+              <div class="col p-0">
+                <app-select
+                  label="Template"
+                  formControlName="template"
+                  placeholder="Select Template"
+                  [isValid]="useForm.controls['template'].valid"
+                  clientError="Choosing a template is required"
+                  [parentForm]="useForm"
+                  [items]="selectTemplate"
+                >
+                </app-select>
+              </div>
             </div>
-            @if(useForm.get('template')?.value != ''){
+            @if(useForm.get('template')?.value != null){
               <div class="row m-4 p-0">
-                <div class="col p-0"><app-automation-template></app-automation-template></div>
+                <div class="col p-0">
+                  <app-automation-template></app-automation-template>
+                </div>
               </div>
             }
             <div class="row m-4 p-0">
-              <label for="budgetSelect" class="p-0">Budget</label>
-              <p-dropdown
-                class="p-0"
-                formControlName="budget"
-                id="budgetSelect"
-                [options]="selectBudget"
-                placeholder="Enter or Select Budget"
-                [editable]="true"
-              />
+              <div class="col p-0">
+                <app-input
+                  label="Budget"
+                  type="number"
+                  formControlName="budget"
+                  placeholder="Enter or Select a Budget"
+                  [isValid]="useForm.controls['budget'].valid"
+                  clientError="Please enter a budget"
+                  [parentForm]="useForm"
+                >
+                </app-input>
+              </div>
             </div>
             <div class="row mx-4 p-0">
               <div class="p-0 d-flex align-items-center justify-content-start col-8">
-                <p-checkbox
+                <app-checkbox
+                  label="Approve Order Before Run"
                   formControlName="approve"
                   binary="true"
-                  inputId="approveCheck"
-                  id="approveCheck"
-                />
-                <label for="approveCheck" class="approve-check-label flex-fill">Approve Order Before Run</label>
+                  [parentForm]="useForm"
+                  name="approve"
+                >
+                </app-checkbox>
               </div>
               <div class="col-4 d-flex justify-content-end p-0">
                 <p-button label="Cancel" class="cancel-bt" [routerLink]="['/adacity/automation/home']"></p-button>
-                <p-button label="Create" [disabled]="useForm.invalid" (click)="createNewRule()"></p-button>
+                @if(editMode){
+                  <p-button label="Update" [disabled]="!allFormsValid()" (click)="updateRule()"></p-button>
+                } @else {
+                  <p-button label="Create" [disabled]="!allFormsValid()" (click)="createNewRule()"></p-button>
+                }
               </div>
             </div>
             </form>
@@ -164,3 +212,131 @@
     <app-footer></app-footer>
   </div>
 </div>
+
+<p-overlayPanel #op
+  dismissable="true"
+  styleClass="updateFrequencyOverlay"
+>
+  <div class="update-frequency-container">
+    <div class="d-flex align-items-start">
+      <h1 class="flex-grow-1">Update Frequency</h1>
+      <i class="pi pi-times close-icon" (click)="closeUpdateFrequencyOverlay()"></i>
+    </div>
+    <form [formGroup]="updateFrequencyForm">
+    <p-tabView>
+      <app-date-picker
+        formControlName="startDate"
+        placeholder=""
+        label="Start Date"
+        [isValid]="updateFrequencyForm.controls['startDate'].valid"
+        clientError="Start date required *"
+        [parentForm]="updateFrequencyForm"
+        [view]="'date'"
+        dateFormat="dd/mm/yy"
+        [yearNavigator]="true"
+      >
+      </app-date-picker>
+      <div>
+        <h2>Start Time</h2>
+        <p-calendar
+          inputId="templatedisplay"
+          placeholder="8:00 AM"
+          [hourFormat]="'12'"
+          [iconDisplay]="'input'"
+          formControlName="startTime"
+          [showIcon]="true"
+          [timeOnly]="true">
+          <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+            <i class="pi pi-clock pointer-events-none" (click)="clickCallBack($event)"></i>
+          </ng-template>
+        </p-calendar>
+      </div>
+      <app-date-picker
+        formControlName="endDate"
+        placeholder="31/12/2024"
+        label="End Date (Optional)"
+        [isValid]="true"
+        clientError="Start date required *"
+        [parentForm]="updateFrequencyForm"
+        [view]="'date'"
+        dateFormat="dd/mm/yy"
+        [yearNavigator]="true"
+      >
+      </app-date-picker>
+      <p-tabPanel header="Daily">
+      </p-tabPanel>
+      <p-tabPanel header="Weekly">
+        <h2>Repeats On</h2>
+        <div>
+          <p-multiSelect
+            [options]="daysOfTheWeek"
+            formControlName="repeatOn"
+            placeholder="Choose a day or days"
+            display="chip"
+            optionLabel="name">
+          </p-multiSelect>
+        </div>
+      </p-tabPanel>
+      <p-tabPanel header="Montly" >
+        <div formGroupName="monthly" class="d-flex flex-column mt-4">
+          <div class="d-flex align-items-center">
+            <p-radioButton
+              [inputId]="'1'"
+              [value]="'1'"
+              formControlName="option" />
+            <span>Day</span>
+            <p-inputNumber
+              mode="decimal"
+              [showButtons]="true"
+              inputId="minmax-buttons"
+              [min]="1"
+              [max]="30"
+              formControlName="day"
+              [maxFractionDigits]="0"
+            />
+            <span>of every</span>
+            <p-inputNumber
+              mode="decimal"
+              [showButtons]="true"
+              inputId="minmax-buttons"
+              [min]="1"
+              [max]="12"
+              formControlName="month"
+              [maxFractionDigits]="0"
+            />
+            <span>month(s)</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <p-radioButton
+              [inputId]="'2'"
+              [value]="'2'"
+              formControlName="option" />
+            <span>The</span>
+            <app-select
+              [items]="selectDuration"
+              [parentForm]="updateFrequencyForm"
+              formControlName="selectDuration"
+            >
+            </app-select>
+            <app-select
+              [items]="selectDay"
+              [parentForm]="updateFrequencyForm"
+              formControlName="selectDay"
+            >
+            </app-select>
+            <span>of every</span>
+            <app-input
+              mode="number"
+              formControlName="month"
+              [parentForm]="updateFrequencyForm"
+            >
+            </app-input>
+            <span>month(s)</span>
+          </div>
+        </div>
+      </p-tabPanel>
+    </p-tabView>
+    <p-button label="Update" class="block w-100" (click)="closeUpdateFrequencyOverlay()"></p-button>
+    </form>
+  </div>
+</p-overlayPanel>

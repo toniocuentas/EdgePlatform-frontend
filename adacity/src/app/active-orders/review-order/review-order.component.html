@@ -9,20 +9,20 @@
                     <i class="pi pi-chevron-left cursor" (click)="backAddNewOrder()"></i>
                 </div>
                 <div style="width: 95%;">
-                    <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync ? 'justify-content-between' : 'justify-content-start'">
+                    <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync || type == 1 || type == 2 ? 'justify-content-between' : 'justify-content-start'">
                         <h5 class="fw-bold">
-                            {{this.type == null ? 'Review Order':'View Order'}}</h5>
-                        <div class="flex" *ngIf="!!isFromSync">
+                            {{this.type == null || type == 1 ? 'Review Order':'View Order'}}</h5>
+                        <div class="flex" *ngIf="!!isFromSync || type == 1 || type == 2 ">
                             <label for="" class="mx-2">Content</label>
                             <p-inputSwitch (onChange)="toggleContent()"/>
                             <label for="" class="mx-2">Stats</label>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center">
+                    <div class="d-flex align-items-center mb-4">
                         <h6 class="mb-0 fw-bold">Address : </h6>
                         <span class="ms-2">{{this.newOrderData?.address}}</span>
                     </div>
-                    <h6 class="fw-bold my-4">Platform</h6>
+                <!-- <h6 class="fw-bold my-4">Platform</h6> -->
                     <div class="card w-100 p-4" *ngIf="showStats">
                         <!-- <div class="ad-stats-container mb-4">
                             <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
@@ -143,7 +143,7 @@
                                 <div class="w-100 d-flex mt-3">
                                     <div class="w-75">
                                         <div class="d-flex align-items-center">
-                                            <span class="fw-bold">Price: </span>
+                                            <span class="fw-bold">Ad Cost: </span>
                                             <span class="ms-3">${{ activeAdItem?.price }}</span>
                                             <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
                                                 <span>Approximated Clicks: {{ activeAdItem?.approximatedTotalClicks }}</span>
@@ -154,7 +154,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-center my-3">
-                                            <span class="fw-bold">Date Range: </span>
+                                            <span class="fw-bold">Run Date Range: </span>
                                             <span class="ms-3">{{ activeAdItem?.date }}</span>
                                         </div>
                                         <div class="d-flex align-items-center my-3">
@@ -200,6 +200,7 @@
                             <div class="d-flex">
                                 <p-button (click)="backAddNewOrder()" [outlined]="true" [label]="'Close'" />
                                 <p-button 
+                                (click)="editOrder()"
                                 [label]="'Edit Order'" 
                                  *ngIf="this.type != null" 
                               />
@@ -309,7 +310,7 @@
                 </div>
                 <div class="col-md-4">
                   <div class="flex flex-column gap-2">
-                    <label for="">Date Range</label>
+                    <label for="">Run Date Range</label>
                     <p-calendar [iconDisplay]="'input'" [showIcon]="true" selectionMode="range" [(ngModel)]="item.dateRange" />
                   </div>
                 </div>

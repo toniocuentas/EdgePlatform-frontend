@@ -64,8 +64,15 @@ export class ReviewOrderComponent implements OnInit{
         this.type = params?.type;
         this.extendOrder = params?.extendOrder
         if (this.type == 1 || this.type == 2) {
-          const reviewOrder = params?.order ? JSON.parse(params.order) : null;
+          if(this.extendOrder == undefined){
+            const orderId = params?.order ;
+            const orders = JSON.parse(localStorage.getItem('New Order') || '[]');
+            this.newOrderData = orders.find((order: { orderId: any; }) => order.orderId === orderId);
+          }else{
+               const reviewOrder = params?.order ? JSON.parse(params.order) : null;
           this.newOrderData = reviewOrder
+          }
+
           if (this.newOrderData && this.newOrderData.platform && this.newOrderData.platform.length > 0) {
             this.adList = this.newOrderData.platform[0]?.addList || [];
             this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
@@ -223,6 +230,8 @@ export class ReviewOrderComponent implements OnInit{
 
 
     
+
+    
     
     this.confirmOrder = this.fb.group({
       checkDisclimer: [false, Validators.requiredTrue]
@@ -239,6 +248,12 @@ export class ReviewOrderComponent implements OnInit{
   }
   onTabChange(event: any) {
     this.activeAdItem = event.item;
+  }
+
+  editOrder(){
+    localStorage.setItem('Review Order', JSON.stringify(this.newOrderData))
+    this._router.navigate(['/adacity/active-orders/edit-order'], { queryParams: { orderId: this.newOrderData.orderId } });
+
   }
 
   calculateTotalCost(): number {

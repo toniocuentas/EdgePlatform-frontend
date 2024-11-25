@@ -4,19 +4,20 @@
             border-bottom: 1px dashed #c9c9c9;
         }
     }
+
     .p-paginator {
         .p-paginator-rpp-options {
             & .p-inputtext {
-                background-color: #E04E08 !important;
-                color: #fff !important;
-                border-top-right-radius: 0;
+                background-color          : #E04E08 !important;
+                color                     : #fff !important;
+                border-top-right-radius   : 0;
                 border-bottom-right-radius: 0;
             }
 
             & .p-dropdown-trigger {
                 background-color: #E04E08 !important;
-                color: #fff !important;
-                padding: 0.25rem 0.5rem !important;
+                color           : #fff !important;
+                padding         : 0.25rem 0.5rem !important;
             }
         }
 
@@ -30,10 +31,10 @@
 
         & .p-paginator-element.p-link.p-highlight {
             background-color: #E04E08;
-            color: #fff;
-            border-radius: 10px;
-            height: 2.25rem;
-            min-width: 2.25rem;
+            color           : #fff;
+            border-radius   : 10px;
+            height          : 2.25rem;
+            min-width       : 2.25rem;
         }
     }
 
@@ -52,33 +53,49 @@
             }
         }
     }
-    .badge{
-        padding: 5px 10px !important;
-       // border-radius: 1px !important;
+
+    .badge {
+        padding         : 5px 10px !important;
+        // border-radius: 1px !important;
     }
-    .bg-success{
+
+    .bg-success {
         background: #E4DCF6 !important;
-        color: #7239EA !important;
+        color     : #7239EA !important;
     }
 }
-::ng-deep{
-    .edit{
-    .p-button-rounded{
-        height: 25px ;
-        width: 25px;
-        border-radius: 100%;
-        position: relative;
-        background: none !important;
-        color: #334155;
+
+::ng-deep {
+    .edit {
+        .p-button-rounded {
+            height       : 25px;
+            width        : 25px;
+            border-radius: 100%;
+            position     : relative;
+            background   : none !important;
+            color        : #334155;
+        }
+
+        .p-button-rounded:focus {
+            box-shadow: none;
+        }
+
+        .p-button.p-button-text:not(:disabled):hover {
+            background  : rgba(59, 130, 246, 0.04);
+            color       : #3B82F6;
+            border-color: transparent;
+        }
+
+
     }
-    .p-button-rounded:focus{
-      box-shadow: none;
+
+    .p-menu .p-submenu-header {
+        padding: 0px;
     }
-    .p-button.p-button-text:not(:disabled):hover {
-        background: rgba(59, 130, 246, 0.04);
-        color: #3B82F6;
-        border-color: transparent;
+
+    #pn_id_48_list {
+        padding: 0px !important;
+        margin : 0px !important;
+
     }
-}
-  
 }

@@ -6,16 +6,22 @@
       <th>Action</th>
     </tr>
   </ng-template>
-  <ng-template pTemplate="body" let-rule>
+  <ng-template pTemplate="body" let-rule let-i="rowIndex">
     <tr class="automation-table-row">
-      <td>{{ rule.ruleName }}</td>
+      <td>{{ rule.name }}</td>
       <td><span class="status" [ngClass]="{'pending': rule.status === 'Pending'}">{{ rule.status }}</span></td>
-      <td>{{ rule.lastRun }}</td>
+      <td>{{ rule.date }}</td>
       <td>{{ rule.createdBy }}</td>
       <td><p-inputSwitch [(ngModel)]="rule.state"/></td>
       <td>
         <i class="text-primary cursor pi pi-eye mx-2" pTooltip="View Log" tooltipPosition="top"></i>
-        <i class="text-primary cursor pi pi-pencil mx-2" pTooltip="Edit" tooltipPosition="top"></i>
+        <i
+          class="text-primary cursor pi pi-pencil mx-2"
+          pTooltip="Edit"
+          tooltipPosition="top"
+          [routerLink]="['/adacity/automation/edit-rule/', i + 1]"
+        >
+        </i>
       </td>
     </tr>
   </ng-template>

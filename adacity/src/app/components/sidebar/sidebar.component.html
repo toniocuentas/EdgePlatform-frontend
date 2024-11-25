@@ -1,64 +1,48 @@
 <div class="layout">
-    <p-sidebar [visible]="true"
-    [transitionOptions]="'0ms'"
-    [modal]="false" class="custom-sidebar">
-        <ng-template pTemplate="headless">
-          <div class="flex flex-column h-full">
-            <!-- Header -->
-            <div class="flex align-items-center justify-content-between px-4 pt-3 flex-shrink-0">
-              <div class="inline-flex align-items-center justify-content-evenly gap-2 pb-2 w-100 border-bottom">
-                <img src="icons/account-default.png" alt="account" class="account-icon" />
-                <span class="font-semibold text-2xl">Adacity</span>
-                <i
-                  class="pi pi-cog fs-3 float-end cursor"
-                  [routerLink]="['/adacity/profile/profile-settings']"
-                ></i>
-              </div>
-            </div>
-    
-            <!-- Navigation -->
-            <div class="overflow-y-auto">
-              <ul class="list-none p-3 m-0 overflow-hidden">
-                <!-- Dashboard -->
-                <li
-                  [ngClass]="activeEl == 'dashboard' ? 'item-active' : ''"
-                  class="d-flex justify-content-between align-items-center pe-1"
-                >
-                  <a
-                    pRipple
-                    [routerLink]="'/adacity/dashboard/home'"
-                    class="flex align-items-center cursor my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple"
-                  >
-                    <i class="pi pi-objects-column"></i>
-                    <span class="font-medium">Dashboard</span>
-                  </a>
-                  <span class="badge text-bg-danger ms-1">Coming Soon</span>
-                </li>
-                <li [ngClass]="activeEl == 'catalog' ? 'item-active' : ''">
-                  <a
-                    pRipple
-                    [routerLink]="'/adacity/catalog/home'"
-                    class="flex align-items-center cursor-pointer my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple"
-                  >
-                    <i class="pi pi-database"></i>
-                    <span class="font-medium">Catalog</span>
-                  </a>
-                </li>
-    
-                <!-- Orders -->
-                <li [ngClass]="activeEl == 'active-orders' ? 'item-active' : ''">
-                  <a
-                    pRipple
-                    [routerLink]="'/adacity/active-orders/home'"
-                    class="flex align-items-center cursor-pointer my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple"
-                  >
-                    <i class="pi pi-list"></i>
-                    <span class="font-medium">Orders</span>
-                  </a>
-                </li>
-    
-                <!-- Archive Orders -->
-                <li
+  <p-sidebar [visible]="true" [transitionOptions]="'0ms'" [modal]="false" class="custom-sidebar">
+    <ng-template pTemplate="headless">
+      <div class="flex flex-column h-full">
+        <!-- Header -->
+        <div class="flex align-items-center justify-content-between px-4 pt-3 flex-shrink-0">
+          <div class="inline-flex align-items-center justify-content-evenly gap-2 pb-2 w-100 border-bottom">
+            <img src="icons/account-default.png" alt="account" class="account-icon" />
+            <span class="font-semibold text-2xl">Adacity</span>
+            <i class="pi pi-cog fs-3 float-end cursor" [routerLink]="['/adacity/profile/profile-settings']"></i>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="overflow-y-auto">
+          <ul class="list-none p-3 m-0 overflow-hidden">
+            <!-- Dashboard -->
+            <li [ngClass]="activeEl == 'dashboard' ? 'item-active' : ''"
+              class="d-flex justify-content-between align-items-center pe-1">
+              <a pRipple [routerLink]="'/adacity/dashboard/home'"
+                class="flex align-items-center cursor my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                <i class="pi pi-objects-column"></i>
+                <span class="font-medium">Dashboard</span>
+              </a>
+              <span class="badge text-bg-danger ms-1">Coming Soon</span>
+            </li>
+            <li [ngClass]="activeEl == 'catalog' ? 'item-active' : ''">
+              <a pRipple [routerLink]="'/adacity/catalog/home'"
+                class="flex align-items-center cursor-pointer my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                <i class="pi pi-database"></i>
+                <span class="font-medium">Catalog</span>
+              </a>
+            </li>
+
+            <!-- Orders -->
+            <li [ngClass]="activeEl == 'active-orders' ? 'item-active' : ''">
+              <a pRipple [routerLink]="'/adacity/active-orders/home'"
+                class="flex align-items-center cursor-pointer my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                <i class="pi pi-list"></i>
+                <span class="font-medium">Orders</span>
+              </a>
+            </li>
+
+            <!-- Archive Orders -->
+            <!-- <li
                   [ngClass]="activeEl == 'archive-orders' ? 'item-active' : ''"
                   class="d-flex justify-content-between align-items-center pe-1"
                 >
@@ -71,39 +55,39 @@
                     <span class="font-medium">Archive Orders</span>
                   </a>
                   <span class="badge text-bg-danger ms-1">Coming Soon</span>
-                </li>
-    
-                <!-- Automation -->
-                <li [ngClass]="activeEl == 'automation' ? 'item-active' : ''">
-                  <a
-                    pRipple
-                    [routerLink]="'/adacity/automation/home'"
-                    class="flex align-items-center cursor my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple"
-                  >
-                    <i class="pi pi-cog"></i>
-                    <span class="font-medium">Automation</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </ng-template>
-      </p-sidebar>
-   
-      <div class="dashboard">
-        
-        <div class="dashboard-content">
-            <app-header [title]="pageTitle"></app-header>
-          <router-outlet></router-outlet>
-        </div>
-         <div class="d-flex w-100 justify-content-between  footer">
-            <div class="d-flex align-items-center">
-                <h4 class="mb-0">2024 &copy;</h4>
-                <img class="footer-logo" src="assets/logo.png" />
-            </div>
-            <div class="d-flex align-items-center">
-                <h6 class="mx-2">About</h6>
-                <h6 class="mx-2">Support</h6>
-            </div>
+                </li> -->
+
+                <!-- <a pRipple [routerLink]="'/adacity/automation/home'" -->
+            <li [ngClass]="activeEl == 'automation' ? 'item-active' : ''"
+            class="d-flex justify-content-between align-items-center pe-1">
+            <a pRipple 
+              class="flex align-items-center cursor my-1 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+              <i class="pi pi-objects-column"></i>
+              <span class="font-medium">Automation</span>
+            </a>
+            <span class="badge text-bg-danger ms-1">Coming Soon</span>
+          </li>
+          </ul>
         </div>
       </div>
+    </ng-template>
+  </p-sidebar>
+
+  <div class="dashboard">
+
+    <div class="dashboard-content">
+      <app-header [title]="pageTitle"></app-header>
+      <router-outlet></router-outlet>
+      <ngx-ui-loader [fgsSize]="180" fgsColor="#E04E08" [fgsSize]="100" [hasProgressBar]="true"></ngx-ui-loader>
+    </div>
+    <div class="d-flex w-100 justify-content-between  footer">
+      <div class="d-flex align-items-center">
+        <h4 class="mb-0">2024 &copy;</h4>
+        <img class="footer-logo" src="assets/logo.png" />
+      </div>
+      <div class="d-flex align-items-center">
+        <h6 class="mx-2">About</h6>
+        <h6 class="mx-2">Support</h6>
+      </div>
+    </div>
+  </div>

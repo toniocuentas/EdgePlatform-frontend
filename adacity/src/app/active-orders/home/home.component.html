@@ -33,7 +33,7 @@
                         <p-button label="Add New" (onClick)="showStartNewOrderMenuDialog()" />
                       </div>
                     </div>
-                    <div class="mt-2" *ngIf="activeIndex == 0">
+                    <!-- <div class="mt-2" *ngIf="activeIndex == 0">
                       <app-orders-table 
                         [data]="filteredProducts" 
                         [showSelectAll]="false" 
@@ -49,8 +49,25 @@
                         (clickViewIcon)="onClickViewIcon($event)" 
                         (clickSyncIcon)="onClickSync()">
                       </app-orders-table>
-                    </div>
+                    </div> -->
                     
+                    <div class="mt-2" *ngIf="activeIndex == 0">
+                      <app-orders-table 
+                        [data]="filteredProducts" 
+                        [showSelectAll]="false" 
+                        [columns]="tableColumns" 
+                        [showActions]="true"
+                        [showEyeIcon]="true"
+                        [showMaximizeIcon]="true" 
+                        [showMenuIcon]="true" 
+                        [showSyncIcon]="true" 
+                        [rows]="10"
+                        (clickRow)="onSelectRow($event)" 
+                        (clickViewIcon)="onClickViewIcon($event)" 
+                        (clickInProgressItem)="onClickDeleteItem($event)"
+                        (clickSyncIcon)="onClickSync()">
+                      </app-orders-table>
+                    </div> 
                     <div class="mt-2" *ngIf="activeIndex == 1">
                       <app-orders-table 
                         [data]="filteredProducts" 
@@ -68,22 +85,6 @@
                       </app-orders-table>
                     </div> 
                     <div class="mt-2" *ngIf="activeIndex == 2">
-                      <app-orders-table 
-                        [data]="filteredProducts" 
-                        [showSelectAll]="false" 
-                        [columns]="tableColumns" 
-                        [showActions]="true"
-                        [showEyeIcon]="true"
-                        [showMaximizeIcon]="true" 
-                        [showMenuIcon]="true" 
-                        [showSyncIcon]="true" 
-                        [rows]="10"
-                        (clickRow)="onSelectRow($event)" 
-                        (clickViewIcon)="onClickViewIcon($event)" 
-                        (clickSyncIcon)="onClickSync()">
-                      </app-orders-table>
-                    </div> 
-                    <div class="mt-2" *ngIf="activeIndex == 3">
                       <app-orders-table 
                         [data]="filteredProducts" 
                         [showSelectAll]="false" 
@@ -139,7 +140,7 @@
                   </div>
                   <div class="col-md-2">
                     <div class="flex flex-column gap-2">
-                      <label for="">Ad Budget</label>
+                      <label for="">Ad Cost</label>
                       <input 
                         inputId="integeronly" 
                         pInputText 
@@ -176,7 +177,7 @@
         <p-dialog [draggable]="false" header="" [modal]="true" [(visible)]="isStartNewOrderMenu" [style]="{ width: '50%', 'margin-left':'19rem' }">
             <div class="row">
                 <div class="col-4">
-                    <div class="card card-warning px-2 py-4" (click)="showAddListingDialog()">
+                    <div class="card card-warning px-2 pb-4 pt-0" (click)="showAddListingDialog()">
                         <h6 class="fw-bold text-center">Personalized Order</h6>
                         <p class="text-center pt-3">
                             Optimize each detail for each platform and ad
@@ -196,7 +197,12 @@
                     </div>
                 </div>
                 <div class="col-4">
-                    <div class="card card-purple px-2 py-4" (click)="showAddEasyOrderDialog()">
+                    <div class="card card-purple px-2 pb-4 pt-0">
+                      <div class="d-flex w-100 justify-content-end mb-2">
+                        <span class="badge text-bg-danger ms-1">Coming Soon</span>
+                    </div>
+<!-- 
+                      (click)="showAddEasyOrderDialog()" -->
                         <h6 class="fw-bold text-center">Easy Order</h6>
                         <p class="text-center pt-3">
                             Curated templates for simplicity and high performance
@@ -276,3 +282,4 @@
     </div>
 
 </div>
+<p-toast />

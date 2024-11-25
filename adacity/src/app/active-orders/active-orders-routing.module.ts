@@ -20,6 +20,10 @@ const routes: Routes = [
         component:AddNewOrderComponent
     },
     {
+        path: 'edit-order',
+        component:AddNewOrderComponent
+    },
+    {
         path: 'review-order',
         component:ReviewOrderComponent
     },

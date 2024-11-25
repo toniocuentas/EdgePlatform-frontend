@@ -32,7 +32,6 @@ export class InputComponent  {
   @Input() serverError = '';
   @Input() label = '';
   @Input() parentForm!: FormGroup;
-  @Input() readonly: boolean = false;
   @Input() isNormal!: false;
   @Output() handleChange = new EventEmitter();
   @Input() hideFormGroup!: false;
@@ -50,6 +49,7 @@ export class InputComponent  {
   @Input() filedType =''
   @Input() id =''
   @Input() mode =''
+  @Input() isReadOnly: boolean = false;
  
   
 

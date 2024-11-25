@@ -1,5 +1,7 @@
-import { Component, EventEmitter, Input, Output, input } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, input } from '@angular/core';
 import { Router } from '@angular/router';
+import { MenuItem } from 'primeng/api';
+import { Menu } from 'primeng/menu';
 
 @Component({
   selector: 'app-orders-table',
@@ -7,6 +9,8 @@ import { Router } from '@angular/router';
   styleUrl: './orders-table.component.scss'
 })
 export class OrdersTableComponent {
+  @ViewChild('menu') menu!: Menu; 
+  itemsMenu: MenuItem[] | undefined;
   @Input() data: any[] = []; 
   @Input() rows: number = 5;
   @Input() paginator: boolean = true;
@@ -28,13 +32,25 @@ export class OrdersTableComponent {
   @Output() clickEditIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickViewIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickSyncIcon: EventEmitter<boolean> = new EventEmitter();
+  @Output() clickInProgressItem: EventEmitter<boolean> = new EventEmitter();
+  selectedItem: any;
   constructor(private _router: Router , ) { 
 
 
   }
   ngOnInit(): void {
 
-    
+    this.itemsMenu = [
+      {
+          items: [
+              {
+                  label: 'Delete',
+                  icon: 'pi pi-trash',
+                  command: (event) => this.deleteItem(event)
+              }
+          ]
+      }
+  ];
   }
   pageChange(event: any) {
 
@@ -54,6 +70,8 @@ export class OrdersTableComponent {
   onClickEdit(product:any) {
     this.clickEditIcon.emit(product);
   }
+
+
 
 
   onClickSync(){
@@ -80,6 +98,15 @@ export class OrdersTableComponent {
   }
   
 
+  onMenuClick(event: MouseEvent, item: any) {
+    this.menu.toggle(event);
+    this.selectedItem = item; 
+  }
+
+    deleteItem(item: any) {
+    this.clickInProgressItem.emit(this.selectedItem)
+
+  }
 
 
 }

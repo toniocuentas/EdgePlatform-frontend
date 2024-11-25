@@ -28,7 +28,16 @@
                 <i class="text-primary cursor pi pi-eye mx-2" *ngIf="showEyeIcon" pTooltip="View" tooltipPosition="top" (click)="onClickView(product)"></i>
                 <i class="text-primary cursor pi pi-window-maximize mx-2" *ngIf="(showMaximizeIcon && !showSyncIcon) || (showSyncIcon && !product['isComplete']) && product.isInProgress == false" pTooltip="Extend Order" tooltipPosition="top" (click)="openDetails(product)"></i>
                 <i class="text-primary cursor pi pi-sync px-2" pTooltip="Rerun Order" tooltipPosition="top" *ngIf="!!product['isComplete'] && showSyncIcon" (click)="onClickSync()"></i>
-                <i class="text-primary cursor pi pi-ellipsis-v px-2" *ngIf="showMenuIcon" pTooltip="Menu" tooltipPosition="top"></i>
+                <i 
+                class="text-primary cursor pi pi-ellipsis-v px-2" 
+                (click)="onMenuClick($event, product)" 
+                pTooltip="Menu" 
+                tooltipPosition="top">
+              </i>
+      
+              
+           
+              
             </td>
         </tr>
     </ng-template>
@@ -99,3 +108,5 @@
         </tr>
     </ng-template>
 </p-table>
+
+<p-menu #menu [model]="itemsMenu" [popup]="true"></p-menu>

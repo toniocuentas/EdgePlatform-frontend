@@ -23,6 +23,7 @@
       "dom"
     ],"paths": {
       "@services/*": ["app/services/*"],
+      "@utils/*": ["app/utils/*"],
       "@models/*": ["app/models/*"],
 
     }

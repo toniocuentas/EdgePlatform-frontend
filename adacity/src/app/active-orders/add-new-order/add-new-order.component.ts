@@ -1,10 +1,14 @@
 import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ActiveOrderService } from 'app/services/active-order.service';
 import { MessageService } from 'primeng/api';
 import { EMPTY, catchError, map, take } from 'rxjs';
 import { TabViewChangeEvent } from 'primeng/tabview';
+import { MultiSelect } from 'primeng/multiselect';
+import { formatDateRange, getFormattedDateTime } from '@utils/date-utils';
+import { LoaderService } from '@services/loader.service';
+import { JsonPipe } from '@angular/common';
 @Component({
   selector: 'app-add-new-order',
   templateUrl: './add-new-order.component.html',
@@ -12,11 +16,13 @@ import { TabViewChangeEvent } from 'primeng/tabview';
   providers: [MessageService]
 })
 export class AddNewOrderComponent implements OnInit {
+  @ViewChild('multiSelect') multiSelect!: MultiSelect;
   listingForm!: FormGroup;
   addNewForm!: FormGroup
   addTemplateForm!: FormGroup
   newOrderplatforms: any[]=[]
   isLoading: boolean = false
+  isLoadingVideo:boolean = false
   platforms: any[] = [];
   selectedPlatFormIndex: any = null
   listAdsHorizontalImage: any[] = []
@@ -44,6 +50,7 @@ export class AddNewOrderComponent implements OnInit {
   catalogProduct: any
   newOrder: any[] = []
   selectedCategory: any = []
+  editOrder:any 
   steps: any = [
     { image: 'assets/house.png', selectedStatus: true },
     { image: 'assets/house.png', selectedStatus: true },
@@ -59,6 +66,8 @@ export class AddNewOrderComponent implements OnInit {
     private messageService: MessageService,
     private fb: FormBuilder,
     private http: ActiveOrderService,
+    private loader:LoaderService,
+    private route: ActivatedRoute,
   ) {
 
     this.imagesTabList = [
@@ -74,13 +83,6 @@ export class AddNewOrderComponent implements OnInit {
   ngOnInit(): void {
     this.fetchCategory()
     this.fetchPlatForms()
-
-
-    this.itemsList = [
-      { name: 'Item 1', code: 'Item1' },
-      { name: 'Item 2', code: 'Item2' },
-      { name: 'Item 3', code: 'Item3' }
-    ];
 
     this.addNewForm = this.fb.group({
       adName: ['', Validators.required],
@@ -119,6 +121,50 @@ export class AddNewOrderComponent implements OnInit {
       Notes: ['', Validators.required],
       id: [''],
     });
+    this.route.queryParams
+    .subscribe((params: any) => {
+        this.editOrder = params?.orderId;
+        if(this.editOrder){
+          const reviewOrder = JSON.parse(localStorage.getItem('Review Order') || '{}')
+          if (reviewOrder) {
+            const filteredCategories = this.categoriesList.filter((category: { id: any; }) => category.id === reviewOrder.categoryId);
+        
+              this.addNewForm.controls['category'].setValue(filteredCategories[0])
+               const catalogProduct = JSON.parse(localStorage.getItem('RealEstateListingFormData') ?? '[]');
+              const filteredCatalog = catalogProduct.filter((catalog: { address: any; }) => catalog.address === reviewOrder.address);
+               this.listingForm.patchValue(filteredCatalog[0])
+              //  this.catalogProduct =  filteredCatalog
+               this.listAdsHorizontalImage = filteredCatalog[0]?.horizontalImage
+               this.ListAdsverticalImage = filteredCatalog[0]?.verticalImage
+               this.addNewForm.controls['platforms'].setValue(this.platforms);
+              //  const catalogAdress = [{ address: filteredCatalog[0]?.address }];
+               this.catalogProduct = catalogProduct; 
+               
+               const selectedCatalog = this.catalogProduct.find(
+                 (item: { address: any; }) => item.address === filteredCatalog[0]?.address
+               );
+               
+               // Set the form control value to the matching object
+               this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
+               
+
+
+               
+
+          }}
+
+    });
+  
+
+
+    this.itemsList = [
+      { name: 'Item 1', code: 'Item1' },
+      { name: 'Item 2', code: 'Item2' },
+      { name: 'Item 3', code: 'Item3' }
+    ];
+
+
+
 
     this.addTemplateForm = this.fb.group({
       addTemplate: ['', Validators.required],
@@ -184,6 +230,10 @@ export class AddNewOrderComponent implements OnInit {
   }
   
   onTemplateSelected(selectedValue: any): void {
+    this.isLoadingVideo = true;
+    setTimeout(() => {
+      this.isLoadingVideo = false;
+    }, 3000);
     this.selectdAddItemData = selectedValue
   }
 
@@ -204,7 +254,7 @@ export class AddNewOrderComponent implements OnInit {
       categoryId: this.selectedCategory.id,
       itemId: this.listingForm.value.id,
       address: this.listingForm.value.address,
-      modified: 'John Doe - 8/23/2024',
+      modified:`John Doe ${getFormattedDateTime(new Date())}`,
       isInProgress: true,
       isActive: false,
       orderId: Date.now().toString().slice(-4),
@@ -337,6 +387,7 @@ export class AddNewOrderComponent implements OnInit {
 
 
   onItemSelect($event: any) {
+    console.log($event)
     const today = new Date();
     const next7Days = new Date();
     next7Days.setDate(today.getDate() + 7);
@@ -446,9 +497,14 @@ export class AddNewOrderComponent implements OnInit {
     this.http.getAdTemplate().pipe(
       take(1),
       map((response: any) => {
+      
         this.adTemplateList = response.filter((item: { id: any }) =>
           !this.adList.some((ad: { id: any }) => ad.id === item.id)
         );
+        this.isLoadingVideo = true;
+        setTimeout(() => {
+          this.isLoadingVideo = false;
+        }, 3000);
         this.addTemplateForm.get("addTemplate")?.setValue(this.adTemplateList[0] || null);
         this.selectdAddItemData = this.adTemplateList[0] || null
       }),
@@ -466,7 +522,7 @@ export class AddNewOrderComponent implements OnInit {
       categoryId: this.selectedCategory.id,
       itemId: this.listingForm.value.id,
       address: this.listingForm.value.address,
-      modified: 'John Doe - 8/23/2024',
+      modified: `John Doe ${getFormattedDateTime(new Date())}`,
       isInProgress: true,
       isActive: false,
       orderId: Date.now().toString().slice(-4),
@@ -501,6 +557,7 @@ export class AddNewOrderComponent implements OnInit {
         }
       }
     }
+    this.multiSelect.hide();
   }
   
   onChipsAllAdd($event: any, platform: any) {
@@ -514,6 +571,7 @@ export class AddNewOrderComponent implements OnInit {
     } else {
       this.platformList = [];
     }
+    this.multiSelect.hide();
   }
 
  
@@ -528,7 +586,7 @@ export class AddNewOrderComponent implements OnInit {
       addId: selectedTemplate.id,
       adName: this.addNewForm.get('adName')?.value,
       price: this.addNewForm.get('price')?.value,
-      date: this.formatDateRange(this.addNewForm.get('dateRange')?.value),
+      date: formatDateRange(this.addNewForm.get('dateRange')?.value),
       dateRange:this.addNewForm.get('dateRange')?.value,
       targetURL: this.addNewForm.get('targetUrl')?.value,
       marketingText: this.addNewForm.get('marketingText')?.value,
@@ -548,7 +606,6 @@ export class AddNewOrderComponent implements OnInit {
         addList: [templateObject]
       };
       this.newOrderplatforms.push(platformObject);
-      console.log(this.newOrderplatforms)
       this.addTemplateForm.reset()
       this.addTemplateForm.markAsPristine();
       this.addTemplateForm.markAsUntouched();
@@ -560,14 +617,7 @@ export class AddNewOrderComponent implements OnInit {
 
 
 
-  formatDateRange(dates: string[]): string {
-    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: '2-digit' };
-    const startDate = new Date(dates[0]);
-    const endDate = new Date(dates[1]);
-    const formattedStart = startDate.toLocaleDateString('en-GB', options);
-    const formattedEnd = endDate.toLocaleDateString('en-GB', options);
-    return `${formattedStart} - ${formattedEnd}`;
-  }
+
 
   updateAd() {
     const reviewOrder = localStorage.getItem('Review Order')
@@ -579,7 +629,7 @@ export class AddNewOrderComponent implements OnInit {
       if (selectedAd) {
         selectedAd.addName = this.addNewForm.get('addName')?.value;
         selectedAd.price = this.addNewForm.get('price')?.value;
-        selectedAd.date = this.formatDateRange(this.addNewForm.get('dateRange')?.value);
+        selectedAd.date = formatDateRange(this.addNewForm.get('dateRange')?.value);
         selectedAd.targetURL = this.addNewForm.get('targetUrl')?.value;
         selectedAd.marketingText = this.addNewForm.get('marketingText')?.value;
         localStorage.setItem('Review Order', JSON.stringify(orderObject));
@@ -608,7 +658,7 @@ export class AddNewOrderComponent implements OnInit {
         if (adToUpdate) {
           adToUpdate.addName = this.addNewForm.get('addName')?.value;
           adToUpdate.price = this.addNewForm.get('price')?.value;
-          adToUpdate.date = this.formatDateRange(this.addNewForm.get('dateRange')?.value);
+          adToUpdate.date = formatDateRange(this.addNewForm.get('dateRange')?.value);
           adToUpdate.targetURL = this.addNewForm.get('targetUrl')?.value;
           adToUpdate.marketingText = this.addNewForm.get('marketingText')?.value;
           this.messageService.add({ 

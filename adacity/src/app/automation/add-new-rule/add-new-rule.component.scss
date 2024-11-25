@@ -1,13 +1,11 @@
-
 .main-container {
   background-color: #f5f5f5;
   height: 100vh;
   overflow: hidden;
 }
 .container-fluid {
-  background-color: #f5f5f5;
-  height          : 100vh;
-  overflow        : hidden;
+  //height          : 100vh; // 83 header 61 footer
+  //overflow        : hidden;
 }
 
 .content-bag {
@@ -40,6 +38,11 @@ h5 {
   margin-bottom: 30px;
   padding-bottom: 30px;
 }
+.frequency-change-icon {
+  font-size: 30px;
+  color: #E04E08;
+  cursor: pointer;
+}
 
 label {
   font-size: 20px;
@@ -65,29 +68,32 @@ label {
     padding: 0;
   }
 }
-
+.container-fluid {
+  word-break: break-word; overflow-wrap: break-word;
+}
 .rule-string {
   background-color: rgba(153, 161, 183, 0.2);
   border-radius: 10px;
-  margin: 20px 8px;
-  padding: 0 60px;
-  display: flex;
+  margin: 20px auto;
   align-items: center;
+  //this shouldn't be a fixed width but it's deforming otherwise
+  //the side bar has flex-shrink: 1 so it's losing space deforming things
+  max-width: 810px;
   &-p {
     font-size: 24px;
     font-weight: 400;
     line-height: 29px;
     text-align: center;
     padding: 34px 0;
-    margin: 0 90px 0 0;
+    margin: 0 80px;
     ::ng-deep .highlight {
       font-weight: 700;
       text-transform: uppercase;
     }
   }
   &-right {
-    height: 100%;
-    padding: 0 0 0 16px;
+    width: 60px;
+    padding: 16px;
     border-left: 2px solid #99A1B7;
     .control-icon {
       font-size: 26px;
@@ -100,17 +106,6 @@ label {
   }
 }
 
-#approveCheck {
-  margin-left: 1px;
-}
-.approve-check-label {
-  margin: 0 0 0 10px;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 30px;
-  letter-spacing: -0.011em;
-  text-align: left;
-}
 ::ng-deep .cancel-bt .p-button {
   background-color: white;
   color: #E04E08;
@@ -140,43 +135,16 @@ label {
   }
 }
 
-.border-none {
-  &:focus-visible {
-    outline: none !important;
-  }
-}
-.invalid-feedback {
-  color: #ff0000;
-  margin: 0px !important;
-  margin-top: -7px !important;
-
-}
-
-.is-invalid {
-  border-color: #ff0000;
-}
-
-
-::ng-deep{
-  .p-progress-spinner{
-    position: absolute;
-    left: 47%;
-    top: 50%;
-
-  }
-  .p-progress-spinner-circle{
-    stroke: #ffffff !important;
-  }}
-
-//.input-number{
-//  display: grid;
-//}
-.text-danger{
-  p {
-    margin: 0px;
-    font-size: 13px;
-  }
-}
+//::ng-deep{
+//  .p-progress-spinner{
+//    position: absolute;
+//    left: 47%;
+//    top: 50%;
+//
+//  }
+//  .p-progress-spinner-circle{
+//    stroke: #ffffff !important;
+//  }}
 
 .when-bt {
   position: relative;
@@ -221,4 +189,75 @@ label {
 
 ::ng-deep{
   .p-disabled, .p-component:disabled { opacity: 1 }
+}
+
+::ng-deep .updateFrequencyOverlay {
+  border-radius: 20px;
+  width: 720px;
+}
+::ng-deep .p-overlaypanel .update-frequency-container {
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding-bottom: 30px;
+    margin: 0 0 30px 0;
+    border-bottom: 1px solid #EAEAEA;
+  }
+  .close-icon {
+    font-size: 15px;
+    padding: 7.5px;
+    cursor: pointer;
+  }
+  h2 {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .p-button {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 44px;
+    letter-spacing: 0.5px;
+  }
+}
+::ng-deep .p-overlaypanel {
+  &:before {
+    content: none;
+  }
+  &:after {
+    content: none;
+  }
+}
+
+::ng-deep .p-tabview{
+  .p-tabview-nav-content{
+    ul {
+      padding: 0;
+      border: none;
+      li {
+        a {
+          display: flex;
+          justify-content: center;
+          padding:0;
+          border: none;
+          background-color: white;
+          color: #99A1B7;
+          border-radius: 10px;
+          width: 100px;
+          height: 100px;
+        }
+      }
+      li.p-highlight {
+        a {
+          background-color: #E04E08;
+          color: white;
+        }
+      }
+    }
+  }
 }

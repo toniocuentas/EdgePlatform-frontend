@@ -1,16 +1,17 @@
-import { Component ,OnInit } from '@angular/core';
+import { Component ,OnDestroy,OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ActiveOrderService } from '@services/active-order.service';
-import { MenuItem } from 'primeng/api';
+import { MenuItem, MessageService } from 'primeng/api';
 import { EMPTY, catchError, firstValueFrom, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
+import { formatDate, getFormattedDateTime } from '@utils/date-utils';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit ,OnDestroy {
   isSkipped: boolean = false;
   activeIndex: number = 0;
   filteredProducts: any[] = [];
@@ -32,7 +33,7 @@ export class HomeComponent implements OnInit {
     { name: '$550' }
   ];
   orderstabs:any[] = [
-    { count: 4, status: 'Bulk' },
+    // { count: 4, status: 'Bulk' },
     { count: 4, status: 'InProgress' },
     { count: 4, status: 'Active' },
     { count: 4, status: 'Completed' }
@@ -42,7 +43,7 @@ export class HomeComponent implements OnInit {
   {icon:'pi pi-window-maximize', label:'Extend Order'},
   {icon:'pi pi-sync', label:'Rerun Order'}];
   tableColumns = [
-    { field: 'platforms', header: 'Platforms' },
+   { field: 'platforms', header: 'Platforms' },
     { field: 'address', header: 'Address' },
     // { field: 'date', header: 'Date' },
     { field: 'status', header: 'Status' },
@@ -68,6 +69,7 @@ export class HomeComponent implements OnInit {
     private driver: DriverService,
     private route: ActivatedRoute,
     private http:ActiveOrderService,
+    private messageService:MessageService
 
     
     ){
@@ -219,18 +221,18 @@ export class HomeComponent implements OnInit {
       return;
     }
         switch (index) {
+      // case 0: 
+      //   this.filteredProducts = this.products.filter(product => product.isInProgress || product.isComplete || product.isActive);
+      //   break;
       case 0: 
-        this.filteredProducts = this.products.filter(product => product.isInProgress || product.isComplete || product.isActive);
-        break;
-      case 1: 
         const newOrderData = localStorage.getItem('New Order');
         this.filteredProducts = newOrderData ? JSON.parse(newOrderData).filter((order: { isInProgress: boolean }) => order.isInProgress === true) : [];
         break;
-      case 2: 
+      case 1: 
         const isActive = localStorage.getItem('New Order');
         this.filteredProducts = isActive ? JSON.parse(isActive).filter((order: { isActive: boolean }) => order.isActive === true) : [];
         break;
-      case 3: 
+      case 2: 
         this.filteredProducts = this.products.filter(product => product.isComplete);
         break;
       default:
@@ -262,10 +264,15 @@ export class HomeComponent implements OnInit {
   updateTabCounts(): void {
     const newOrderData = localStorage.getItem('New Order');
     const filteredProducts = newOrderData ? JSON.parse(newOrderData) : [];
-    this.orderstabs[1].count = filteredProducts.filter((product: { isInProgress: boolean }) => product.isInProgress === true).length;
-    this.orderstabs[2].count = filteredProducts.filter((product: { isActive: boolean }) => product.isActive === true).length;
-    this.orderstabs[0].count = this.products.length;
-    this.orderstabs[3].count = this.products.filter((product: { isComplete: any; }) =>product.isComplete).length;
+    // this.orderstabs[1].count = filteredProducts.filter((product: { isInProgress: boolean }) => product.isInProgress === true).length;
+    // this.orderstabs[2].count = filteredProducts.filter((product: { isActive: boolean }) => product.isActive === true).length;
+    // this.orderstabs[0].count = this.products.length;
+    // this.orderstabs[3].count = this.products.filter((product: { isComplete: any; }) =>product.isComplete).length;
+
+      this.orderstabs[0].count = filteredProducts.filter((product: { isInProgress: boolean }) => product.isInProgress === true).length;
+    this.orderstabs[1].count = filteredProducts.filter((product: { isActive: boolean }) => product.isActive === true).length;
+    // this.orderstabs[0].count = this.products.length;
+    this.orderstabs[2].count = this.products.filter((product: { isComplete: any; }) =>product.isComplete).length;
   }
 
 
@@ -328,7 +335,7 @@ onSelectRow($event: any) {
 }
 
   onClickViewIcon(order:any){
-    this._router.navigate(['/adacity/active-orders/review-order'],{queryParams:{isViewSingleOrder:true ,type:this.activeIndex ,order:JSON.stringify(order)}});
+    this._router.navigate(['/adacity/active-orders/review-order'],{queryParams:{isViewSingleOrder:true ,type:this.activeIndex ,order:(order.orderId)}});
   }
   onClickSync(){
     const orderId = Date.now().toString().slice(-4);
@@ -336,24 +343,19 @@ onSelectRow($event: any) {
       platform.addList.forEach((item: any) => {
         if (item.dateRange?.length === 2) {
           const [start, end] = item.dateRange;
-          item.date = `${this.formatDate(start)} - ${this.formatDate(end)}`;
+          item.date = `${formatDate(start)} - ${formatDate(end)}`;
         }
         if (item.price) {
           item.price = item.price;
         }
       });
     });
+    this.extendOrder.modified = `John Doe ${getFormattedDateTime(new Date())}`
     this.extendOrder.orderId = orderId;
     this._router.navigate(['/adacity/active-orders/review-order'], {queryParams:{isFromSync:true ,type:this.activeIndex ,extendOrder:true,  order:JSON.stringify(this.extendOrder)}});
     this.isDetailsVisible = false
   }
 
-   formatDate(date: string | Date): string {
-    const d = new Date(date);
-    return `${d.getDate()} ${d.toLocaleString('default', {
-      month: 'short',
-    })} ${d.getFullYear()}`;
-  }
 
   onClickUseWebsite(){
     this.isComingSoon = true;
@@ -387,5 +389,31 @@ fetchProduct(){
   ).subscribe();
 }
 
+
+onClickDeleteItem($event: any) {
+  console.log($event);
+  const storedOrders = localStorage.getItem('New Order');
+  if (storedOrders) {
+    const orders = JSON.parse(storedOrders);
+    const index = orders.findIndex((order: { orderId: any }) => order.orderId === $event.orderId);
+    if (index !== -1) {
+      orders.splice(index, 1);
+      localStorage.setItem('New Order', JSON.stringify(orders));
+      this.filteredProducts = orders.filter((order: { isInProgress: boolean }) => order.isInProgress === true);
+      this.orderstabs[0].count = this.filteredProducts.length; 
+      this.messageService.add({
+        severity: 'success', 
+        summary: 'Success', 
+        detail: 'Inprogress Order deleted successfully!',
+        life: 3000
+      });
+    }
+  }
+}
+
+ngOnDestroy(): void {
+localStorage.removeItem('Review Order')
+  
+}
 
 }

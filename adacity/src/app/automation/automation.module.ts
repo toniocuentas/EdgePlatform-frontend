@@ -5,13 +5,15 @@ import { SharedComponentsModule } from '../components/shared-components.module';
 import { PrimengModule } from '../components/primeng.module';
 import { AutomationRoutingModule } from './automation-routing.module';
 import { AddNewRuleComponent } from './add-new-rule/add-new-rule.component';
+import { UpdateFrequencyComponent } from './update-frequency/update-frequency.component';
 
 
 
 @NgModule({
   declarations: [
     HomeComponent,
-    AddNewRuleComponent
+    AddNewRuleComponent,
+    UpdateFrequencyComponent
   ],
   imports: [
     CommonModule,

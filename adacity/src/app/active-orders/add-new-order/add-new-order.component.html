@@ -12,7 +12,8 @@
                 <div style="width: 95%;">
                     <form [formGroup]="addNewForm">
                     <div class="d-flex w-100 justify-content-start">
-                        <h5 class="fw-bold">Add New Order</h5>
+                        <h5 class="fw-bold" *ngIf="!editOrder">Add New Order</h5>
+                        <h5 class="fw-bold" *ngIf="editOrder">Edit Order</h5>
                     </div>
                     
                     <div class="row">
@@ -57,6 +58,7 @@
                             <div class="flex flex-column gap-2">
                                 <label>Platforms</label>
                                 <p-multiSelect 
+                                #multiSelect
                                 formControlName="platforms"
                                 [ngClass]="{'ng-dirty ng-invalid': addNewForm.get('platforms')?.invalid && addNewForm.get('platforms')?.touched}"
                                  [filter]="true" [options]="platforms" optionLabel="name"
@@ -137,21 +139,23 @@
                                                             placeholder="Ad Name"
                                                             [isValid]="addNewForm.controls['adName'].valid"
                                                             clientError="Ad Name is required *" 
-                                                            [parentForm]="addNewForm">
+                                                            [parentForm]="addNewForm"
+                                                            [isReadOnly]="true"
+                                                            >
                                                         </app-input>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="flex flex-column gap-2">
                                                         <app-input 
-                                                        label="Price"
+                                                        label="Ad Cost"
                                                         type="text"
                                                         formControlName="price"
-                                                        placeholder="Price"
+                                                        placeholder="Ad Cost"
                                                         id="Price"
                                                         mode="decimal" 
                                                         [isValid]="addNewForm.controls['price'].valid"
-                                                        clientError="Price required *" 
+                                                        clientError="Ad cost required *" 
                                                         [parentForm]="addNewForm">
                                                     </app-input>
                                                       
@@ -171,10 +175,10 @@
                                                                  
                                                         <app-date-picker
                             formControlName="dateRange"
-                            placeholder="Date"
+                            placeholder="Run Date Range"
                             label="Date"
                             [isValid]="addNewForm.controls['dateRange'].valid"
-                            clientError="Date required *" 
+                            clientError="Run date range required *" 
                             [parentForm]="addNewForm"
                             pickerType="rangePicker"
                           >
@@ -258,7 +262,11 @@
                         {{this.selectdAddItemData?.description}}
                     </span>
                 </div>
-                <img src="assets/order-main.png" alt="img" class="w-100">
+                <div class="video-section" *ngIf="isLoadingVideo">
+                    <p-progressSpinner ariaLabel="loading" animationDuration="15s"  />
+               
+                </div>
+                <img *ngIf="!isLoadingVideo" src="assets/{{this.selectdAddItemData?.video}}" alt="img" class="w-100">
                 <div class="pale-yellow p-1 my-3 w-100 d-flex align-items-center justify-content-evenly">
                     <span>Approximate Total Clicks: {{this.selectdAddItemData?.click}}</span>
                     <span>|</span>
@@ -492,14 +500,14 @@
                                             <div class="col-md-6 pb-3">
                                                 <div class="w-100 flex flex-column">
                                                     <app-input 
-                                                    label="Price"
+                                                    label="Ad Cost"
                                                     type="text"
                                                     formControlName="price"
-                                                    placeholder="Price"
+                                                    placeholder="Ad Cost"
                                                     id="Price"
                                                     mode="decimal" 
                                                     [isValid]="listingForm.controls['price'].valid"
-                                                    clientError="Price required *" 
+                                                    clientError="Ad cost required *" 
                                                     [parentForm]="listingForm"
                                                     class="input-number">
                                                 </app-input>

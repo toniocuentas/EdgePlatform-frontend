@@ -13,6 +13,7 @@ import { EMPTY, catchError, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
 import { ActiveOrderService } from '@services/active-order.service';
 import { OnboardingService } from '@services/onboarding.service';
+import { LoaderService } from '@services/loader.service';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -64,7 +65,8 @@ export class HomeComponent implements OnInit {
     private http: ActiveOrderService,
     private driver: DriverService,
     private cdr: ChangeDetectorRef,
-    private onboardingService: OnboardingService
+    private onboardingService: OnboardingService,
+    private loader:LoaderService
   ) {}
   ngOnInit() {
     this.fetchCategory();
@@ -387,5 +389,17 @@ export class HomeComponent implements OnInit {
         })
       )
       .subscribe();
+  }
+
+
+  syncData() {
+    this.loader.start();
+    this.products = []
+    setTimeout(() => {
+      this.loader.stop();
+      this.products = JSON.parse(
+        localStorage.getItem('RealEstateListingFormData') ?? '[]'
+      );
+    }, 3000);
   }
 }

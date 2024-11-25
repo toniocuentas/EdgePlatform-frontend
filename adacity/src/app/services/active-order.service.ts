@@ -56,6 +56,7 @@ export class ActiveOrderService {
       views: 1500,
       impressions: 3000,
       videoId:1,
+      video:'order-main.png'
     },
     {
       id: 2,
@@ -75,6 +76,7 @@ export class ActiveOrderService {
       views: 2500,
       impressions: 5000,
       videoId:2,
+      video:'order-main.png'
     },
     {
       id: 3,
@@ -94,6 +96,7 @@ export class ActiveOrderService {
       views: 2200,
       impressions: 4500,
       videoId:3,
+      video:'no-found-video.png'
     },
   ];
 

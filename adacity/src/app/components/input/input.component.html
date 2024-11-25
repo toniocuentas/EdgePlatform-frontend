@@ -10,6 +10,7 @@
       class="flex-auto"
       id="{{id}}"
       autocomplete="off"
+      [readonly]="isReadOnly"
       class="form-control input"
     /> 
     <p-inputNumber *ngIf="mode !=''"
@@ -20,7 +21,7 @@
       autocomplete="off"
       class=" full-width-input-number" 
       [minFractionDigits]="2"  [maxFractionDigits]="5" 
-    mode="decimal" 
+      mode="decimal" 
    /> 
 
     <div *ngIf="isInvalid" class="text-danger">
