@@ -39,11 +39,11 @@ export class HomeComponent implements OnInit ,OnDestroy {
     { count: 4, status: 'Completed' }
   ];
   
-  guideKeys:any =[{icon:'pi pi-eye', label:'View'},
+  guideKeys:any =[{icon:'pi pi-eye', label:'View Order'},
   {icon:'pi pi-window-maximize', label:'Extend Order'},
   {icon:'pi pi-sync', label:'Rerun Order'}];
   tableColumns = [
-   { field: 'platforms', header: 'Platforms' },
+   { field: 'platforms', header: 'Platform(s)' },
     { field: 'address', header: 'Address' },
     // { field: 'date', header: 'Date' },
     { field: 'status', header: 'Status' },
@@ -404,7 +404,7 @@ onClickDeleteItem($event: any) {
       this.messageService.add({
         severity: 'success', 
         summary: 'Success', 
-        detail: 'Inprogress Order deleted successfully!',
+        detail: 'In-Progress Order deleted successfully!',
         life: 3000
       });
     }

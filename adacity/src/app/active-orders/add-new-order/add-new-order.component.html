@@ -55,6 +55,8 @@
                     [options]="catalogProduct"
                     placeholder="Select Item"
                     optionLabel="address"
+                    [filter]="true" 
+                    [filterBy]="'label'"
                     [ngClass]="{
                       'ng-dirty is-invalid':
                         addNewForm.get('itemCatalog')?.invalid &&
@@ -81,7 +83,7 @@
               </div>
               <div class="col-12">
                 <div class="flex flex-column gap-2">
-                  <label>Platforms</label>
+                  <label>Platform(s)</label>
                   <p-multiSelect
                     #multiSelect
                     formControlName="platforms"
