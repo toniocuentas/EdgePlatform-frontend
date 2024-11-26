@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MenuItem } from 'primeng/api';
+import { MenuItem, MessageService } from 'primeng/api';
 import { RealEstateListing } from '@models/catalog';
 import { EMPTY, catchError, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
@@ -66,7 +66,8 @@ export class HomeComponent implements OnInit {
     private driver: DriverService,
     private cdr: ChangeDetectorRef,
     private onboardingService: OnboardingService,
-    private loader:LoaderService
+    private loader: LoaderService,
+    private toastmessage: MessageService
   ) {}
   ngOnInit() {
     this.fetchCategory();
@@ -391,15 +392,18 @@ export class HomeComponent implements OnInit {
       .subscribe();
   }
 
-
   syncData() {
     this.loader.start();
-    this.products = []
+    this.products = [];
     setTimeout(() => {
       this.loader.stop();
       this.products = JSON.parse(
         localStorage.getItem('RealEstateListingFormData') ?? '[]'
       );
+      this.toastmessage.add({
+        severity: 'success',
+        summary: 'Data fetched successfully!',
+      });
     }, 3000);
   }
 }
