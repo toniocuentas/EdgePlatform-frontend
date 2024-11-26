@@ -1,8 +1,123 @@
-<div class="container-fluid d-flex ps-0">
+<!-- <div class="container-fluid d-flex ps-0">
     <div class="container-fluid content-bag">
         <div class="container">
             <app-coming-soon (backButtonClick)="backFromComingSoon()"></app-coming-soon>
         </div>
         <app-footer [guideKeys]="guideKeys"></app-footer>
     </div>
+</div> -->
+<div class="container-fluid main-container d-flex ps-0">
+    <!-- <app-sidebar></app-sidebar> -->
+    <div class="container-fluid content-bag">
+        <div class="row">
+            <div class="col-12 lg:col-6 xl:col-3">
+                <p-card>
+                    <div class="flex justify-content-between mb-3">
+                        <div class="flex gap-2">
+                            <img src="icons/megaphone.png" alt="megaphone" loading="lazy">
+                            <div class="text-400 font-medium">Total Ads Cart</div>
+                        </div>
+                        <div class="flex align-items-center">
+                            <i class="pi pi-ellipsis-h"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 align-items-center">
+                        <h2 class="text-700 mb-0"> 50 </h2>
+                        <div role="alert" class="p-message p-message-success">
+                            28.4% <i class="pi pi-arrow-up-right"></i>
+                        </div>
+                    </div>
+                </p-card>
+                 
+            </div>
+            <div class="col-12 lg:col-6 xl:col-3">
+                <p-card>
+                    <div class="flex justify-content-between mb-3">
+                        <div class="flex gap-2">
+                            <img src="icons/Vector.svg" alt="Vector" loading="lazy">
+                            <div class="text-400 font-medium">Total Views</div>
+                        </div>
+                        <div class="flex align-items-center">
+                            <i class="pi pi-ellipsis-h"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 align-items-center">
+                        <h2 class="text-700 mb-0"> 5k </h2>
+                        <div role="alert" class="p-message p-message-error">
+                            12.6% <i class="pi pi-arrow-down-right"></i>
+                        </div>
+                    </div>
+                </p-card>
+            </div>
+            <div class="col-12 lg:col-6 xl:col-3">
+                <p-card>
+                    <div class="flex justify-content-between mb-3">
+                        <div class="flex gap-2">
+                            <img src="icons/click-gesture-svgrepo-com.png" alt="click-gesture-svgrepo-com" loading="lazy">
+                            <div class="text-400 font-medium">Total Clicks</div>
+                        </div>
+                        <div class="flex align-items-center">
+                            <i class="pi pi-ellipsis-h"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 align-items-center">
+                        <h2 class="text-700 mb-0"> 500 </h2>
+                        <div role="alert" class="p-message p-message-success">
+                            3.1% <i class="pi pi-arrow-up-right"></i>
+                        </div>
+                    </div>
+                </p-card>
+            </div>
+            <div class="col-12 lg:col-6 xl:col-3">
+                <p-card>
+                    <div class="flex justify-content-between mb-3">
+                        <div class="flex gap-2">
+                            <img src="icons/impression-rate.png" alt="impression-rate" loading="lazy">
+                            <div class="text-400 font-medium">Total Impressions</div>
+                        </div>
+                        <div class="flex align-items-center">
+                            <i class="pi pi-ellipsis-h"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 align-items-center">
+                        <h2 class="text-700 mb-0"> 2k </h2>
+                        <div role="alert" class="p-message p-message-success">
+                            11.3% <i class="pi pi-arrow-up-right"></i>
+                        </div>
+                    </div>
+                </p-card>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-12 lg:col-6">
+                <p-card>
+                    <p-tabView [(activeIndex)]="activeIndex">
+                        <p-tabPanel [disabled]="true" header="Activity" />
+                        <p-tabPanel header="Ads">
+                            <ng-template pTemplate="content">
+                                 <p-chart type="bar" [data]="barChartData" [options]="barChartOptions" style="height: 500px;"></p-chart> 
+                        </ng-template>
+                        </p-tabPanel>
+                        <p-tabPanel header="Views">
+                            <ng-template pTemplate="content"> Lazy Load </ng-template>
+                        </p-tabPanel>
+                        <p-tabPanel header="Clicks">
+                            <ng-template pTemplate="content"> Complex Content </ng-template>
+                        </p-tabPanel>
+                        <p-tabPanel header="Impressions">
+                            <ng-template pTemplate="content">Content to </ng-template>
+                        </p-tabPanel>
+                        <p-splitButton 
+                            label="Month"/>
+                    </p-tabView>         
+                </p-card>
+            </div>
+            <div class="col-12 lg:col-6">
+                <p-card>
+                    
+                </p-card>
+            </div>
+        </div>
+    </div>
 </div>
+ 

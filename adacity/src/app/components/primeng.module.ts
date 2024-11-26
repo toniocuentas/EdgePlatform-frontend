@@ -16,7 +16,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { DialogModule } from 'primeng/dialog';
 import { DropdownModule } from 'primeng/dropdown';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-// import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'primeng/chart';
 import { ToastModule } from 'primeng/toast';
 import { CardModule } from 'primeng/card';
 import { InputTextareaModule } from 'primeng/inputtextarea';
@@ -69,7 +69,7 @@ const modules = [
   DialogModule,
   DropdownModule,
   ConfirmDialogModule,
-  // ChartModule,
+  ChartModule,
   CardModule,
   InputTextareaModule,
   ProgressBarModule,

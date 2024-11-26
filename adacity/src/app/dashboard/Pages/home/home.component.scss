@@ -1,0 +1,28 @@
+::ng-deep .p-card .p-card-content {
+    padding: 0%;
+} 
+::ng-deep .p-message.p-message-success, .p-message.p-message-error{
+    border-left: 0px;
+    margin: 0px;
+    padding: 2px 4px;
+}
+::ng-deep .p-tabview .p-tabview-nav{
+    padding: 0px;
+}
+
+::ng-deep .p-tabview-nav li:first-child {
+    &  a{
+        color: var(--Orange, #E04E08);
+    }
+    
+    opacity: 1;
+}
+::ng-deep .p-tabview-nav li a
+{
+    color: var(--Text-Light, #99A1B7);
+}
+::ng-deep .p-tabview-nav li.p-highlight a
+{
+    color: var(--Black, #000);
+    border-color: var(--Orange, #E04E08);
+}
