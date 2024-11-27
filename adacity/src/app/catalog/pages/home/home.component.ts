@@ -43,6 +43,7 @@ export class HomeComponent implements OnInit {
   guideKeys: any = [
     { icon: 'pi pi-pencil', label: 'Edit Item' },
     { icon: 'pi pi-plus', label: 'Create Order' },
+    { icon: 'pi pi-ellipsis-v', label: 'View more option' },
   ];
   tableColumns = [
     { field: 'agentId', header: 'Agent Name' },

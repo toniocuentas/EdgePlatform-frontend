@@ -1,39 +1,53 @@
 <div class="container-fluid d-flex ps-0">
-    <div class="container-fluid  content-bag">
-        <div class="table-container-card w-100 mt-2" *ngIf="!isComingSoon">
-            <div class="col-lg-12 col-md-12 col-12 p-0 d-flex">
-                    <div class="side-tabs">
-                      <div *ngFor="let order of orderstabs; let i = index" 
-                           [ngClass]="{ 
-                             'active': i === activeIndex, 
-                             'first-active': i === activeIndex && i === 0 
-                           }" 
-                           class="tabs" 
-                           (click)="setActiveTab(i)">
-                        <h1>{{ order.count }}</h1>
-                        <p>{{ order.status }}</p>
-                      </div>
-                    </div>
-                    <div class="table-data">
-                    <div class="w-100 d-flex justify-content-between search-section">
-                      <div>
-                        <p-inputGroup>
-                          <input 
-                          type="text" 
-                          pInputText 
-                          placeholder="Keyword" 
-                          [(ngModel)]="searchKeyword" 
-                          (input)="searchTable()"
-                        />
-                          <button type="button" class="search-button" pButton icon="pi pi-search"></button>
-                        </p-inputGroup>
-                      </div>
-                      <div class="d-flex">
-                        <p-button icon="pi pi-filter" label="Filter" severity="secondary" />
-                        <p-button label="Add New" (onClick)="showStartNewOrderMenuDialog()" />
-                      </div>
-                    </div>
-                    <!-- <div class="mt-2" *ngIf="activeIndex == 0">
+  <div class="container-fluid content-bag">
+    <div class="table-container-card w-100 mt-2" *ngIf="!isComingSoon">
+      <div class="col-lg-12 col-md-12 col-12 p-0 d-flex">
+        <div class="side-tabs">
+          <div
+            *ngFor="let order of orderstabs; let i = index"
+            [ngClass]="{
+              active: i === activeIndex,
+              'first-active': i === activeIndex && i === 0
+            }"
+            class="tabs"
+            (click)="setActiveTab(i)"
+          >
+            <h1>{{ order.count }}</h1>
+            <p>{{ order.status }}</p>
+          </div>
+        </div>
+        <div class="table-data">
+          <div class="w-100 d-flex justify-content-between search-section">
+            <div>
+              <p-inputGroup>
+                <input
+                  type="text"
+                  pInputText
+                  placeholder="Keyword"
+                  [(ngModel)]="searchKeyword"
+                  (input)="searchTable()"
+                />
+                <button
+                  type="button"
+                  class="search-button"
+                  pButton
+                  icon="pi pi-search"
+                ></button>
+              </p-inputGroup>
+            </div>
+            <div class="d-flex">
+              <p-button
+                icon="pi pi-filter"
+                label="Filter"
+                severity="secondary"
+              />
+              <p-button
+                label="Add New"
+                (onClick)="showStartNewOrderMenuDialog()"
+              />
+            </div>
+          </div>
+          <!-- <div class="mt-2" *ngIf="activeIndex == 0">
                       <app-orders-table 
                         [data]="filteredProducts" 
                         [showSelectAll]="false" 
@@ -50,194 +64,240 @@
                         (clickSyncIcon)="onClickSync()">
                       </app-orders-table>
                     </div> -->
-                    
-                    <div class="mt-2" *ngIf="activeIndex == 0">
-                      <app-orders-table 
-                        [data]="filteredProducts" 
-                        [showSelectAll]="false" 
-                        [columns]="tableColumns" 
-                        [showActions]="true"
-                        [showEyeIcon]="true"
-                        [showMaximizeIcon]="true" 
-                        [showMenuIcon]="true" 
-                        [showSyncIcon]="true" 
-                        [rows]="10"
-                        (clickRow)="onSelectRow($event)" 
-                        (clickViewIcon)="onClickViewIcon($event)" 
-                        (clickInProgressItem)="onClickDeleteItem($event)"
-                        (clickSyncIcon)="onClickSync()">
-                      </app-orders-table>
-                    </div> 
-                    <div class="mt-2" *ngIf="activeIndex == 1">
-                      <app-orders-table 
-                        [data]="filteredProducts" 
-                        [showSelectAll]="false" 
-                        [columns]="tableColumns" 
-                        [showActions]="true"
-                        [showEyeIcon]="true"
-                        [showMaximizeIcon]="true" 
-                        [showMenuIcon]="true" 
-                        [showSyncIcon]="true" 
-                        [rows]="10"
-                        (clickRow)="onSelectRow($event)" 
-                        (clickViewIcon)="onClickViewIcon($event)" 
-                        (clickSyncIcon)="onClickSync()">
-                      </app-orders-table>
-                    </div> 
-                    <div class="mt-2" *ngIf="activeIndex == 2">
-                      <app-orders-table 
-                        [data]="filteredProducts" 
-                        [showSelectAll]="false" 
-                        [columns]="tableColumns" 
-                        [showActions]="true"
-                        [showEyeIcon]="true"
-                        [showMaximizeIcon]="true" 
-                        [showMenuIcon]="true" 
-                        [showSyncIcon]="true" 
-                        [rows]="10"
-                        (clickRow)="onSelectRow($event)" 
-                        (clickViewIcon)="onClickViewIcon($event)" 
-                        (clickSyncIcon)="onClickSync()">
-                      </app-orders-table>
-                    </div> 
-                  <!-- </div> -->
-                <!-- </div> -->
-              </div>
-            </div>
-              
-             
+
+          <div class="mt-2" *ngIf="activeIndex == 0">
+            <app-orders-table
+              [data]="filteredProducts"
+              [showSelectAll]="false"
+              [columns]="tableColumns"
+              [showActions]="true"
+              [showEyeIcon]="true"
+              [showMaximizeIcon]="true"
+              [showMenuIcon]="true"
+              [showSyncIcon]="true"
+              [rows]="10"
+              (clickRow)="onSelectRow($event)"
+              (clickViewIcon)="onClickViewIcon($event)"
+              (clickArchiveItem)="onClickArchiveItem($event)"
+              (clickSyncIcon)="onClickSync()"
+            >
+            </app-orders-table>
+          </div>
+          <div class="mt-2" *ngIf="activeIndex == 1">
+            <app-orders-table
+              [data]="filteredProducts"
+              [showSelectAll]="false"
+              [columns]="tableColumns"
+              [showActions]="true"
+              [showEyeIcon]="true"
+              [showMaximizeIcon]="true"
+              [showMenuIcon]="true"
+              [showSyncIcon]="true"
+              [rows]="10"
+              (clickRow)="onSelectRow($event)"
+              (clickViewIcon)="onClickViewIcon($event)"
+              (clickSyncIcon)="onClickSync()"
+            >
+            </app-orders-table>
+          </div>
+          <div class="mt-2" *ngIf="activeIndex == 2">
+            <app-orders-table
+              [data]="filteredProducts"
+              [showSelectAll]="false"
+              [columns]="tableColumns"
+              [showActions]="true"
+              [showEyeIcon]="true"
+              [showMaximizeIcon]="true"
+              [showMenuIcon]="true"
+              [showSyncIcon]="true"
+              [rows]="10"
+              (clickRow)="onSelectRow($event)"
+              (clickViewIcon)="onClickViewIcon($event)"
+              (clickSyncIcon)="onClickSync()"
+            >
+            </app-orders-table>
+          </div>
+          <!-- </div> -->
+          <!-- </div> -->
         </div>
-        <div class="container" *ngIf="isComingSoon">
-            <app-coming-soon (backButtonClick)="backFromComingSoon()"></app-coming-soon>
-        </div>
-        <app-footer [guideKeys]="guideKeys"></app-footer>
+      </div>
+    </div>
+    <div class="container" *ngIf="isComingSoon">
+      <app-coming-soon
+        (backButtonClick)="backFromComingSoon()"
+      ></app-coming-soon>
+    </div>
+    <app-footer [guideKeys]="guideKeys"></app-footer>
 
-        
-
-
-        <p-dialog    [draggable]="false" header="{{this.extendOrder?.address}}" [modal]="true" [(visible)]="isDetailsVisible"
-            [style]="{ width: '80%', 'margin-left':'19rem' ,}">
-            <div class="container">
-                <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)"></p-tabMenu>
-              
-              </div>
-              <ng-container *ngIf="extendOrder !== ''">
-                <div class="row mt-2 mb-2" *ngFor="let item of extendOrder.platform[0]?.addList">
-                  <div class="col-md-3">
-                    <label for="">{{ item.label }}</label>
-                  </div>
-                  <div class="col-md-3">
-                    <div class="flex flex-column gap-2">
-                      <label for="">Date Range</label>
-                      <p-calendar 
-                        [iconDisplay]="'input'"  
-                        [showIcon]="true" 
-                        selectionMode="range" 
-                        [(ngModel)]="item.dateRange" 
-                        [dateFormat]="'yy/mm/dd'">
-                      </p-calendar>
-                    </div>
-                  </div>
-                  <div class="col-md-2">
-                    <div class="flex flex-column gap-2">
-                      <label for="">Ad Cost</label>
-                      <input 
-                        inputId="integeronly" 
-                        pInputText 
-                        optionLabel="name" 
-                        placeholder="Ad Budget" 
-                        [(ngModel)]="item.price" />
-                    </div>
-                  </div>
-                  <div class="col-md-4">
-                    <label for=""></label>
-                    <div class="d-flex justify-content-evenly pale-green px-2 py-1 mt-2 align-items-center clicks-tabs">
-                      <small>Approximated Clicks: {{ item.approximatedTotalClicks }}</small>
-                      <small>|</small>
-                      <small>Views: {{ item.approximatedTotalImpressions }}</small>
-                      <small>|</small>
-                      <small>Impressions: {{ item.approximatedTotalViews }}</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-12">
-                  <hr class="hr">
-                </div>
-              </ng-container>
-              
-              
-            <div class="flex justify-content-end gap-2">
-                <p-button label="Close" class="bg-transparent" [outlined]="true" (onClick)="isDetailsVisible = false" />
-                <p-button  (click)="onClickSync()" label="Review" />
+    <p-dialog
+      [draggable]="false"
+      header="{{ this.extendOrder?.address }}"
+      [modal]="true"
+      [(visible)]="isDetailsVisible"
+      [style]="{ width: '80%', 'margin-left':'19rem' ,}"
+    >
+      <div class="container">
+        <p-tabMenu
+          [model]="items"
+          [activeItem]="activeItem"
+          (activeItemChange)="onActiveItemChange($event)"
+        ></p-tabMenu>
+      </div>
+      <ng-container *ngIf="extendOrder !== ''">
+        <div
+          class="row mt-2 mb-2"
+          *ngFor="let item of extendOrder.platform[0]?.addList"
+        >
+          <div class="col-md-3">
+            <label for="">{{ item.label }}</label>
+          </div>
+          <div class="col-md-3">
+            <div class="flex flex-column gap-2">
+              <label for="">Date Range</label>
+              <p-calendar
+                [iconDisplay]="'input'"
+                [showIcon]="true"
+                selectionMode="range"
+                [(ngModel)]="item.dateRange"
+                [dateFormat]="'yy/mm/dd'"
+              >
+              </p-calendar>
             </div>
-        </p-dialog>
+          </div>
+          <div class="col-md-2">
+            <div class="flex flex-column gap-2">
+              <label for="">Ad Cost</label>
+              <input
+                inputId="integeronly"
+                pInputText
+                optionLabel="name"
+                placeholder="Ad Budget"
+                [(ngModel)]="item.price"
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label for=""></label>
+            <div
+              class="d-flex justify-content-evenly pale-green px-2 py-1 mt-2 align-items-center clicks-tabs"
+            >
+              <small
+                >Approximated Clicks: {{ item.approximatedTotalClicks }}</small
+              >
+              <small>|</small>
+              <small>Views: {{ item.approximatedTotalImpressions }}</small>
+              <small>|</small>
+              <small>Impressions: {{ item.approximatedTotalViews }}</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <hr class="hr" />
+        </div>
+      </ng-container>
 
+      <div class="flex justify-content-end gap-2">
+        <p-button
+          label="Close"
+          class="bg-transparent"
+          [outlined]="true"
+          (onClick)="isDetailsVisible = false"
+        />
+        <p-button (click)="onClickSync()" label="Review" />
+      </div>
+    </p-dialog>
 
-
-        <p-dialog [draggable]="false" header="" [modal]="true" [(visible)]="isStartNewOrderMenu" [style]="{ width: '50%', 'margin-left':'19rem' }">
-            <div class="row">
-                <div class="col-4">
-                    <div class="card card-warning px-2 pb-4 pt-0" (click)="showAddListingDialog()">
-                        <h6 class="fw-bold text-center">Personalized Order</h6>
-                        <p class="text-center pt-3">
-                            Optimize each detail for each platform and ad
-                        </p>
-                    </div>
-                </div>
-                <div class="col-4">
-                    <div class="card card-success px-2 pb-4 pt-0">
-                        <div class="d-flex w-100 justify-content-end mb-2">
-                            <span class="badge text-bg-danger ms-1">Coming Soon</span>
-                        </div>
-                        <h6 class="fw-bold text-center">Use your website</h6>
-                        <p class="text-center pt-3">
-                            Import information from website
-                            and create a video
-                        </p>
-                    </div>
-                </div>
-                <div class="col-4">
-                    <div class="card card-purple px-2 pb-4 pt-0">
-                      <div class="d-flex w-100 justify-content-end mb-2">
-                        <span class="badge text-bg-danger ms-1">Coming Soon</span>
-                    </div>
-<!-- 
+    <p-dialog
+      [draggable]="false"
+      header=""
+      [modal]="true"
+      [(visible)]="isStartNewOrderMenu"
+      [style]="{ width: '50%', 'margin-left': '19rem' }"
+    >
+      <div class="row">
+        <div class="col-4">
+          <div
+            class="card card-warning px-2 pb-4 pt-0"
+            (click)="showAddListingDialog()"
+          >
+            <h6 class="fw-bold text-center">Personalized Order</h6>
+            <p class="text-center pt-3">
+              Optimize each detail for each platform and ad
+            </p>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card card-success px-2 pb-4 pt-0">
+            <div class="d-flex w-100 justify-content-end mb-2">
+              <span class="badge text-bg-danger ms-1">Coming Soon</span>
+            </div>
+            <h6 class="fw-bold text-center">Use your website</h6>
+            <p class="text-center pt-3">
+              Import information from website and create a video
+            </p>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card card-purple px-2 pb-4 pt-0">
+            <div class="d-flex w-100 justify-content-end mb-2">
+              <span class="badge text-bg-danger ms-1">Coming Soon</span>
+            </div>
+            <!-- 
                       (click)="showAddEasyOrderDialog()" -->
-                        <h6 class="fw-bold text-center">Easy Order</h6>
-                        <p class="text-center pt-3">
-                            Curated templates for simplicity and high performance
-                        </p>
-                    </div>
-                </div>
-                <div class="col-12 d-flex justify-content-end">
-                    <p-checkbox 
-                    value="skip" 
-                    inputId="ny" 
-                    [(ngModel)]="isSkipped" 
-                    (onChange)="handleSkipChange($event)"
-                ></p-checkbox>&nbsp;
-                <label for="ny" class="check-label">Remember my choice and skip this step next time</label>
-                </div>
-            </div>
-        </p-dialog>
+            <h6 class="fw-bold text-center">Easy Order</h6>
+            <p class="text-center pt-3">
+              Curated templates for simplicity and high performance
+            </p>
+          </div>
+        </div>
+        <div class="col-12 d-flex justify-content-end">
+          <p-checkbox
+            value="skip"
+            inputId="ny"
+            [(ngModel)]="isSkipped"
+            (onChange)="handleSkipChange($event)"
+          ></p-checkbox
+          >&nbsp;
+          <label for="ny" class="check-label"
+            >Remember my choice and skip this step next time</label
+          >
+        </div>
+      </div>
+    </p-dialog>
 
-        <p-dialog [draggable]="false" header="Add Easy Order" [modal]="true" [(visible)]="isAddEasyOrderVisible"
-            [style]="{ width: '60%', 'margin-left':'19rem' }">
-
-            <div class="flex justify-content-end gap-2">
-                <span class="text-dark text-underline mb-2" (click)="gotoAddMoreListing()">Add More</span>
-            </div>
-            <div class="container">
-                <app-orders-table [columns]="easyOrderColumns" [data]="easyOrderList" [paginator]="false"></app-orders-table>
-            </div>
-            <div class="container easy-order-modal mt-4">
-                <h5 class="fw-bold mb-4">Choose Template</h5>
-                <p-dropdown [options]="orderTemplates" optionLabel="name" placeholder="Select an Order Template" />
-            </div>
-            <div class="container easy-order-modal my-4">
-                <h5 class="fw-bold">Platform(s)</h5>
-                <div class="d-flex flex-column w-100">
-                    <!-- <div class="d-flex align-items-center py-2">
+    <p-dialog
+      [draggable]="false"
+      header="Add Easy Order"
+      [modal]="true"
+      [(visible)]="isAddEasyOrderVisible"
+      [style]="{ width: '60%', 'margin-left': '19rem' }"
+    >
+      <div class="flex justify-content-end gap-2">
+        <span
+          class="text-dark text-underline mb-2"
+          (click)="gotoAddMoreListing()"
+          >Add More</span
+        >
+      </div>
+      <div class="container">
+        <app-orders-table
+          [columns]="easyOrderColumns"
+          [data]="easyOrderList"
+          [paginator]="false"
+        ></app-orders-table>
+      </div>
+      <div class="container easy-order-modal mt-4">
+        <h5 class="fw-bold mb-4">Choose Template</h5>
+        <p-dropdown
+          [options]="orderTemplates"
+          optionLabel="name"
+          placeholder="Select an Order Template"
+        />
+      </div>
+      <div class="container easy-order-modal my-4">
+        <h5 class="fw-bold">Platform(s)</h5>
+        <div class="d-flex flex-column w-100">
+          <!-- <div class="d-flex align-items-center py-2">
                         <img class="icons-small" src="icons/facebook.png" alt="facebook">
                         <span class="ms-2">
                             Vertical Social | Mobile First | Blast
@@ -247,39 +307,48 @@
                         <img class="icons-small" src="icons/instagram.png" alt="facebook">
                         <span class="ms-2">Vertical Blast | Social Mobile</span>
                     </div> -->
-                    <div class="d-flex align-items-center py-2">
-                        <img class="icons-small" src="icons/youtube.png" alt="facebook">
-                        <span class="ms-2">Listing Video Ad</span>
-                    </div>
-                </div>
+          <div class="d-flex align-items-center py-2">
+            <img class="icons-small" src="icons/youtube.png" alt="facebook" />
+            <span class="ms-2">Listing Video Ad</span>
+          </div>
+        </div>
+      </div>
+      <div class="container my-4">
+        <h5 class="fw-bold">Minimum Total Ad Budget: $200</h5>
+        <div
+          class="pale-yellow p-1 my-3 w-100 d-flex align-items-center justify-content-evenly"
+        >
+          <span>Approximate Total Clicks: 200</span>
+          <span>|</span>
+          <span>Total Views: 20</span>
+          <span>|</span>
+          <span>Total Impressions: 1,000</span>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <div class="flex flex-column gap-2">
+              <label for="username">Total ad Budget</label>
+              <input
+                pInputText
+                id="username"
+                value="$250"
+                aria-describedby="username-help"
+              />
             </div>
-            <div class="container my-4">
-                <h5 class="fw-bold">Minimum Total Ad Budget: $200</h5>
-                <div class="pale-yellow p-1 my-3 w-100 d-flex align-items-center justify-content-evenly">
-                    <span>Approximate Total Clicks: 200</span>
-                    <span>|</span>
-                    <span>Total Views: 20</span>
-                    <span>|</span>
-                    <span>Total Impressions: 1,000</span>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        <div class="flex flex-column gap-2">
-                            <label for="username">Total ad Budget</label>
-                            <input pInputText id="username" value="$250" aria-describedby="username-help" />
-                        </div>
-                    </div>
-                    <div class="col-6"></div>
-                </div>
-            </div>
-            <div class="flex justify-content-end gap-2 mt-3">
-                <p-button label="Close" [outlined]="true" severity="secondary"
-                    (onClick)="isAddEasyOrderVisible = false" />
-                <p-button label="Create" (onClick)="isAddEasyOrderVisible = false" />
-            </div>
-        </p-dialog>
-
-    </div>
-
+          </div>
+          <div class="col-6"></div>
+        </div>
+      </div>
+      <div class="flex justify-content-end gap-2 mt-3">
+        <p-button
+          label="Close"
+          [outlined]="true"
+          severity="secondary"
+          (onClick)="isAddEasyOrderVisible = false"
+        />
+        <p-button label="Create" (onClick)="isAddEasyOrderVisible = false" />
+      </div>
+    </p-dialog>
+  </div>
 </div>
 <p-toast />
