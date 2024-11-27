@@ -1,18 +1,16 @@
-
-
 <div class="container-fluid main-container d-flex ps-0">
     <div class="container-fluid content-bag">
     
-        <div class="container-fluid table-container-card card mb-4 pt-4">
+        <div class="table-container-card card mb-4 pt-4">
             <div class="d-flex w-100 mb-4">
                 <div class="mx-2">
                     <i class="pi pi-chevron-left cursor" (click)="backAddNewOrder()"></i>
                 </div>
                 <div style="width: 95%;">
-                    <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync || type == 1 || type == 2 ? 'justify-content-between' : 'justify-content-start'">
+                    <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync || type ==2 ? 'justify-content-between' : 'justify-content-start'">
                         <h5 class="fw-bold">
-                            {{this.type == null || type == 1 ? 'Review Order':'View Order'}}</h5>
-                        <div class="flex" *ngIf="!!isFromSync || type == 1 || type == 2 ">
+                            {{this.type == null || type == 0 ? 'Review Order':'View Order'}}</h5>
+                        <div class="flex" *ngIf="!!isFromSync || type != 0 && type != 1 && type != null ">
                             <label for="" class="mx-2">Content</label>
                             <p-inputSwitch (onChange)="toggleContent()"/>
                             <label for="" class="mx-2">Stats</label>
@@ -194,7 +192,7 @@
                         </div>
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!isFromSync">
                             <div class="d-flex">
-                                <span class="fw-bold">Total Cost: </span>
+                                <span class="fw-bold">Total Cost &nbsp; : &nbsp; </span>
                                 <span>${{calculateTotalCost()}}</span>
                             </div>
                             <div class="d-flex">
@@ -214,8 +212,8 @@
                         </div>
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!!isFromSync">
                             <div class="d-flex align-items-center">
-                                <h6 class="fw-bold mb-0">Total Cost: </h6>
-                                <span class="ms-2"> ${{calculateTotalCost()}}</span>
+                                <h6 class="fw-bold mb-0">Total Cost &nbsp;: &nbsp; </h6>
+                                <span> ${{calculateTotalCost()}}</span>
                             </div>
                             <div class="d-flex align-items-center">
                                 <p-button label="Cancel" outlined="true" (click)="backAddNewOrder()" />

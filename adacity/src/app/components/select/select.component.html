@@ -10,7 +10,7 @@
    [showClear]="true"
    [editable]="editable"
    [ngClass]="{'ng-dirty ng-invalid': isInvalid}"
-
+   (onChange)="onSelectionChange($event)"
  />
 
     <div *ngIf="isInvalid" class="text-danger">

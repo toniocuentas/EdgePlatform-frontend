@@ -91,3 +91,13 @@
 
 
 
+.container-fluid {
+    height          : 100%;
+    overflow        : hidden;
+}
+
+.content-bag {
+    height    : auto;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}

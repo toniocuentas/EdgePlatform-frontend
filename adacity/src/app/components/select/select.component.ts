@@ -44,6 +44,8 @@ export class SelectComponent implements OnInit  {
   @Input() labelInput:boolean = false;
   @Input() placeholder = ''
   @Input() editable = false;
+  @Output() selectionChange = new EventEmitter<any>();
+
 
 
   @Output() change = new EventEmitter<any>();
@@ -93,5 +95,9 @@ export class SelectComponent implements OnInit  {
 
   get isInvalid() {
     return this.control?.invalid && (this.control.touched || this.control.dirty);
+  }
+
+  onSelectionChange(event:any) {
+    this.selectionChange.emit(event.value);
   }
 }

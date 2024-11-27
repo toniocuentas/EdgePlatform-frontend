@@ -34,27 +34,49 @@ export class OrdersTableComponent {
   @Input() showSyncIcon: boolean = false;
   @Input() expandTable: boolean = false;
   @Input() checkedAll: boolean = false;
+  @Input() showAchiveIcon:boolean = false
+  @Input() showDeleteIcon:boolean = false
   @Output() clickRow: EventEmitter<boolean> = new EventEmitter();
   @Output() clickAddIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickEditIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickViewIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickSyncIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickInProgressItem: EventEmitter<boolean> = new EventEmitter();
-  @Output() clickArchiveItem: EventEmitter<any> = new EventEmitter();
+  @Output() onClickAchiveItem: EventEmitter<any> = new EventEmitter();
+  @Output() onClickDeleteItem: EventEmitter<any> = new EventEmitter();
   selectedItem: any;
   constructor(private _router: Router) {}
   ngOnInit(): void {
+
     this.itemsMenu = [
       {
         items: [
-          {
-            label: 'Archive',
-            icon: 'pi pi-folder-open',
-            command: () => this.archiveItem(),
-          },
+          // Show "Archive" if showArchiveIcon is true
+          ...(this.showAchiveIcon
+            ? [
+                {
+                  label: 'Archive',
+                  icon: 'pi pi-folder-open',
+                  command: () => this.archiveItem(),
+                },
+              ]
+            : []),
+          // Show "Delete" if showDeleteIcon is true
+          ...(this.showDeleteIcon
+            ? [
+                {
+                  label: 'Delete',
+                  icon: 'pi pi-trash',
+                  command: () => this.deleteItem(),
+                },
+              ]
+            : []),
         ],
       },
     ];
+    
+
+
   }
   pageChange(event: any) {}
   reviewOrder(product: any) {
@@ -104,6 +126,11 @@ export class OrdersTableComponent {
   }
 
   archiveItem() {
-    this.clickArchiveItem.emit(this.selectedItem);
+    this.onClickAchiveItem.emit(this.selectedItem);
+  }
+
+
+  deleteItem(){
+    this.onClickDeleteItem.emit(this.selectedItem);
   }
 }

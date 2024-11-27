@@ -34,9 +34,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   ];
   orderstabs: any[] = [
     // { count: 4, status: 'Bulk' },
-    { count: 4, status: 'InProgress' },
+    { count: 4, status: 'In-Progress' },
     { count: 4, status: 'Active' },
     { count: 4, status: 'Completed' },
+    { count: 4, status: 'Archive' },
   ];
 
   guideKeys: any = [
@@ -194,6 +195,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   setActiveTab(index: number): void {
+    if(index  !=  3){
     this.activeIndex = index;
     if (!this.products || !Array.isArray(this.products)) {
       this.filteredProducts = [];
@@ -231,6 +233,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.filterBySearchKeyword();
     this.updateTabCounts();
   }
+}
 
   searchTable(): void {
     if (!this.searchKeyword.trim()) {
@@ -396,6 +399,34 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   onClickArchiveItem($event: any) {
     console.log($event);
+  }
+
+
+  onDeleteItem($event: any) {
+    const storedOrders = localStorage.getItem('New Order');
+    if (storedOrders) {
+      const orders = JSON.parse(storedOrders);
+      const index = orders.findIndex((order: { orderId: any }) => order.orderId === $event.orderId);
+      if (index !== -1) {
+        orders.splice(index, 1);
+        localStorage.setItem('New Order', JSON.stringify(orders));
+        if(this.activeIndex == 0){
+          this.filteredProducts = orders.filter((order: { isInProgress: boolean }) => order.isInProgress === true);
+          this.orderstabs[0].count = this.filteredProducts.length; 
+        }else{
+          this.filteredProducts = orders.filter((order: { isActive: boolean }) => order.isActive === true);
+          this.orderstabs[1].count = this.filteredProducts.length; 
+        }
+     
+      
+        this.messageService.add({
+          severity: 'success', 
+          summary: 'Success', 
+          detail: 'In-Progress Order deleted successfully!',
+          life: 3000
+        });
+      }
+    }
   }
   ngOnDestroy(): void {
     localStorage.removeItem('Review Order');

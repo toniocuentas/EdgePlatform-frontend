@@ -12,8 +12,10 @@
             class="tabs"
             (click)="setActiveTab(i)"
           >
-            <h1>{{ order.count }}</h1>
+         
+            <h1 *ngIf="order.status != 'Archive'">{{ order.count }}</h1>
             <p>{{ order.status }}</p>
+            <span class="badge text-bg-danger ms-1" *ngIf="order.status == 'Archive'">Coming Soon</span>
           </div>
         </div>
         <div class="table-data">
@@ -76,9 +78,10 @@
               [showMenuIcon]="true"
               [showSyncIcon]="true"
               [rows]="10"
+              [showDeleteIcon]="true"
               (clickRow)="onSelectRow($event)"
               (clickViewIcon)="onClickViewIcon($event)"
-              (clickArchiveItem)="onClickArchiveItem($event)"
+              (onClickDeleteItem)="onDeleteItem($event)"
               (clickSyncIcon)="onClickSync()"
             >
             </app-orders-table>
@@ -94,7 +97,10 @@
               [showMenuIcon]="true"
               [showSyncIcon]="true"
               [rows]="10"
+              [showDeleteIcon]="true"
+              [showAchiveIcon]="false"
               (clickRow)="onSelectRow($event)"
+              (onClickDeleteItem)="onDeleteItem($event)"
               (clickViewIcon)="onClickViewIcon($event)"
               (clickSyncIcon)="onClickSync()"
             >
@@ -111,12 +117,15 @@
               [showMenuIcon]="true"
               [showSyncIcon]="true"
               [rows]="10"
+              [showAchiveIcon]="true"
               (clickRow)="onSelectRow($event)"
               (clickViewIcon)="onClickViewIcon($event)"
               (clickSyncIcon)="onClickSync()"
             >
             </app-orders-table>
           </div>
+         
+
           <!-- </div> -->
           <!-- </div> -->
         </div>

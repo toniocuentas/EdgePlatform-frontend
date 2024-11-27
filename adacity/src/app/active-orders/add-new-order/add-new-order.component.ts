@@ -133,10 +133,11 @@ export class AddNewOrderComponent implements OnInit {
           localStorage.getItem('Review Order') || '{}'
         );
         if (reviewOrder) {
+          console.log(reviewOrder)
           const filteredCategories = this.categoriesList.filter(
             (category: { id: any }) => category.id === reviewOrder.categoryId
           );
-
+            this.selectedCategory =  filteredCategories[0]
           this.addNewForm.controls['category'].setValue(filteredCategories[0]);
           const catalogProduct = JSON.parse(
             localStorage.getItem('RealEstateListingFormData') ?? '[]'
@@ -247,8 +248,9 @@ export class AddNewOrderComponent implements OnInit {
     this.isLoadingVideo = true;
     setTimeout(() => {
       this.isLoadingVideo = false;
+      this.selectdAddItemData = selectedValue;
     }, 3000);
-    this.selectdAddItemData = selectedValue;
+   
   }
 
   addMoreAd() {
@@ -462,6 +464,7 @@ export class AddNewOrderComponent implements OnInit {
   }
 
   onCategoryChange($event: any) {
+    console.log($event)
     this.selectedCategory = $event.value;
     this.catalogProduct = JSON.parse(
       localStorage.getItem('RealEstateListingFormData') ?? '[]'
@@ -580,7 +583,7 @@ export class AddNewOrderComponent implements OnInit {
       setTimeout(() => resolve(true), 1000);
     }).then(() => {
       this._router.navigate(['/adacity/active-orders/home'], {
-        queryParams: { type: 1 },
+        queryParams: { type: 0 },
       });
     });
   }
