@@ -137,75 +137,78 @@ export class HomeComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.driver
-      .addStep({
-        element: 'h3',
-        popover: {
-          title: 'Catalog page',
-          description:
-            'This page allows you to add real estate listings, agents, and brokers.',
-        },
-      })
-      .addStep({
-        element: 'p-tabmenu ul',
-        popover: {
-          title: 'Choosing category',
-          description: 'You can choose your category here',
-        },
-      })
-      .addStep({
-        element: 'p-tabmenu ul li a[aria-label="Real Estate Listing"]',
-        popover: {
-          title: 'Real Estate Listing',
-          description: 'Let us add a new "Real Estate Listing"',
-        },
-      })
-      .addStep({
-        element: '#add-new-button',
-        popover: {
-          title: 'Add new catalog',
-          description: 'Click here to add a new catalog',
-          onNextClick: () => {
-            const driverObj = this.driver.getDriverObj()!;
-            driverObj.destroy();
+    setTimeout(() => {
+      this.driver
+        .clearMap()
+        .addStep({
+          element: 'h3',
+          popover: {
+            title: 'Catalog page',
+            description:
+              'This page allows you to add real estate listings, agents, and brokers.',
           },
-          onPopoverRender: () => {
-            const driverObj = this.driver.getDriverObj()!;
-            this.driverCurrentIndex = driverObj.getActiveIndex()! + 1;
+        })
+        .addStep({
+          element: 'p-tabmenu ul',
+          popover: {
+            title: 'Choosing category',
+            description: 'You can choose your category here',
           },
-        },
-      })
-      .addStep({
-        element: '.p-dialog-content .col-md-6',
-        popover: {
-          title: 'Complete info',
-          description: 'Fill out all the required fields here',
-        },
-      })
-      .addStep({
-        element: '#save-btn',
-        popover: {
-          title: 'Save Listing',
-          description:
-            'After filling out all the information, click here to save the listing',
-          onNextClick: () => {
-            const driverObj = this.driver.getDriverObj()!;
-            driverObj.destroy();
+        })
+        .addStep({
+          element: 'p-tabmenu ul li a[aria-label="Real Estate Listing"]',
+          popover: {
+            title: 'Real Estate Listing',
+            description: 'Let us add a new "Real Estate Listing"',
           },
-          onPopoverRender: () => {
-            const driverObj = this.driver.getDriverObj()!;
-            this.driverCurrentIndex = driverObj.getActiveIndex()! + 1;
+        })
+        .addStep({
+          element: '#add-new-button',
+          popover: {
+            title: 'Add new catalog',
+            description: 'Click here to add a new catalog',
+            onNextClick: () => {
+              const driverObj = this.driver.getDriverObj()!;
+              driverObj.destroy();
+            },
+            onPopoverRender: () => {
+              const driverObj = this.driver.getDriverObj()!;
+              this.driverCurrentIndex = driverObj.getActiveIndex()! + 1;
+            },
           },
-        },
-      })
-      .addStep({
-        element: 'table tbody tr',
-        popover: {
-          title: 'Congrats!',
-          description: 'You have succesfully created a listing 🎉',
-        },
-      })
-      .startDriver();
+        })
+        .addStep({
+          element: '.p-dialog-content .col-md-6',
+          popover: {
+            title: 'Complete info',
+            description: 'Fill out all the required fields here',
+          },
+        })
+        .addStep({
+          element: '#save-btn',
+          popover: {
+            title: 'Save Listing',
+            description:
+              'After filling out all the information, click here to save the listing',
+            onNextClick: () => {
+              const driverObj = this.driver.getDriverObj()!;
+              driverObj.destroy();
+            },
+            onPopoverRender: () => {
+              const driverObj = this.driver.getDriverObj()!;
+              this.driverCurrentIndex = driverObj.getActiveIndex()! + 1;
+            },
+          },
+        })
+        .addStep({
+          element: 'table tbody tr',
+          popover: {
+            title: 'Congrats!',
+            description: 'You have succesfully created a listing 🎉',
+          },
+        })
+        .startDriver();
+    }, 1000);
   }
 
   ngOnChanges(): void {}

@@ -16,6 +16,14 @@ export class DriverService {
     return this.driverMap.get(this._router.url)?.driverObj;
   }
 
+  clearMap() {
+    const currentRoute = this._router.url;
+    if (this.driverMap.has(currentRoute)) {
+      this.driverMap.delete(currentRoute);
+    }
+    return this;
+  }
+
   addStep(step: DriveStep) {
     const currentRoute = this._router.url;
     if (this.driverMap.has(currentRoute)) {
