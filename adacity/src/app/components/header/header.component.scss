@@ -7,7 +7,6 @@
             }
         }
     }
- 
     .p-inputtextarea{
         outline: none;
         box-shadow: none !important;
@@ -16,8 +15,20 @@
         outline: none;
         box-shadow: none !important;
     }
- 
- 
+    .profile-overlay {
+      width: 360px;
+      margin-left: 8px;
+      border-radius: 20px;
+      border: 1px solid var(--Stroke-Color, #EFF0F6);
+      box-shadow: 0 14px 20px 0 rgba(0, 0, 0, 0.20);
+    }
+    .profile-overlay.p-overlaypanel::before
+    {
+      left: unset;
+      right: 14px;
+    }
+    .profile-overlay.p-overlaypanel::after {
+      left: unset;
+      right: 15.2px;
+    }
 }
-
-
