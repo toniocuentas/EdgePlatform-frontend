@@ -17,11 +17,11 @@ export class LoaderService {
 
 
     start() {
-        this.ngxService.start()
+        this.ngxService.startLoader('adacity')
       }
     
       stop() {
-        this.ngxService.stop()
+        this.ngxService.stopLoader('adacity')
       }
     
 }

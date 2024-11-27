@@ -120,7 +120,6 @@ export class LoginDialogueComponent implements OnInit {
       if (this.loginForm.valid) {
         const formValues = this.loginForm.value;
         this.loader.start();
-        console.log("safdasdf");
         setTimeout(() => {
           if (
             formValues.userName === this.loginObject.userName &&

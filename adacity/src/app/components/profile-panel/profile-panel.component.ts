@@ -34,7 +34,7 @@ export class ProfilePanelComponent {
     this.messageService.add({
       severity: 'success',
       summary: 'Logout Successful',
-      detail: 'You have successfully Logout.'
+      detail: 'You have successfully logged out.'
     });
     setTimeout(() => {
       if(this.type == 'header'){

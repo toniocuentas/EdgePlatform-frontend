@@ -8,10 +8,10 @@ export class LoaderService {
   private ngxService = inject(NgxUiLoaderService);
 
   start() {
-    this.ngxService.start();
+    this.ngxService.startLoader('host');
   }
 
   stop() {
-    this.ngxService.stop();
+    this.ngxService.stopLoader('host');
   }
 }

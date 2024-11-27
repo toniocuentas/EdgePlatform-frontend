@@ -406,7 +406,8 @@ export class HomeComponent implements OnInit {
       );
       this.toastmessage.add({
         severity: 'success',
-        summary: 'Data fetched successfully!',
+        summary: 'Success!',
+        detail: 'Data fetched successfully'
       });
     }, 3000);
   }
