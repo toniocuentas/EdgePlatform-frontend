@@ -88,8 +88,8 @@ export class OrdersTableComponent {
     this.clickRow.emit(product);
   }
 
-  onClickAdd() {
-    this.clickAddIcon.emit();
+  onClickAdd(product: any) {
+    this.clickAddIcon.emit(product);
   }
   onClickEdit(product: any) {
     this.clickEditIcon.emit(product);

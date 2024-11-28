@@ -214,6 +214,7 @@ export class HomeComponent implements OnInit {
   ngOnChanges(): void {}
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
+
   }
 
   showAddListingDialog() {
@@ -241,10 +242,8 @@ export class HomeComponent implements OnInit {
     this._router.navigate(['/adacity/catalog/review-order']);
   }
 
-  onClickAddIcon() {
-    this._router.navigate(['/adacity/active-orders/home'], {
-      queryParams: { isFromAddIcon: true },
-    });
+  onClickAddIcon(product:any) {
+    this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { orderId: product.id ,createOrderType:true }  });
   }
 
   onClickEdit(product: any) {
@@ -303,6 +302,7 @@ export class HomeComponent implements OnInit {
       ...this.listings,
       horizontalImage: this.horizontalUploadImageArray,
       verticalImage: this.verticalUploadImageArray,
+     
     };
 
     if (type === true) {
@@ -323,6 +323,46 @@ export class HomeComponent implements OnInit {
       'RealEstateListingFormData',
       JSON.stringify(this.products)
     );
+
+    this.updateForm()
+   
+  }
+
+
+  createOrder(type: any){
+    this.listings = this.realEstateListingForm.value;
+    const object = {
+      ...this.listings,
+      horizontalImage: this.horizontalUploadImageArray,
+      verticalImage: this.verticalUploadImageArray,
+      catelogCategory:this.activeItem
+    };
+
+    if (type === true) {
+      const uniqueId = Date.now().toString();
+      this.realEstateListingForm.get('id')?.setValue(uniqueId);
+      object['id'] = uniqueId;
+      this.products.push(object);
+    } else {
+      const idToUpdate = this.realEstateListingForm.get('id')?.value;
+      const index = this.products.findIndex(
+        (product: any) => product.id === idToUpdate
+      );
+      if (index !== -1) {
+        this.products[index] = { ...this.products[index], ...object };
+      }
+    }
+    localStorage.setItem(
+      'RealEstateListingFormData',
+      JSON.stringify(this.products)
+    );
+
+    this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { orderId: this.realEstateListingForm.get('id')?.value ,createOrderType:true }  });
+ 
+  }
+
+
+   updateForm(){
     this.realEstateListingForm.reset();
     this.realEstateListingForm.markAsPristine();
     this.realEstateListingForm.markAsUntouched();
@@ -334,7 +374,6 @@ export class HomeComponent implements OnInit {
     this.isAddListingVisible = false;
     this.onboardingService.completeCatalogItem();
   }
-
   onDateSelect(event: Date): void {
     if (event) {
       this.selectedYear = event.getFullYear();

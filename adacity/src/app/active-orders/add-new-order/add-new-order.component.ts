@@ -126,43 +126,101 @@ export class AddNewOrderComponent implements OnInit {
       Notes: ['', Validators.required],
       id: [''],
     });
+    this.addTemplateForm = this.fb.group({
+      addTemplate: ['', Validators.required],
+      checkDisclimer: [false, Validators.requiredTrue],
+    });
+
+
     this.route.queryParams.subscribe((params: any) => {
-      this.editOrder = params?.orderId;
-      if (this.editOrder) {
-        const reviewOrder = JSON.parse(
-          localStorage.getItem('Review Order') || '{}'
-        );
-        if (reviewOrder) {
-          console.log(reviewOrder)
-          const filteredCategories = this.categoriesList.filter(
-            (category: { id: any }) => category.id === reviewOrder.categoryId
+      const createOrderType = params?.createOrderType
+      if(createOrderType !=  'true'){
+        this.editOrder = params?.orderId;
+        if (this.editOrder) {
+          const reviewOrder = JSON.parse(
+            localStorage.getItem('Review Order') || '{}'
           );
-            this.selectedCategory =  filteredCategories[0]
-          this.addNewForm.controls['category'].setValue(filteredCategories[0]);
-          const catalogProduct = JSON.parse(
-            localStorage.getItem('RealEstateListingFormData') ?? '[]'
-          );
-          const filteredCatalog = catalogProduct.filter(
-            (catalog: { address: any }) =>
-              catalog.address === reviewOrder.address
-          );
-          this.listingForm.patchValue(filteredCatalog[0]);
-          //  this.catalogProduct =  filteredCatalog
-          this.listAdsHorizontalImage = filteredCatalog[0]?.horizontalImage;
-          this.ListAdsverticalImage = filteredCatalog[0]?.verticalImage;
-          this.addNewForm.controls['platforms'].setValue(this.platforms);
-          //  const catalogAdress = [{ address: filteredCatalog[0]?.address }];
-          this.catalogProduct = catalogProduct;
-
-          const selectedCatalog = this.catalogProduct.find(
-            (item: { address: any }) =>
-              item.address === filteredCatalog[0]?.address
-          );
-
-          // Set the form control value to the matching object
-          this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
+          if (reviewOrder) {
+            const filteredCategories = this.categoriesList.filter(
+              (category: { id: any }) => category.id === reviewOrder.categoryId
+            );
+              this.selectedCategory =  filteredCategories[0]
+            this.addNewForm.controls['category'].setValue(filteredCategories[0]);
+            const catalogProduct = JSON.parse(
+              localStorage.getItem('RealEstateListingFormData') ?? '[]'
+            );
+            const filteredCatalog = catalogProduct.filter(
+              (catalog: { address: any }) =>
+                catalog.address === reviewOrder.address
+            );
+            this.listingForm.patchValue(filteredCatalog[0]);
+            this.listAdsHorizontalImage = filteredCatalog[0]?.horizontalImage;
+            this.ListAdsverticalImage = filteredCatalog[0]?.verticalImage;
+            this.addNewForm.controls['platforms'].setValue(this.platforms);
+            this.catalogProduct = catalogProduct;
+            this.addNewForm.controls['platforms'].enable();
+  
+            const selectedCatalog = this.catalogProduct.find(
+              (item: { address: any }) =>
+                item.address === filteredCatalog[0]?.address
+            )
+            this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
+          }
         }
+      }else{
+         const orderId = params?.orderId;
+         const catalogProduct = JSON.parse(
+          localStorage.getItem('RealEstateListingFormData') ?? '[]'
+        );
+        const filteredCatalog = catalogProduct.filter(
+          (catalog: { id: any }) =>catalog.id === orderId);
+        this.listingForm.patchValue(filteredCatalog[0]);
+        this.listAdsHorizontalImage = filteredCatalog[0]?.horizontalImage;
+        this.ListAdsverticalImage = filteredCatalog[0]?.verticalImage;
+        this.addNewForm.controls['category'].setValue(filteredCatalog[0]?.catelogCategory)
+        this.addNewForm.controls['platforms'].setValue(this.platforms);
+     
+        if (!this.platformList.some((p: { id: any }) => p.id === this.platforms[0]?.id)) {
+          this.platformList.push({
+            id: this.platforms[0]?.id,
+            label: this.platforms[0]?.name,
+            icon: '',
+          });
+        }
+        
+        const today = new Date();
+        const next7Days = new Date();
+        next7Days.setDate(today.getDate() + 7);
+        this.addNewForm.patchValue({
+          
+          price: filteredCatalog[0]?.price,
+          marketingText: filteredCatalog[0]?.MarketingText,
+          targetUrl: filteredCatalog[0]?.PropertyPage,
+          dateRange: [today, next7Days],
+          adName: `${filteredCatalog[0]?.id} | ${filteredCatalog[0]?.address}`,
+        });
+        this.addNewForm.controls['platforms'].enable();
+        this.catalogProduct = catalogProduct;
+        const selectedCatalog = this.catalogProduct.find(
+          (item: { address: any }) => item.address === filteredCatalog[0]?.address
+        );
+        if (selectedCatalog?.address) {
+          this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
+        } else {
+          this.addNewForm.controls['itemCatalog'].setValue(''); 
+        }
+        
+        
+        
+        this.fetchAddTemplateList();
+        this.addTemplateForm.controls['addTemplate'].setValue(this.adTemplateList[0])
+        this.selectdAddItemData = this.adTemplateList[0] ;
+        this.addMoreAd()
+     
+
       }
+
+    
     });
 
     this.itemsList = [
@@ -171,10 +229,7 @@ export class AddNewOrderComponent implements OnInit {
       { name: 'Item 3', code: 'Item3' },
     ];
 
-    this.addTemplateForm = this.fb.group({
-      addTemplate: ['', Validators.required],
-      checkDisclimer: [false, Validators.requiredTrue],
-    });
+
 
     const savedListingForm = localStorage.getItem('listingForm');
     const savedAddNewForm = localStorage.getItem('addNewForm');
@@ -189,11 +244,13 @@ export class AddNewOrderComponent implements OnInit {
         const addList = orderObject.platform[0]?.addList || [];
         const platform = orderObject.platform[0];
         this.newOrderplatforms = [platform];
-        this.platformList.push({
-          id: orderObject.platform[0]?.platformId,
-          label: orderObject.platform[0]?.platformName,
-          icon: '',
-        });
+        if (!this.platformList.some((p: { id: any }) => p.id === this.platforms[0]?.id)) {
+          this.platformList.push({
+            id: orderObject.platform[0]?.platformId,
+            label: orderObject.platform[0]?.platformName,
+            icon: '',
+          });
+        }
         this.adList = addList.map((add: { addId: any; label: any }) => ({
           id: add.addId,
           label: add.label,
@@ -464,7 +521,6 @@ export class AddNewOrderComponent implements OnInit {
   }
 
   onCategoryChange($event: any) {
-    console.log($event)
     this.selectedCategory = $event.value;
     this.catalogProduct = JSON.parse(
       localStorage.getItem('RealEstateListingFormData') ?? '[]'
@@ -554,7 +610,6 @@ export class AddNewOrderComponent implements OnInit {
           this.selectdAddItemData = this.adTemplateList[0] || null;
         }),
         catchError((err) => {
-          console.error(err);
           return EMPTY;
         })
       )
@@ -742,5 +797,12 @@ export class AddNewOrderComponent implements OnInit {
         }
       }
     }
+  }
+
+  back(){
+    localStorage.removeItem('Review Order');
+    localStorage.removeItem('listingForm');
+    localStorage.removeItem('addNewForm');
+    this._router.navigate(['/adacity/active-orders/home'])
   }
 }

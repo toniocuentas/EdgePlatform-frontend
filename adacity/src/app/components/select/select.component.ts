@@ -57,7 +57,6 @@ export class SelectComponent implements OnInit  {
   constructor() {}
 
   ngOnInit(): void {
-    console.log(this.items)
   }
   onChange: any = () => {};
   onTouch: any = () => {};

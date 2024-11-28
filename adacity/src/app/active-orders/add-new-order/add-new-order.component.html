@@ -6,8 +6,7 @@
     <div class="container-fluid table-container-card card mb-4 pt-4">
       <div class="d-flex w-100 mb-4">
         <div class="mx-2">
-          <i
-            [routerLink]="['/adacity/active-orders/home']"
+          <i  (click)="back()"
             class="pi pi-chevron-left"
           ></i>
         </div>
@@ -56,7 +55,7 @@
                     placeholder="Select Item"
                     optionLabel="address"
                     [filter]="true" 
-                    [filterBy]="'label'"
+                    [filterBy]="'address'"
                     [ngClass]="{
                       'ng-dirty is-invalid':
                         addNewForm.get('itemCatalog')?.invalid &&

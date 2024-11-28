@@ -59,7 +59,7 @@
           [showSelectAll]="true"
           [columns]="tableColumns"
           [rows]="10"
-          (clickAddIcon)="onClickAddIcon()"
+          (clickAddIcon)="onClickAddIcon($event)"
           (clickEditIcon)="onClickEdit($event)"
           [showActions]="true"
           [showEditIcon]="true"
@@ -475,6 +475,7 @@
             (this.horizontalUploadImageArray.length === 0 &&
               this.verticalUploadImageArray.length === 0)
           "
+          (click)="createOrder(this.listingEventType)"
           label="Create Order"
         />
       </div>
