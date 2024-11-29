@@ -25,7 +25,7 @@ export class LoginDialogueComponent implements OnInit {
   actionLink: string = "";
   btnLabel: string = "";
   loginObject = {
-    userName: "user@ce.com",
+    email: "user@ce.com",
     password: "user@123",
   };
 
@@ -38,7 +38,7 @@ export class LoginDialogueComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      userName: ["", [Validators.required, Validators.email]],
+      email: ["", [Validators.required, Validators.email]],
       password: ["", [Validators.required, Validators.minLength(8)]],
     });
     this.actionLink = this.isResetPasswordFlow
@@ -122,7 +122,7 @@ export class LoginDialogueComponent implements OnInit {
         this.loader.start();
         setTimeout(() => {
           if (
-            formValues.userName === this.loginObject.userName &&
+            formValues.email === this.loginObject.email &&
             formValues.password === this.loginObject.password
           ) {
             const response = {
@@ -141,7 +141,7 @@ export class LoginDialogueComponent implements OnInit {
             this.messageService.add({
               severity: "error",
               summary: "Error",
-              detail: "Incorrect username or password.",
+              detail: "Incorrect email or password.",
             });
           }
           this.loader.stop();
