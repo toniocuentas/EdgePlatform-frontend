@@ -220,11 +220,16 @@ export class HomeComponent implements OnInit, OnDestroy {
               (order: { isActive: boolean }) => order.isActive === true
             )
           : [];
+      
         break;
       case 2:
-        this.filteredProducts = this.products.filter(
-          (product) => product.isComplete
-        );
+        const isCompleted = localStorage.getItem('completeOrder');
+        this.filteredProducts = isCompleted
+          ? JSON.parse(isCompleted).filter(
+              (order: { isCompleted: boolean }) => order.isCompleted === true
+            )
+          : [];
+      
         break;
       default:
         this.filteredProducts = [];
@@ -255,6 +260,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   updateTabCounts(): void {
     const newOrderData = localStorage.getItem('New Order');
     const filteredProducts = newOrderData ? JSON.parse(newOrderData) : [];
+    const completedOrderData = localStorage.getItem('completeOrder');
+    const filteredCompleteOrderData = completedOrderData ? JSON.parse(completedOrderData) : [];
     // this.orderstabs[1].count = filteredProducts.filter((product: { isInProgress: boolean }) => product.isInProgress === true).length;
     // this.orderstabs[2].count = filteredProducts.filter((product: { isActive: boolean }) => product.isActive === true).length;
     // this.orderstabs[0].count = this.products.length;
@@ -266,10 +273,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.orderstabs[1].count = filteredProducts.filter(
       (product: { isActive: boolean }) => product.isActive === true
     ).length;
-    // this.orderstabs[0].count = this.products.length;
-    this.orderstabs[2].count = this.products.filter(
-      (product: { isComplete: any }) => product.isComplete
+
+    this.orderstabs[2].count = filteredCompleteOrderData.filter(
+      (product: { isCompleted: boolean }) => product.isCompleted === true
     ).length;
+
   }
 
   showAddListingDialog() {
@@ -386,7 +394,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       .pipe(
         take(1),
         map((response: any) => {
-          this.products = response;
+          this.products = response[0];
+          localStorage.setItem('completeOrder', JSON.stringify(this.products))
         }),
         catchError((err) => {
           const error = err.error?.message || 'An unknown error occurred';

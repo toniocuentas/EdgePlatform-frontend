@@ -64,7 +64,7 @@
             (showMaximizeIcon && !showSyncIcon) ||
             (showSyncIcon &&
               !product['isComplete'] &&
-              product.isInProgress == false)
+              product.isInProgress == false) 
           "
           pTooltip="Extend Order"
           tooltipPosition="top"
@@ -74,8 +74,8 @@
           class="text-primary cursor pi pi-sync px-2"
           pTooltip="Rerun Order"
           tooltipPosition="top"
-          *ngIf="!!product['isComplete'] && showSyncIcon"
-          (click)="onClickSync()"
+          *ngIf="!!product['isComplete'] && showSyncIcon ||  product.isCompleted == true"  
+          (click)="openDetails(product)"
         ></i>
         <i
           class="text-primary cursor pi pi-ellipsis-v px-2"

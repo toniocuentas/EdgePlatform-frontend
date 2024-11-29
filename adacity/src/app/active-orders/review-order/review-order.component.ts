@@ -79,6 +79,20 @@ export class ReviewOrderComponent implements OnInit{
           }
  
       
+        }else if (this.type == 2){
+          if(this.extendOrder == undefined){
+            const orderId = params?.order ;
+            const orders = JSON.parse(localStorage.getItem('completeOrder') || '[]');
+            this.newOrderData = orders.find((order: { orderId: any; }) => order.orderId === orderId);
+          }else{
+               const reviewOrder = params?.order ? JSON.parse(params.order) : null;
+          this.newOrderData = reviewOrder
+          }
+ 
+          if (this.newOrderData && this.newOrderData.platform && this.newOrderData.platform.length > 0) {
+            this.adList = this.newOrderData.platform[0]?.addList || [];
+            this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
+          }
         }
         
         if(this.isViewSingleOrder){
@@ -307,11 +321,14 @@ export class ReviewOrderComponent implements OnInit{
     let orders: any[];
     orders = JSON.parse(localStorage.getItem('New Order') || '[]');
     if (this.extendOrder === false) {
+      
       orders = [...orders];
     } else {
       if (this.newOrderData) {
         const orderIndex = orders.findIndex((order: any) => order.orderId === this.newOrderData?.orderId);
+        console.log(orderIndex);
         if (orderIndex !== -1) {
+          // Update only orderPayment for existing orders
           const orderPaymentObj = {
             OrderId: this.newOrderData?.orderId,
             Date: this.getFormattedDate(),
@@ -320,15 +337,29 @@ export class ReviewOrderComponent implements OnInit{
             CardHolderName: this.selectedPayMethod?.nameOnCard,
             TotalAmount: this.newOrderData?.price
           };
-  
-          orders[orderIndex].isActive = true;
-          orders[orderIndex].isInProgress = false;
-          orders[orderIndex].status = '<span class="badge bg-warning">Submitted</span>';
+      
           orders[orderIndex].orderPayment = orderPaymentObj;
         } else {
-          orders.push(this.newOrderData);
+          // Set all properties, including status, only for new orders
+          const newOrder = {
+            ...this.newOrderData,
+            isActive: true,
+            isInProgress: false,
+            isCompleted: false,
+            status: '<span class="badge bg-warning">Submitted</span>',
+            orderPayment: {
+              OrderId: this.newOrderData?.orderId,
+              Date: this.getFormattedDate(),
+              PaymentMethod: this.selectedPayMethod?.name,
+              CardNumber: this.selectedPayMethod?.cardNumber,
+              CardHolderName: this.selectedPayMethod?.nameOnCard,
+              TotalAmount: this.newOrderData?.price
+            }
+          };
+          orders.push(newOrder);
         }
       }
+      
     }
  
     this.loader.start();

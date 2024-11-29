@@ -101,26 +101,292 @@ export class ActiveOrderService {
   ];
 
   products = [
-    { id: 1, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Main Street Scott City, MO', date: '03 Jan 22 - 14 Jan 22', status: '<span class="badge bg-warning">Submitted</span>', modified: 'John Doe - 8/23/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 2, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Elm Street New York, NY', date: '15 Jan 22 - 29 Jan 22', status: '<span class="badge bg-success">Completed</span>', modified: 'Jane Smith - 9/14/2024', isComplete: true, isActive: false, isInProgress: false },
-    { id: 3, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Oak Street Springfield, IL', date: '01 Feb 22 - 12 Feb 22', status: '<span class="badge bg-warning">In Progress</span>', modified: 'Alice Cooper - 7/19/2024', isComplete: false, isActive: false, isInProgress: true },
-    { id: 4, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Cedar Street Houston, TX', date: '05 Mar 22 - 16 Mar 22', status: '<span class="badge bg-warning">Submitted</span>', modified: 'Bob Marley - 10/05/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 5, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Pine Street Boston, MA', date: '21 Mar 22 - 02 Apr 22', status: '<span class="badge bg-success">Completed</span>', modified: 'Tom Cruise - 9/25/2024', isComplete: true, isActive: false, isInProgress: false },
-    { id: 6, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Birch Street Los Angeles, CA', date: '10 Apr 22 - 20 Apr 22', status: '<span class="badge bg-warning">In Progress</span>', modified: 'Will Smith - 8/12/2024', isComplete: false, isActive: false, isInProgress: true },
-    { id: 7, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Maple Street Seattle, WA', date: '05 May 22 - 18 May 22', status: '<span class="badge bg-warning">Submitted</span>', modified: 'Emma Stone - 9/10/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 8, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Sycamore Street Miami, FL', date: '01 Jun 22 - 15 Jun 22', status: '<span class="badge bg-success">Completed</span>', modified: 'Chris Pratt - 7/27/2024', isComplete: true, isActive: false, isInProgress: false },
-    { id: 9, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Walnut Street Dallas, TX', date: '10 Jul 22 - 25 Jul 22', status: '<span class="badge bg-warning">In Progress</span>', modified: 'Scarlett Johansson - 6/15/2024', isComplete: false, isActive: false, isInProgress: true },
-    { id: 10, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Poplar Street Phoenix, AZ', date: '15 Aug 22 - 30 Aug 22', status: '<span class="badge bg-warning">Submitted</span>', modified: 'Robert Downey - 8/09/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 11, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Chestnut Street Denver, CO', date: '02 Sep 22 - 12 Sep 22', status: '<span class="badge bg-success">Completed</span>', modified: 'Chris Hemsworth - 8/01/2024', isComplete: true, isActive: false, isInProgress: false },
-    { id: 12, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Ash Street Austin, TX', date: '05 Oct 22 - 15 Oct 22', status: '<span class="badge bg-warning">In Progress</span>', modified: 'Ryan Reynolds - 9/11/2024', isComplete: false, isActive: false, isInProgress: true },
-    { id: 13, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Willow Street Las Vegas, NV', date: '07 Nov 22 - 17 Nov 22', status: '<span class="badge bg-warning">Submitted</span>', modified: 'Hugh Jackman - 10/02/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 14, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Fir Street San Francisco, CA', date: '05 Dec 22 - 15 Dec 22', status: '<span class="badge bg-success">Completed</span>', modified: 'Zoe Saldana - 10/15/2024', isComplete: true, isActive: false, isInProgress: false },
-    { id: 15, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Juniper Street Orlando, FL', date: '01 Jan 23 - 11 Jan 23', status: '<span class="badge bg-warning">In Progress</span>', modified: 'Mark Ruffalo - 11/22/2024', isComplete: false, isActive: false, isInProgress: true },
-    { id: 16, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Magnolia Street Chicago, IL', date: '12 Feb 23 - 22 Feb 23', status: '<span class="badge bg-warning">Submitted</span>', modified: 'Zendaya - 11/05/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 17, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Hickory Street Atlanta, GA', date: '01 Mar 23 - 12 Mar 23', status: '<span class="badge bg-success">Completed</span>', modified: 'Gal Gadot - 12/03/2024', isComplete: true, isActive: false, isInProgress: false },
-    { id: 18, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Maple Street San Diego, CA', date: '15 Apr 23 - 25 Apr 23', status: '<span class="badge bg-warning">In Progress</span>', modified: 'Henry Cavill - 12/15/2024', isComplete: false, isActive: false, isInProgress: true },
-    { id: 19, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Cherry Street Columbus, OH', date: '10 May 23 - 20 May 23', status: '<span class="badge bg-warning">Submitted</span>', modified: 'Emily Blunt - 1/01/2024', isComplete: false, isActive: true, isInProgress: false },
-    { id: 20, bulkOrderId: '', platforms: '<img class="icons-small mx-1" src="icons/youtube.png" alt="youtube">', address: 'Linden Street Philadelphia, PA', date: '01 Jun 23 - 10 Jun 23', status: '<span class="badge bg-success">Completed</span>', modified: 'John Krasinski - 1/15/2024', isComplete: true, isActive: false, isInProgress: false }
+    [
+      {
+          "itemId": "1730207607754",
+          "address": "Street 4 H-Block",
+          "modified": "John Doe 11/27/2024, 8:34 PM",
+           "isInProgress":true,
+          "isActive": true,
+          "isCompleted":true,
+          "orderId": "80392",
+          "status": "<span class=\"badge bg-success\">Completed</span>",
+          "platform": [
+              {
+                  "platformId": 0,
+                  "platforms": "<img class=\"icons-small mx-1\" src=\"icons/youtube.png\" alt=\"youtube\">",
+                  "platformName": "Youtube",
+                  "addList": [
+                      {
+                          "label": "Social Media Campaign",
+                          "addId": 1,
+                          "adName": "1730207607754 | Street 4 H-Block",
+                          "price": 50000,
+                          "date": "27 Nov 24 - 04 Dec 24",
+                          "dateRange": [
+                              "2024-11-27T15:32:41.746Z",
+                              "2024-12-04T15:32:41.746Z"
+                          ],
+                          "targetURL": "1",
+                          "marketingText": "test",
+                          "videoId": 1,
+                          "description": "Social Media Campaign is designed to increase brand awareness. \n                    It utilizes platforms like Facebook, Instagram, and Twitter. \n                    Campaigns include targeted ads and organic posts. \n                    Goals focus on engaging followers and driving traffic. \n                    Hashtags and creative visuals amplify reach. \n                    Content is tailored to platform-specific audiences. \n                    Tracking metrics like clicks and views is key. \n                    Regular updates ensure content stays relevant. \n                    A/B testing optimizes campaign effectiveness. \n                    Builds long-term relationships with the audience.",
+                          "approximatedTotalClicks": 120,
+                          "approximatedTotalViews": 1500,
+                          "approximatedTotalImpressions": 3000
+                      }
+                  ]
+              }
+          ],
+          "orderPayment": {
+              "OrderId": "8039",
+              "Date": "27 Nov 24",
+              "PaymentMethod": "Mastercard",
+              "CardNumber": "5105105105105100",
+              "CardHolderName": "Muqqrrab Afzal"
+          }
+      },
+      {
+          "categoryId": 0,
+          "itemId": "1730207607754",
+          "address": "Street 4 H-Block",
+          "modified": "John Doe 11/27/2024, 8:44 PM",
+           "isInProgress":true,
+          "isActive": true,
+          "isCompleted":true,
+          "orderId": "95263",
+          "status": "<span class=\"badge bg-success\">Completed</span>",
+          "platform": [
+              {
+                  "platformId": 0,
+                  "platforms": "<img class=\"icons-small mx-1\" src=\"icons/youtube.png\" alt=\"youtube\">",
+                  "platformName": "Youtube",
+                  "addList": [
+                      {
+                          "label": "Video Ad Showcase",
+                          "addId": 2,
+                          "adName": "1730207607754 | Street 4 H-Block",
+                          "price": 50000,
+                          "date": "27 Nov 24 - 04 Dec 24",
+                          "dateRange": [
+                              "2024-11-27T15:41:57.744Z",
+                              "2024-12-04T15:41:57.744Z"
+                          ],
+                          "targetURL": "http.google.com",
+                          "marketingText": "test",
+                          "videoId": 2,
+                          "description": "Video Ad Showcase delivers captivating video content. \n                    It highlights products through dynamic storytelling. \n                    Perfect for platforms like YouTube and TikTok. \n                    Short, engaging videos catch user attention quickly. \n                    Emphasis on product features and benefits. \n                    Uses high-quality visuals and soundtracks. \n                    Calls-to-action encourage immediate responses. \n                    Analytics help measure viewer engagement. \n                    Retargeting improves conversion rates. \n                    Builds trust and enhances brand image.",
+                          "approximatedTotalClicks": 200,
+                          "approximatedTotalViews": 2500,
+                          "approximatedTotalImpressions": 5000
+                      }
+                  ]
+              }
+          ],
+          "orderPayment": {
+              "OrderId": "9526",
+              "Date": "27 Nov 24",
+              "PaymentMethod": "Mastercard",
+              "CardNumber": "5105105105105100",
+              "CardHolderName": "Muqqrrab Afzal"
+          }
+      },
+      {
+          "categoryId": 0,
+          "itemId": "1730207607754",
+          "address": "Street 4 H-Block",
+          "modified": "John Doe 11/27/2024, 8:51 PM",
+           "isInProgress":true,
+          "isActive": true,
+          "isCompleted":true,
+          "orderId": "89534",
+          "status": "<span class=\"badge bg-success\">Completed</span>",
+          "platform": [
+              {
+                  "platformId": 0,
+                  "platforms": "<img class=\"icons-small mx-1\" src=\"icons/youtube.png\" alt=\"youtube\">",
+                  "platformName": "Youtube",
+                  "addList": [
+                      {
+                          "label": "Social Media Campaign",
+                          "addId": 1,
+                          "adName": "1730207607754 | Street 4 H-Block",
+                          "price": 300,
+                          "date": "27 Nov 24 - 04 Dec 24",
+                          "dateRange": [
+                              "2024-11-27T15:50:36.328Z",
+                              "2024-12-04T15:50:36.328Z"
+                          ],
+                          "targetURL": "http.google.com",
+                          "marketingText": "test",
+                          "videoId": 1,
+                          "description": "Social Media Campaign is designed to increase brand awareness. \n                    It utilizes platforms like Facebook, Instagram, and Twitter. \n                    Campaigns include targeted ads and organic posts. \n                    Goals focus on engaging followers and driving traffic. \n                    Hashtags and creative visuals amplify reach. \n                    Content is tailored to platform-specific audiences. \n                    Tracking metrics like clicks and views is key. \n                    Regular updates ensure content stays relevant. \n                    A/B testing optimizes campaign effectiveness. \n                    Builds long-term relationships with the audience.",
+                          "approximatedTotalClicks": 120,
+                          "approximatedTotalViews": 1500,
+                          "approximatedTotalImpressions": 3000
+                      },
+                      {
+                          "label": "Video Ad Showcase",
+                          "addId": 2,
+                          "adName": "1730207607754 | Street 4 H-Block",
+                          "price": 50000,
+                          "date": "27 Nov 24 - 04 Dec 24",
+                          "dateRange": [
+                              "2024-11-27T15:50:36.328Z",
+                              "2024-12-04T15:50:36.328Z"
+                          ],
+                          "targetURL": "1",
+                          "marketingText": "test",
+                          "videoId": 2,
+                          "description": "Video Ad Showcase delivers captivating video content. \n                    It highlights products through dynamic storytelling. \n                    Perfect for platforms like YouTube and TikTok. \n                    Short, engaging videos catch user attention quickly. \n                    Emphasis on product features and benefits. \n                    Uses high-quality visuals and soundtracks. \n                    Calls-to-action encourage immediate responses. \n                    Analytics help measure viewer engagement. \n                    Retargeting improves conversion rates. \n                    Builds trust and enhances brand image.",
+                          "approximatedTotalClicks": 200,
+                          "approximatedTotalViews": 2500,
+                          "approximatedTotalImpressions": 5000
+                      }
+                  ]
+              }
+          ],
+          "orderPayment": {
+              "OrderId": "8953",
+              "Date": "27 Nov 24",
+              "PaymentMethod": "JCB",
+              "CardNumber": "3566002020360505",
+              "CardHolderName": "Usman"
+          }
+      },
+      {
+          "itemId": "1730207607754",
+          "address": "Street 4 H-Block",
+          "modified": "John Doe 11/27/2024, 9:22 PM",
+           "isInProgress":true,
+          "isActive": true,
+          "isCompleted":true,
+          "orderId": "76875",
+          "status": "<span class=\"badge bg-success\">Completed</span>",
+          "platform": [
+              {
+                  "platformId": 0,
+                  "platforms": "<img class=\"icons-small mx-1\" src=\"icons/youtube.png\" alt=\"youtube\">",
+                  "platformName": "Youtube",
+                  "addList": [
+                      {
+                          "label": "Social Media Campaign",
+                          "addId": 1,
+                          "adName": "1730207607754 | Street 4 H-Block",
+                          "price": "300",
+                          "date": "5 Dec 2024 - 7 Dec 2024",
+                          "dateRange": [
+                              "2024-12-04T19:00:00.000Z",
+                              "2024-12-06T19:00:00.000Z"
+                          ],
+                          "targetURL": "1",
+                          "marketingText": "test",
+                          "videoId": 1,
+                          "description": "Social Media Campaign is designed to increase brand awareness. \n                    It utilizes platforms like Facebook, Instagram, and Twitter. \n                    Campaigns include targeted ads and organic posts. \n                    Goals focus on engaging followers and driving traffic. \n                    Hashtags and creative visuals amplify reach. \n                    Content is tailored to platform-specific audiences. \n                    Tracking metrics like clicks and views is key. \n                    Regular updates ensure content stays relevant. \n                    A/B testing optimizes campaign effectiveness. \n                    Builds long-term relationships with the audience.",
+                          "approximatedTotalClicks": 120,
+                          "approximatedTotalViews": 1500,
+                          "approximatedTotalImpressions": 3000
+                      }
+                  ]
+              }
+          ],
+          "orderPayment": {
+              "OrderId": "8039",
+              "Date": "27 Nov 24",
+              "PaymentMethod": "Mastercard",
+              "CardNumber": "5105105105105100",
+              "CardHolderName": "Muqqrrab Afzal"
+          }
+      },
+      {
+          "itemId": "1732796592012",
+          "address": "test home city",
+          "modified": "John Doe 11/28/2024, 7:37 PM",
+           "isInProgress":true,
+          "isActive": true,
+          "isCompleted":true,
+          "orderId": "39645",
+          "status": "<span class=\"badge bg-success\">Completed</span>",
+          "platform": [
+              {
+                  "platformId": 0,
+                  "platforms": "<img class=\"icons-small mx-1\" src=\"icons/youtube.png\" alt=\"youtube\">",
+                  "platformName": "Youtube",
+                  "addList": [
+                      {
+                          "label": "Social Media Campaign",
+                          "addId": 1,
+                          "adName": "1732803763601 | pak",
+                          "price": 3000,
+                          "date": "28 Nov 24 - 05 Dec 24",
+                          "dateRange": [
+                              "2024-11-28T14:30:57.675Z",
+                              "2024-12-05T14:30:57.675Z"
+                          ],
+                          "targetURL": "1234",
+                          "marketingText": "43",
+                          "videoId": 1,
+                          "description": "Social Media Campaign is designed to increase brand awareness. \n                    It utilizes platforms like Facebook, Instagram, and Twitter. \n                    Campaigns include targeted ads and organic posts. \n                    Goals focus on engaging followers and driving traffic. \n                    Hashtags and creative visuals amplify reach. \n                    Content is tailored to platform-specific audiences. \n                    Tracking metrics like clicks and views is key. \n                    Regular updates ensure content stays relevant. \n                    A/B testing optimizes campaign effectiveness. \n                    Builds long-term relationships with the audience.",
+                          "approximatedTotalClicks": 120,
+                          "approximatedTotalViews": 1500,
+                          "approximatedTotalImpressions": 3000
+                      }
+                  ]
+              }
+          ],
+          "orderPayment": {
+              "OrderId": "3964",
+              "Date": "28 Nov 24",
+              "PaymentMethod": "Mastercard",
+              "CardNumber": "5105105105105100",
+              "CardHolderName": "Muqqrrab Afzal"
+          }
+      },
+      {
+          "itemId": "1732804737396",
+          "address": "USA CITY",
+          "modified": "John Doe 11/28/2024, 7:39 PM",
+           "isInProgress":true,
+          "isActive": true,
+          "isCompleted":true,
+          "orderId": "45616",
+          "status": "<span class=\"badge bg-success\">Completed</span>",
+          "platform": [
+              {
+                  "platformId": 0,
+                  "platforms": "<img class=\"icons-small mx-1\" src=\"icons/youtube.png\" alt=\"youtube\">",
+                  "platformName": "Youtube",
+                  "addList": [
+                      {
+                          "label": "Social Media Campaign",
+                          "addId": 1,
+                          "adName": "1732804737396 | USA CITY",
+                          "price": 300,
+                          "date": "28 Nov 24 - 05 Dec 24",
+                          "dateRange": [
+                              "2024-11-28T14:38:57.428Z",
+                              "2024-12-05T14:38:57.428Z"
+                          ],
+                          "targetURL": "testt",
+                          "marketingText": "test copy",
+                          "videoId": 1,
+                          "description": "Social Media Campaign is designed to increase brand awareness. \n                    It utilizes platforms like Facebook, Instagram, and Twitter. \n                    Campaigns include targeted ads and organic posts. \n                    Goals focus on engaging followers and driving traffic. \n                    Hashtags and creative visuals amplify reach. \n                    Content is tailored to platform-specific audiences. \n                    Tracking metrics like clicks and views is key. \n                    Regular updates ensure content stays relevant. \n                    A/B testing optimizes campaign effectiveness. \n                    Builds long-term relationships with the audience.",
+                          "approximatedTotalClicks": 120,
+                          "approximatedTotalViews": 1500,
+                          "approximatedTotalImpressions": 3000
+                      }
+                  ]
+              }
+          ],
+          "orderPayment": {
+              "OrderId": "4561",
+              "Date": "28 Nov 24",
+              "PaymentMethod": "Mastercard",
+              "CardNumber": "5105105105105100",
+              "CardHolderName": "Muqqrrab Afzal"
+          }
+      }
+  ]
   ];
 
   private platformSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.platform);
@@ -134,7 +400,7 @@ export class ActiveOrderService {
   private productSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.products);
   public productSubject$: Observable<any[]> = this.productSubject.asObservable();
   constructor() {
-    this.assignRandomIds();
+    // this.assignRandomIds();
   }
   getPlatforms(): Observable<any[]> {
     return this.platforms$;
@@ -159,11 +425,11 @@ export class ActiveOrderService {
     return Math.floor(10 + Math.random() * 90).toString();
   }
 
-  assignRandomIds(): void {
-    this.products.forEach(product => {
-      product.bulkOrderId = ` ${this.generateRandomId()} | ${this.generateRandomOrderNumber()} | $50`;
-    });
-  }
+  // assignRandomIds(): void {
+  //   this.products.forEach(product => {
+  //     product.bulkOrderId = ` ${this.generateRandomId()} | ${this.generateRandomOrderNumber()} | $50`;
+  //   });
+  // }
 
   saveNewOrder(formdata: any) {
     const existingOrders = JSON.parse(localStorage.getItem('New Order') || '[]');
