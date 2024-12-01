@@ -195,7 +195,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   setActiveTab(index: number): void {
-    if(index  !=  3){
+    // Disabling Completed and Archive tabs
+    if (index === 3 || index === 2) {
+      return
+    }
+
     this.activeIndex = index;
     if (!this.products || !Array.isArray(this.products)) {
       this.filteredProducts = [];
@@ -237,7 +241,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
     this.filterBySearchKeyword();
     this.updateTabCounts();
-  }
 }
 
   searchTable(): void {

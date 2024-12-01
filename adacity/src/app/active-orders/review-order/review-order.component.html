@@ -200,7 +200,8 @@
                                 <p-button 
                                 (click)="editOrder()"
                                 [label]="'Edit Order'" 
-                                 *ngIf="this.type != null" 
+                                *ngIf="this.type != null"
+                                [disabled]="true"
                               />
                                 <p-button 
                                 [label]="'Place Order'" 

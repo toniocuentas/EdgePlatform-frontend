@@ -76,8 +76,46 @@
       [modal]="true"
       [(visible)]="isAddListingVisible"
       [style]="{ width: '70%', 'margin-left': '19rem' }"
+      
     >
       <form [formGroup]="realEstateListingForm">
+        <div class="row">
+          <div class="col-md-6 pb-3">
+            <div class="w-100 flex flex-column">
+              <label class="font-semibold mb-2">Primary Agent</label>
+              <p-dropdown 
+                    [options]="agents"
+                    placeholder="Select Agent"
+                    optionLabel="name"
+                    [filter]="true" 
+                    filterBy="name,agentId"
+                    [ngClass]="{
+                      'ng-dirty is-invalid':
+                      realEstateListingForm.get('primaryAgent')?.invalid &&
+                      realEstateListingForm.get('primaryAgent')?.touched
+                    }"
+                    formControlName="primaryAgent"
+                    styleClass="w-100"
+                  >
+              </p-dropdown>
+            </div>
+          </div>
+          <div class="col-md-6 pb-3">
+            <div class="w-100 flex flex-column">
+              <label class="font-semibold mb-2">Secondary Agent</label>
+              <p-dropdown
+              [options]="agents"
+              placeholder="Select Agent"
+              optionLabel="name"
+              [filter]="true" 
+              filterBy="name,agentId"
+              formControlName="secondaryAgent"
+              styleClass="w-100"
+            >
+              </p-dropdown>
+            </div>
+          </div>
+        </div>
         <div class="row">
           <!-- <div class="col-md-6 pb-3">
                         <div class="w-100 flex flex-column">

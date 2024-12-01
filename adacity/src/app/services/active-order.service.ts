@@ -31,7 +31,7 @@ export class ActiveOrderService {
 
   categoriesList = [
     { id: 0, label: 'Real Estate Listing', icon: '' },
-    { id: 1, label: 'Real Estate Agent', icon: '' },
+    { id: 1, label: 'Real Estate Agent', icon: '', disabled: true },
     // { id: 2, label: 'Real State Team', icon: '' },
     // { id: 3, label: 'Broker', icon: '' },
     // { id: 4, label: 'Office', icon: '' }

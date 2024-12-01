@@ -3,20 +3,24 @@
     <div class="table-container-card w-100 mt-2" *ngIf="!isComingSoon">
       <div class="col-lg-12 col-md-12 col-12 p-0 d-flex">
         <div class="side-tabs">
-          <div
-            *ngFor="let order of orderstabs; let i = index"
-            [ngClass]="{
-              active: i === activeIndex,
-              'first-active': i === activeIndex && i === 0
-            }"
-            class="tabs"
-            (click)="setActiveTab(i)"
-          >
-         
-            <h1 *ngIf="order.status != 'Archive'">{{ order.count }}</h1>
-            <p>{{ order.status }}</p>
-            <span class="badge text-bg-danger ms-1" *ngIf="order.status == 'Archive'">Coming Soon</span>
+          @for (order of orderstabs; track order.status) {
+            <div
+              [ngClass]="{
+                active: $index === activeIndex,
+                'first-active': $index === activeIndex && $index === 0
+              }"
+              class="tabs"
+              (click)="setActiveTab($index)"
+            >
+          
+              <h1 *ngIf="!['Archive', 'Completed'].includes(order.status)">{{ order.count }}</h1>
+              <p>{{ order.status }}</p>
+              @if (order.status == 'Archive' || order.status == 'Completed') {
+                <span class="badge text-bg-danger ms-1">Coming Soon</span>
+              }
           </div>
+          }
+
         </div>
         <div class="table-data">
           <div class="w-100 d-flex justify-content-between search-section">

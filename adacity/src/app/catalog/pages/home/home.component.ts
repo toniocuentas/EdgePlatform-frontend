@@ -59,6 +59,8 @@ export class HomeComponent implements OnInit {
   ];
   driverCurrentIndex = 0;
 
+  agents = [{agentId:1563, name:"Bill Wayne"}, {agentId:5486, name:"Mary Stinson"}]
+
   constructor(
     private _router: Router,
     private _route: ActivatedRoute,
@@ -110,30 +112,36 @@ export class HomeComponent implements OnInit {
       },
     ];
 
+
+    
+    
+
     this.realEstateListingForm = this.fb.group({
       DatafeedListing: [''],
       // DfListingID: ['',Validators.required],
-      agentName: ['Agent Name'],
+      primaryAgent: ['',Validators.required],
+      secondaryAgent:[''],
       MLSNumber: ['', Validators.required],
       address: ['', Validators.required],
       city: ['', Validators.required],
       State: ['', Validators.required],
       Zip: ['', Validators.required],
-      Bedrooms: ['', Validators.required],
-      Bathrooms: ['', Validators.required],
-      HalfBaths: ['', Validators.required],
-      price: ['', Validators.required],
+      Bedrooms: [''],
+      Bathrooms: [''],
+      HalfBaths: [''],
+      price: [''],
       DisplayPrice: [''],
-      MarketingText: ['', Validators.required],
-      YearBuilt: ['', Validators.required],
-      SQFT: ['', Validators.required],
+      MarketingText: [''],
+      YearBuilt: [''],
+      SQFT: [''],
       // Active: [''],
       WaterFront: [''],
       Luxury: [''],
       PropertyPage: ['', Validators.required],
-      Notes: ['', Validators.required],
+      Notes: [''],
       id: [''],
     });
+    console.log(this.realEstateListingForm.get('agentName'))
   }
 
   ngAfterViewInit() {
