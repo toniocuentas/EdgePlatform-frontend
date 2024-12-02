@@ -1,22 +1,42 @@
 export interface RealEstateListing {
-    DatafeedListing: number;
-    agentName: string;
-    MLSNumber: number;
+    active: number;
     address: string;
+    agent: string | null;
+    agentID: number;
+    bathrooms: string;
+    bedrooms: string;
     city: string;
-    State: string;
-    Zip: number;
-    Bedrooms: number;
-    Bathrooms: number;
-    HalfBaths: number;
+    createdAt: string;
+    createdBy: string | null;
+    createdByUser: string | null;
+    datafeedListing: number;
+    dfListingID: number;
+    displayPrice: number;
+    halfBaths: string;
+    lastUpdatedAt: string;
+    lastUpdatedBy: string | null;
+    lastUpdatedByUser: string | null;
+    listingID: number;
+    luxury: number;
+    marketingText: string;
+    mlsNumber: string;
+    notes: string;
     price: number;
-    DisplayPrice?: string;
-    MarketingText: string;
-    YearBuilt: number;
-    SQFT: number;
-    WaterFront?: boolean;
-    Luxury?: boolean;
-    PropertyPage: string;
-    Notes: string;
+    propertyPage: string;
+    secondaryAgent: string | null;
+    secondaryAgentID: number;
+    sqft: string;
+    state: string;
+    waterFront: number;
+    yearBuilt: string; 
+    zip: string;
     id:string
 }
+
+
+export interface RealEstateListingResponse {
+    isSuccess: boolean
+    message: string
+    data: RealEstateListing[]
+    statusCode: number
+  }

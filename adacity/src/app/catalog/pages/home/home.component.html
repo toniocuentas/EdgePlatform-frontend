@@ -84,11 +84,11 @@
             <div class="w-100 flex flex-column">
               <label class="font-semibold mb-2">Primary Agent</label>
               <p-dropdown 
-                    [options]="agents"
-                    placeholder="Select Agent"
-                    optionLabel="name"
-                    [filter]="true" 
-                    filterBy="name,agentId"
+              [options]="agents"
+              placeholder="Select Agent"
+              optionLabel="firstName"
+              [filter]="true" 
+              filterBy="firstName,agentId"
                     [ngClass]="{
                       'ng-dirty is-invalid':
                       realEstateListingForm.get('primaryAgent')?.invalid &&
@@ -106,9 +106,9 @@
               <p-dropdown
               [options]="agents"
               placeholder="Select Agent"
-              optionLabel="name"
+              optionLabel="firstName"
               [filter]="true" 
-              filterBy="name,agentId"
+              filterBy="firstName,agentId"
               formControlName="secondaryAgent"
               styleClass="w-100"
             >
@@ -437,6 +437,7 @@
                   inputId="vertical"
                   [(ngModel)]="selectedOrientation"
                   value="vertical"
+                  [disabled]="true"
                 />
                 <label for="vertical" class="ml-2">Vertical</label>
               </div>
@@ -505,6 +506,7 @@
           [outlined]="true"
           severity="secondary"
           (click)="onSubmitRealEstateForm(this.listingEventType)"
+          [disabled]="this.realEstateListingForm.invalid"
         />
 
         <p-button

@@ -13,9 +13,9 @@
               (click)="setActiveTab($index)"
             >
           
-              <h1 *ngIf="!['Archive', 'Completed'].includes(order.status)">{{ order.count }}</h1>
+              <h1 *ngIf="!['Archive'].includes(order.status)">{{ order.count }}</h1>
               <p>{{ order.status }}</p>
-              @if (order.status == 'Archive' || order.status == 'Completed') {
+              @if (order.status == 'Archive') {
                 <span class="badge text-bg-danger ms-1">Coming Soon</span>
               }
           </div>

@@ -8,12 +8,16 @@ import {
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem, MessageService } from 'primeng/api';
-import { RealEstateListing } from '@models/catalog';
+import { RealEstateListing, RealEstateListingResponse } from '@models/catalog';
 import { EMPTY, catchError, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
 import { ActiveOrderService } from '@services/active-order.service';
 import { OnboardingService } from '@services/onboarding.service';
 import { LoaderService } from '@services/loader.service';
+import { CatalogService } from '@services/catalog.service';
+import { AlertService } from '@services/alert.service';
+import { RealEstateAgentService } from '@services/real-estate-agent.service';
+import { RealEstateAgentResponse } from '@models/agent';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -23,7 +27,8 @@ export class HomeComponent implements OnInit {
   tabsCategories: any[] = [];
   listingEventType: boolean = false;
   activeItem: MenuItem | undefined;
-  products: any = [];
+  products: any[] = [];
+  agents:any[]=[]
   isAddListingVisible: boolean = false;
   isAddEasyOrderVisible: boolean = false;
   orderTemplates: any;
@@ -46,7 +51,7 @@ export class HomeComponent implements OnInit {
     { icon: 'pi pi-ellipsis-v', label: 'View more option' },
   ];
   tableColumns = [
-    { field: 'agentId', header: 'Agent Name' },
+    { field: 'agentName', header: 'Agent Name' },
     { field: 'address', header: 'Address' },
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
@@ -59,7 +64,6 @@ export class HomeComponent implements OnInit {
   ];
   driverCurrentIndex = 0;
 
-  agents = [{agentId:1563, name:"Bill Wayne"}, {agentId:5486, name:"Mary Stinson"}]
 
   constructor(
     private _router: Router,
@@ -70,21 +74,21 @@ export class HomeComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private onboardingService: OnboardingService,
     private loader: LoaderService,
-    private toastmessage: MessageService
+    private toastmessage: MessageService,
+    private httpcatalog:CatalogService,
+    private alertMessage:AlertService,
+    private httpActive:ActiveOrderService,
+    private httpRealEstateAgent:RealEstateAgentService
   ) {}
   ngOnInit() {
-    this.fetchCategory();
-    this.products = JSON.parse(
-      localStorage.getItem('RealEstateListingFormData') ?? '[]'
-    );
+    this.fetchTabs()
+    this.fetch()
+
     this._route.queryParams.subscribe((params: any) => {
       this.isFromAddMoreListing = !!params?.isFromAddMoreListing;
     });
 
-    this.orderTemplates = [
-      { name: 'Real Estate Listing - Youtube only', code: 'T1' },
-      // { name: 'Template 2', code: 'T2' }
-    ];
+
     this.easyOrderList = [
       {
         address: 'Test Address 1',
@@ -141,7 +145,6 @@ export class HomeComponent implements OnInit {
       Notes: [''],
       id: [''],
     });
-    console.log(this.realEstateListingForm.get('agentName'))
   }
 
   ngAfterViewInit() {
@@ -255,41 +258,45 @@ export class HomeComponent implements OnInit {
   }
 
   onClickEdit(product: any) {
-    const yearBuiltDate = new Date(product.YearBuilt);
-    this.realEstateListingForm.patchValue({
-      DatafeedListing: product.DatafeedListing,
-      // DfListingID: product.DfListingID,
-      agentName: product.agentName,
-      MLSNumber: product.MLSNumber,
-      address: product.address,
-      city: product.city,
-      State: product.State,
-      Zip: product.Zip,
-      Bedrooms: product.Bedrooms,
-      Bathrooms: product.Bathrooms,
-      HalfBaths: product.HalfBaths,
-      price: product.price,
-      DisplayPrice: product.DisplayPrice,
-      MarketingText: product.MarketingText,
-      YearBuilt: yearBuiltDate,
-      SQFT: product.SQFT,
-      // Active: product.Active,
-      WaterFront: product.WaterFront,
-      Luxury: product.Luxury,
-      PropertyPage: product.PropertyPage,
-      Notes: product.Notes,
-      id: product.id,
-    });
-    this.horizontalUploadImageArray = product.horizontalImage;
-    this.verticalUploadImageArray = product.verticalImage;
-    this.listingEventType = false;
-    this.realEstateListingForm.markAsPristine();
-    this.realEstateListingForm.markAsUntouched();
-    this.showAddListingDialog();
+    this.fetchById(product.agentID)
+    // const yearBuiltDate = new Date(product.YearBuilt);
+    // this.realEstateListingForm.patchValue({
+    //   DatafeedListing: product.DatafeedListing,
+    //   // DfListingID: product.DfListingID,
+    //   agentName: product.agentName,
+    //   MLSNumber: product.MLSNumber,
+    //   address: product.address,
+    //   city: product.city,
+    //   State: product.State,
+    //   Zip: product.Zip,
+    //   Bedrooms: product.Bedrooms,
+    //   Bathrooms: product.Bathrooms,
+    //   HalfBaths: product.HalfBaths,
+    //   price: product.price,
+    //   DisplayPrice: product.DisplayPrice,
+    //   MarketingText: product.MarketingText,
+    //   YearBuilt: yearBuiltDate,
+    //   SQFT: product.SQFT,
+    //   // Active: product.Active,
+    //   WaterFront: product.WaterFront,
+    //   Luxury: product.Luxury,
+    //   PropertyPage: product.PropertyPage,
+    //   Notes: product.Notes,
+    //   id: product.id,
+    // });
+    // this.horizontalUploadImageArray = product.horizontalImage;
+    // this.verticalUploadImageArray = product.verticalImage;
+    // this.listingEventType = false;
+    // this.realEstateListingForm.markAsPristine();
+    // this.realEstateListingForm.markAsUntouched();
+    // this.showAddListingDialog();
   }
 
   handleCTAClick(eventType: any) {
     this.listingEventType = eventType;
+    if(eventType){
+      this.fetchAgent()
+    }
     if (this.isFromAddMoreListing) {
       this.isAddEasyOrderVisible = true;
     } else {
@@ -305,34 +312,76 @@ export class HomeComponent implements OnInit {
     });
   }
   onSubmitRealEstateForm(type: any) {
-    this.listings = this.realEstateListingForm.value;
-    const object = {
-      ...this.listings,
-      horizontalImage: this.horizontalUploadImageArray,
-      verticalImage: this.verticalUploadImageArray,
-     
-    };
-
-    if (type === true) {
-      const uniqueId = Date.now().toString();
-      this.realEstateListingForm.get('id')?.setValue(uniqueId);
-      object['id'] = uniqueId;
-      this.products.push(object);
-    } else {
-      const idToUpdate = this.realEstateListingForm.get('id')?.value;
-      const index = this.products.findIndex(
-        (product: any) => product.id === idToUpdate
-      );
-      if (index !== -1) {
-        this.products[index] = { ...this.products[index], ...object };
+   const primaryAgent = this.realEstateListingForm.controls['primaryAgent'].value
+   const secondaryAgent = this.realEstateListingForm.controls['primaryAgent'].value
+    const formData = new FormData();
+    formData.append('DatafeedListing', this.realEstateListingForm.controls['DatafeedListing'].value  == true ? '1' :'0');
+    formData.append('DfListingID', primaryAgent.agentID);
+    formData.append('AgentID', primaryAgent.agentID);
+    formData.append('EntityID', this.activeItem?.id ?? '');
+    formData.append('MLSNumber', this.realEstateListingForm.controls['MLSNumber'].value);
+    formData.append('Address', this.realEstateListingForm.controls['address'].value);
+    formData.append('City', this.realEstateListingForm.controls['city'].value);
+    formData.append('State', this.realEstateListingForm.controls['State'].value);
+    formData.append('Zip', this.realEstateListingForm.controls['Zip'].value);
+    formData.append('Bedrooms', this.realEstateListingForm.controls['Bedrooms'].value);
+    formData.append('Bathrooms', this.realEstateListingForm.controls['Bathrooms'].value);
+    formData.append('HalfBaths', this.realEstateListingForm.controls['HalfBaths'].value);
+    formData.append('Price', this.realEstateListingForm.controls['price'].value);
+    formData.append('DisplayPrice', this.realEstateListingForm.controls['DisplayPrice'].value == true ? '1' :'0');
+    formData.append('MarketingText', this.realEstateListingForm.controls['MarketingText'].value);
+    formData.append('YearBuilt', this.realEstateListingForm.controls['YearBuilt'].value);
+    formData.append('SQFT', this.realEstateListingForm.controls['SQFT'].value);
+    formData.append('Active', '1'); 
+    formData.append('WaterFront', this.realEstateListingForm.controls['WaterFront'].value == true ? '1' :'0');
+    formData.append('Luxury', this.realEstateListingForm.controls['Luxury'].value == true ? '1' :'0');
+    formData.append('PropertyPage', this.realEstateListingForm.controls['PropertyPage'].value);
+    formData.append('Notes', this.realEstateListingForm.controls['Notes'].value);
+    formData.append('SecondaryAgentID', secondaryAgent.agentID);
+    formData.append('LastUpdatedBy', '1');
+    formData.append('CreatedBy', '1');
+    this.horizontalUploadImageArray.forEach((media: { image: string | Blob; }, index: any) => {
+      if (media.image) {
+        formData.append(`MediaHorizontal[${index}]`, media.image);
+      } else {
+        console.error('Horizontal image is undefined');
       }
-    }
-    localStorage.setItem(
-      'RealEstateListingFormData',
-      JSON.stringify(this.products)
-    );
-
-    this.updateForm()
+    });
+    
+    this.verticalUploadImageArray.forEach((media: { image: string | Blob; }, index: any) => {
+      if (media.image) {
+        formData.append(`MediaVertical[${index}]`, media.image);
+      } else {
+        console.error('Vertical image is undefined');
+      }
+    });
+    
+    
+      this.loader.start()
+      this.httpcatalog
+        .create(formData)
+        .pipe(
+          map((response:any) => {
+            this.loader.stop()
+            console.log(response)
+            if(response.isSuccess){
+              this.loader.stop()
+              this.isAddListingVisible = false
+              this.alertMessage.showSuccess(response.message)
+              this.fetch()
+             }else{
+              this.alertMessage.showErrorMsg(response.message)
+             }
+          }),
+          catchError((err) => {
+            this.loader.stop()
+               this.alertMessage.showError(err)
+            return EMPTY;
+          })
+        )
+        .subscribe();
+  
+    // this.updateForm()
    
   }
 
@@ -399,6 +448,7 @@ export class HomeComponent implements OnInit {
   }
 
   uploadImage(file: File): void {
+    console.log(file)
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = (event: any) => {
@@ -425,37 +475,108 @@ export class HomeComponent implements OnInit {
 
   onSubmit() {}
 
-  fetchCategory() {
-    this.http
-      .getCategoryList()
+
+
+  syncData() {
+    this.products = [];
+    this.fetch()
+  }
+
+
+  fetchAgent(){
+    this.loader.start()
+    this.httpRealEstateAgent
+      .getAllAgent()
       .pipe(
-        take(1),
-        map((response: any) => {
-          this.tabsCategories = response;
-          this.activeItem = response[0];
+        map((response:RealEstateAgentResponse ) => {
+          this.loader.stop()
+          if(response.isSuccess){
+            this.agents= response.data
+           }else{
+            this.alertMessage.showErrorMsg(response.message)
+           }
         }),
         catchError((err) => {
-          const error = err.error?.message || 'An unknown error occurred';
-          console.log('Error', error);
+          this.loader.stop()
+             this.alertMessage.showError(err)
           return EMPTY;
         })
       )
       .subscribe();
   }
 
-  syncData() {
-    this.loader.start();
-    this.products = [];
-    setTimeout(() => {
-      this.loader.stop();
-      this.products = JSON.parse(
-        localStorage.getItem('RealEstateListingFormData') ?? '[]'
-      );
-      this.toastmessage.add({
-        severity: 'success',
-        summary: 'Success!',
-        detail: 'Data fetched successfully'
-      });
-    }, 3000);
+
+  fetchById(agentID:any){
+    this.loader.start()
+    this.httpcatalog
+      .getListingById(agentID)
+      .pipe(
+        map((response:RealEstateListingResponse) => {
+          this.loader.stop()
+          if(response.isSuccess){
+            this.loader.stop()
+            console.log(response.data)
+           }else{
+            this.alertMessage.showErrorMsg(response.message)
+           }
+        }),
+        catchError((err) => {
+          this.loader.stop()
+             this.alertMessage.showError(err)
+          return EMPTY;
+        })
+      )
+      .subscribe();
   }
+
+  fetch(){
+    this.loader.start()
+    this.httpcatalog
+      .getAllListing()
+      .pipe(
+        map((response:RealEstateListingResponse ) => {
+          this.loader.stop()
+          if(response.isSuccess){
+           this.products = response.data
+           }else{
+            this.alertMessage.showErrorMsg(response.message)
+           }
+        }),
+        catchError((err) => {
+          this.loader.stop()
+             this.alertMessage.showError(err)
+          return EMPTY;
+        })
+      )
+      .subscribe();
+  }
+
+  fetchTabs() {
+    this.loader.start();
+    this.httpActive
+      .getCategoryList()
+      .pipe(
+        map((response: any) => {
+          this.loader.stop();
+         if(response.isSuccess){
+          this.tabsCategories = response.data.map((item: any,index: number) => ({
+            id: item.entityID,
+            label: item.entityName,
+            disabled: index === 1
+          }));
+          this.activeItem =  this.tabsCategories[0];
+         }else{
+          this.alertMessage.showErrorMsg(response.message)
+         }
+        
+        }),
+        catchError((err) => {
+          this.loader.stop();
+          this.alertMessage.showError(err);
+          return EMPTY;
+        })
+      )
+      .subscribe();
+  }
+  
 }

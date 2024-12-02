@@ -17,6 +17,9 @@ import { MultiSelect } from 'primeng/multiselect';
 import { formatDateRange, getFormattedDateTime } from '@utils/date-utils';
 import { LoaderService } from '@services/loader.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RealEstateListingResponse } from '@models/catalog';
+import { CatalogService } from '@services/catalog.service';
+import { AlertService } from '@services/alert.service';
 
 @Component({
   selector: 'app-add-new-order',
@@ -78,7 +81,9 @@ export class AddNewOrderComponent implements OnInit {
     private fb: FormBuilder,
     private http: ActiveOrderService,
     private loader: LoaderService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private httpcatalog:CatalogService,
+    private alertMessage:AlertService
   ) {
     this.imagesTabList = [
       { label: 'Too long shorten.', icon: 'pi pi-check-circle' },
@@ -92,8 +97,6 @@ export class AddNewOrderComponent implements OnInit {
   }
   ngOnInit(): void {
     this.fetchCategory();
-    this.fetchPlatForms();
-
     this.addNewForm = this.fb.group({
       adName: ['', Validators.required],
       price: ['', Validators.required],
@@ -484,6 +487,7 @@ export class AddNewOrderComponent implements OnInit {
   }
 
   onItemSelect($event: any) {
+    this.fetchPlatForms()
     const today = new Date();
     const next7Days = new Date();
     next7Days.setDate(today.getDate() + 7);
@@ -528,9 +532,10 @@ export class AddNewOrderComponent implements OnInit {
 
   onCategoryChange($event: any) {
     this.selectedCategory = $event.value;
-    this.catalogProduct = JSON.parse(
-      localStorage.getItem('RealEstateListingFormData') ?? '[]'
-    );
+    this.fetchItem()
+    // this.catalogProduct = JSON.parse(
+    //   localStorage.getItem('RealEstateListingFormData') ?? '[]'
+    // );
   }
 
   onTabChange(event: any) {
@@ -596,6 +601,26 @@ export class AddNewOrderComponent implements OnInit {
           console.error(e);
         }
       });
+  }
+
+
+  fetchItem(){
+    this.httpcatalog
+      .getAllListing()
+      .pipe(
+        map((response:RealEstateListingResponse ) => {
+          if(response.isSuccess){
+           this.catalogProduct= response.data
+           }else{
+            this.alertMessage.showErrorMsg(response.message)
+           }
+        }),
+        catchError((err) => {
+             this.alertMessage.showError(err)
+          return EMPTY;
+        })
+      )
+      .subscribe();
   }
 
   fetchAddTemplateList() {

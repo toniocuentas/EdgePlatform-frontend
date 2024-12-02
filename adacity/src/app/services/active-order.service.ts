@@ -443,6 +443,10 @@ export class ActiveOrderService {
     return this.http.get<GetAllEntitiesResponse>(`${BACKEND_API_URL}/Entities/GetAll`);
   }
 
+  public getTemplateList(): Observable<any> {
+    return this.http.get(`${BACKEND_API_URL}/AdTemplates/GetAll`);
+  }
+
   getAdTemplate(): Observable<any[]> {
     return this.adTemplateListSubject$;
   }
@@ -452,13 +456,6 @@ export class ActiveOrderService {
   }
 
 
-  generateRandomId(): string {
-    return Math.floor(1000 + Math.random() * 9000).toString();
-  }
-
-  generateRandomOrderNumber(): string {
-    return Math.floor(10 + Math.random() * 90).toString();
-  }
 
   // assignRandomIds(): void {
   //   this.products.forEach(product => {
