@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '@services/auth.service';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -13,6 +13,7 @@ export class HomeComponent {
   icons: any;
   historyList: any
 
+  private authService = inject(AuthService);
   constructor(
   ) {
     this.icons = [
@@ -22,10 +23,7 @@ export class HomeComponent {
     ];
     this.historyList = [
     ]
-   
 
-  }
-
-  
-  
+    this.authService.autoLogin()
+  }  
 }

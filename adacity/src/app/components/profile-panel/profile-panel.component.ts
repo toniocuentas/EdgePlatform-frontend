@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '@services/auth.service';
 // import { AuthService } from '@services/auth.service';
 import { MessageService } from 'primeng/api';
 
@@ -13,12 +14,11 @@ export class ProfilePanelComponent {
   @Input() type:any = ''
 
   
-
+  private authService = inject(AuthService);
 
   constructor(
     private  _router:Router,
     private messageService: MessageService,  
-    // private httpAuth:AuthService 
   ){
 
   }
@@ -30,7 +30,7 @@ export class ProfilePanelComponent {
 
   
   logOut(){
-    localStorage.removeItem('userlogin')
+    this.authService.logOut();
     this.messageService.add({
       severity: 'success',
       summary: 'Logout Successful',

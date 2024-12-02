@@ -24,7 +24,7 @@
                   <label for="category">Category</label>
                   <p-dropdown
                     [options]="categoriesList"
-                    optionLabel="label"
+                    optionLabel="entityName"
                     [ngClass]="{
                       'ng-dirty ng-invalid':
                         addNewForm.get('category')?.invalid &&

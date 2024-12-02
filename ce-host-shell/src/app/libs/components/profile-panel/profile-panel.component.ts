@@ -28,14 +28,13 @@ export class ProfilePanelComponent {
 
 
   logOut() {
-    localStorage.removeItem('userlogin');
+    this.httpAuth.logOut();
     this.messageService.add({
       severity: 'success',
       summary: 'Logout Successful',
       detail: 'You have successfully logged out.'
     });
     setTimeout(() => {
-      this.httpAuth.logOut(false);
       this._router.navigate(['/home']);
     }, 1000);
   }

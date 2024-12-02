@@ -95,12 +95,11 @@
 
 
 <div class="d-flex p-15 align-items-center" *ngIf="type != 'account'">
-  
   <app-tabs (tabChange)="onTabChange($event)" [items]="items" [activeItem]="activeItem"></app-tabs>
   <div class="w-100 d-flex justify-content-end">
     <div class="d-flex pe-2 align-items-center">
       <div class="m-2 p-2">
-        <svg class="mx-4" *ngIf="loginUserData !=null" xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+        <svg class="mx-4" *ngIf="isLoggedIn()" xmlns="http://www.w3.org/2000/svg" width="30" height="30"
           viewBox="0 0 30 30" fill="none">
           <g clip-path="url(#clip0_1416_8782)">
             <path
@@ -142,7 +141,7 @@
           <!-- <i class="pi pi-objects-column cursor" ></i> -->
         </span>
       </div>
-      <div class="mx-2 d-flex align-items-center" *ngIf="loginUserData !=null">
+      <div class="mx-2 d-flex align-items-center" *ngIf="isLoggedIn()">
         <svg (click)="profile.toggle($event)" class="ms-2 me-4" width="35" height="35" viewBox="0 0 35 35" fill="none"
           xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <rect x="0.5" y="0.5" width="34" height="34" rx="17" fill="url(#pattern0_782_5880)" />
@@ -156,7 +155,7 @@
         </svg>
 
       </div>
-      <button class="custom-btn" *ngIf="loginUserData == null" (click)="openLoginDialog()">Sign in</button>
+      <button class="custom-btn" *ngIf="!isLoggedIn()" (click)="openLoginDialog()">Sign in</button>
     </div>
   </div>
 </div>

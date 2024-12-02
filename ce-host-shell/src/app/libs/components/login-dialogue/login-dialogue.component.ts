@@ -33,13 +33,13 @@ export class LoginDialogueComponent implements OnInit {
     private _router: Router,
     private fb: FormBuilder,
     private messageService: MessageService,
-    private httpAuth: AuthService,
+    private authService: AuthService,
     private loader: LoaderService
   ) {}
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       email: ["", [Validators.required, Validators.email]],
-      password: ["", [Validators.required, Validators.minLength(8)]],
+      password: ["", [Validators.required, Validators.minLength(7)]],
     });
     this.actionLink = this.isResetPasswordFlow
       ? AppLabels.login.setNewPassword
@@ -120,32 +120,25 @@ export class LoginDialogueComponent implements OnInit {
       if (this.loginForm.valid) {
         const formValues = this.loginForm.value;
         this.loader.start();
-        setTimeout(() => {
-          if (
-            formValues.email === this.loginObject.email &&
-            formValues.password === this.loginObject.password
-          ) {
-            const response = {
-              loginStatus: true,
-              name: "M.A. Bell",
-              token: this.generateToken(),
-            };
-            localStorage.setItem("userlogin", JSON.stringify(response));
-            this.messageService.add({
-              severity: "success",
-              summary: "Login Successful",
-              detail: "You have successfully logged in.",
-            });
-            this.httpAuth.loginUser(true);
-          } else {
+        this.authService.login(formValues.email, formValues.password).subscribe({
+          next: (r) => {
+              this.messageService.add({
+                severity: "success",
+                summary: "Login Successful",
+                detail: "You have successfully logged in.",
+              });
+              this.authService.loginWithToken(r.token);
+              this.loader.stop();
+          },
+          error: () => {
             this.messageService.add({
               severity: "error",
               summary: "Error",
               detail: "Incorrect email or password.",
             });
+            this.loader.stop();
           }
-          this.loader.stop();
-        }, 1500);
+        })
       } else {
         this.loginForm.markAllAsTouched();
       }

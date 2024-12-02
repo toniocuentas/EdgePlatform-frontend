@@ -1,7 +1,9 @@
 import {
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   ElementRef,
+  inject,
   OnInit,
   ViewChild,
 } from '@angular/core';
@@ -14,7 +16,8 @@ import { TabViewChangeEvent } from 'primeng/tabview';
 import { MultiSelect } from 'primeng/multiselect';
 import { formatDateRange, getFormattedDateTime } from '@utils/date-utils';
 import { LoaderService } from '@services/loader.service';
-import { JsonPipe } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 @Component({
   selector: 'app-add-new-order',
   templateUrl: './add-new-order.component.html',
@@ -65,6 +68,9 @@ export class AddNewOrderComponent implements OnInit {
   ];
   @ViewChild('fileInput') fileInput!: ElementRef;
   platform: any = [];
+
+  private destroyRef = inject(DestroyRef);
+
   constructor(
     private cdr: ChangeDetectorRef,
     private _router: Router,
@@ -562,32 +568,34 @@ export class AddNewOrderComponent implements OnInit {
     this.http
       .getCategoryList()
       .pipe(
-        take(1),
-        map((response: any) => {
-          this.categoriesList = response;
-        }),
-        catchError((err) => {
-          const error = err.error?.message || 'An unknown error occurred';
-          return EMPTY;
-        })
+        takeUntilDestroyed(this.destroyRef),
+        map(r => r.data)
       )
-      .subscribe();
+      .subscribe({
+        next: (r) => {
+          this.categoriesList = r
+        },
+        error: (e) => {
+          console.error(e);
+        }
+      });
   }
 
   fetchPlatForms() {
     this.http
       .getPlatforms()
       .pipe(
-        take(1),
-        map((response: any) => {
-          this.platforms = response;
-        }),
-        catchError((err) => {
-          const error = err.error?.message || 'An unknown error occurred';
-          return EMPTY;
-        })
+        takeUntilDestroyed(this.destroyRef),
+        map(r => r.data)
       )
-      .subscribe();
+      .subscribe({
+        next: (r) => {
+          this.platforms = r
+        },
+        error: (e) => {
+          console.error(e);
+        }
+      });
   }
 
   fetchAddTemplateList() {

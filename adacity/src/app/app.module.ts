@@ -21,7 +21,6 @@ import { SharedComponentsModule } from './components/shared-components.module';
    
     
   ],
-  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

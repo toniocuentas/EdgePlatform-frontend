@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, effect, inject, Input, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '@services/auth.service';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -11,7 +11,6 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 export class HeaderComponent {
   @Input() title: string = '';
   @Input() link: string = '';
-  loginUserData:any = ''
   items:any
   activeItem: any;
   homeTab:any
@@ -20,6 +19,9 @@ export class HeaderComponent {
   @ViewChild('profile', { static: false }) profile!: OverlayPanel;
   @ViewChild('menu', { static: false }) menu!: OverlayPanel;
   
+  private authService = inject(AuthService)
+  isLoggedIn = this.authService.isLoggedIn
+
   constructor(private _router: Router ,  private httpAuth:AuthService,) {
     this.items = [
       //{ label: 'About', route: '/about-us' },
@@ -27,21 +29,13 @@ export class HeaderComponent {
       { label: 'Terms & Conditions', route: '/terms-conditions' },
     ];
   
-
-
-    const userLoginData = localStorage.getItem("userlogin");
-    this.loginUserData = userLoginData ? JSON.parse(userLoginData) : null;
-    this.httpAuth.loginUser$.subscribe((response) => {
-      if(response == true){
-        this.showLoginDialog = false;
-        const userLoginData = localStorage.getItem("userlogin");
-        this.loginUserData = userLoginData ? JSON.parse(userLoginData) : null;
-      }else if  (response == false){
-        this.loginUserData = null
+    effect(() => {
+      if (this.authService.isLoggedIn()) {
+        this.showLoginDialog = false
+      } else {
         this.profile.hide();
       }
-   });
-
+    })
    }
 
   onChangeMenu($event: any) {

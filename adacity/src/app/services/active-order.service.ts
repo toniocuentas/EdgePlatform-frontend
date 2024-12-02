@@ -1,5 +1,35 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { BACKEND_API_URL } from '@utils/constants';
 import { BehaviorSubject, Observable } from 'rxjs';
+
+export interface GetAllPlatformsResponse {
+    isSuccess: boolean
+    message: string
+    data: PlatformModel[]
+    statusCode: number
+  }
+  
+export interface PlatformModel {
+    platformID: number
+    name: string
+    createdAt: string
+    updatedAt: string
+    orderPlatforms: any[]
+}
+
+export interface GetAllEntitiesResponse {
+    isSuccess: boolean
+    message: string
+    data: EntityModel[]
+    statusCode: number
+}
+
+export interface EntityModel {
+    entityID: number
+    entityName: string
+}
+  
 
 @Injectable({
   providedIn: 'root'
@@ -389,6 +419,8 @@ export class ActiveOrderService {
   ]
   ];
 
+  private http = inject(HttpClient)
+
   private platformSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.platform);
   public platforms$: Observable<any[]> = this.platformSubject.asObservable();
   private categoryListSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.categoriesList);
@@ -402,16 +434,19 @@ export class ActiveOrderService {
   constructor() {
     // this.assignRandomIds();
   }
-  getPlatforms(): Observable<any[]> {
-    return this.platforms$;
+
+  getPlatforms() {
+    return this.http.get<GetAllPlatformsResponse>(`${BACKEND_API_URL}/Platform/GetAll`);
   }
 
-  getCategoryList(): Observable<any[]> {
-    return this.categoryList$;
+  getCategoryList() {
+    return this.http.get<GetAllEntitiesResponse>(`${BACKEND_API_URL}/Entities/GetAll`);
   }
+
   getAdTemplate(): Observable<any[]> {
     return this.adTemplateListSubject$;
   }
+
   getProduct(): Observable<any[]> {
     return this.productSubject$;
   }
