@@ -13,22 +13,22 @@ export class ProfilePanelComponent {
   @Input() profilePanel:any = ''
   @Input() type:any = ''
 
-  
+
   private authService = inject(AuthService);
 
   constructor(
     private  _router:Router,
-    private messageService: MessageService,  
+    private messageService: MessageService,
   ){
 
   }
   ngOnInit(): void {
 
-    
+
   }
 
 
-  
+
   logOut(){
     this.authService.logOut();
     this.messageService.add({
@@ -41,7 +41,7 @@ export class ProfilePanelComponent {
         this._router.navigate(['/home'])
       }
     }, 1000);
- 
+
 
   }
 

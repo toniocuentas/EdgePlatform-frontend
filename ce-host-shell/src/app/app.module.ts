@@ -9,6 +9,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/token.interceptor';
+import { APP_INITIALIZER, ErrorHandler } from "@angular/core";
+import { Router } from "@angular/router";
+import * as Sentry from "@sentry/angular";
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -20,8 +24,26 @@ import { authInterceptor } from './interceptors/token.interceptor';
     AppRoutingModule,
     PrimengModule,
     SharedComponentsLibraryModule,
+
   ],
-  providers: [MessageService, provideHttpClient(withInterceptors([authInterceptor]))],
+  providers: [
+    {
+      provide: ErrorHandler,
+      useValue: Sentry.createErrorHandler(),
+    },
+    {
+      provide: Sentry.TraceService,
+      deps: [Router],
+    },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: () => () => {},
+      deps: [Sentry.TraceService],
+      multi: true,
+    },
+    MessageService,
+    provideHttpClient(withInterceptors([authInterceptor]))
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
