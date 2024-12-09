@@ -20,6 +20,7 @@ export interface AdTemplate {
   }
   
   export interface TemplateResponse {
+    templates: any;
     isSuccess: boolean
     message: string
     data: AdTemplate[]

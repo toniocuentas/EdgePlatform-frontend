@@ -1,10 +1,15 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ActiveOrderService } from '@services/active-order.service';
 import { MenuItem, MessageService } from 'primeng/api';
 import { EMPTY, catchError, firstValueFrom, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
 import { formatDate, getFormattedDateTime } from '@utils/date-utils';
+import { GetAllOrderResponse } from '@models/order';
+import { LoaderService } from '@services/loader.service';
+import { AlertService } from '@services/alert.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { captureException as sentryCaptureException } from "@sentry/angular";
 
 @Component({
   selector: 'app-home',
@@ -15,6 +20,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   isSkipped: boolean = false;
   activeIndex: number = 0;
   filteredProducts: any[] = [];
+  productsArray:any[]=[]
   products: any;
   isAddEasyOrderVisible: boolean = false;
   isDetailsVisible: boolean = false;
@@ -34,10 +40,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   ];
   orderstabs: any[] = [
     // { count: 4, status: 'Bulk' },
-    { count: 4, status: 'In-Progress' },
-    { count: 4, status: 'Active' },
-    { count: 4, status: 'Completed' },
-    { count: 4, status: 'Archive' },
+    { count: 0, status: 'In-Progress' },
+    { count: 0, status: 'Active' },
+    { count: 0, status: 'Completed' },
+    { count: 0, status: 'Archive' },
   ];
 
   guideKeys: any = [
@@ -46,11 +52,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     { icon: 'pi pi-sync', label: 'Rerun Order' },
   ];
   tableColumns = [
-    { field: 'platforms', header: 'Platform(s)' },
+    { field: 'platformLogo', header: 'Platform(s)' },
     { field: 'address', header: 'Address' },
     // { field: 'date', header: 'Date' },
     { field: 'status', header: 'Status' },
-    { field: 'modified', header: 'Modified' },
+    { field: 'modifiedDate', header: 'Modified' },
   ];
 
   expandtableColumns = [
@@ -67,12 +73,18 @@ export class HomeComponent implements OnInit, OnDestroy {
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
   ];
+
+  private destroyRef = inject(DestroyRef)
+  isLoading = false;
+
   constructor(
     private _router: Router,
     private driver: DriverService,
     private route: ActivatedRoute,
     private http: ActiveOrderService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private loader:LoaderService,
+    private alertMessage:AlertService
   ) {
     new Promise(async (resolve) => {
       const { type } = await firstValueFrom(this.route.queryParams);
@@ -87,8 +99,10 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
   }
   ngOnInit() {
-    this.fetchProduct();
-    this.updateTabCounts();
+  //  this.fetchProduct();
+    // this.updateTabCounts();
+    this.fetchOrders(1)
+    this.fetchCounts()
     const skipChoice = sessionStorage.getItem('skipAddOrder');
     this.isSkipped = skipChoice === 'true';
     this.route.queryParams.subscribe((params: any) => {
@@ -201,7 +215,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
 
     this.activeIndex = index;
-    if (!this.products || !Array.isArray(this.products)) {
+    if (!this.productsArray || !Array.isArray(this.productsArray)) {
       this.filteredProducts = [];
       return;
     }
@@ -209,22 +223,22 @@ export class HomeComponent implements OnInit, OnDestroy {
       // case 0:
       //   this.filteredProducts = this.products.filter(product => product.isInProgress || product.isComplete || product.isActive);
       //   break;
+
       case 0:
-        const newOrderData = localStorage.getItem('New Order');
-        this.filteredProducts = newOrderData
-          ? JSON.parse(newOrderData).filter(
-              (order: { isInProgress: boolean }) => order.isInProgress === true
-            )
-          : [];
+
+        // const newOrderData = localStorage.getItem('New Order');
+        // this.filteredProducts = newOrderData
+        //   ? JSON.parse(newOrderData).filter(
+        //       (order: { isInProgress: boolean }) => order.isInProgress === true
+        //     )
+        //   : [];
+        // this.filteredProducts = this.productsArray.filter(p => p.orderStatus === 1);
+        this.fetchOrders(1)
         break;
       case 1:
-        const isActive = localStorage.getItem('New Order');
-        this.filteredProducts = isActive
-          ? JSON.parse(isActive).filter(
-              (order: { isActive: boolean }) => order.isActive === true
-            )
-          : [];
-      
+    //  this.filteredProducts = this.productsArray.filter(p => p.orderStatus === 2);
+        this.fetchOrders(3)
+
         break;
       case 2:
         const isCompleted = localStorage.getItem('completeOrder');
@@ -233,7 +247,7 @@ export class HomeComponent implements OnInit, OnDestroy {
               (order: { isCompleted: boolean }) => order.isCompleted === true
             )
           : [];
-      
+
         break;
       default:
         this.filteredProducts = [];
@@ -270,16 +284,19 @@ export class HomeComponent implements OnInit, OnDestroy {
     // this.orderstabs[0].count = this.products.length;
     // this.orderstabs[3].count = this.products.filter((product: { isComplete: any; }) =>product.isComplete).length;
 
-    this.orderstabs[0].count = filteredProducts.filter(
-      (product: { isInProgress: boolean }) => product.isInProgress === true
-    ).length;
-    this.orderstabs[1].count = filteredProducts.filter(
-      (product: { isActive: boolean }) => product.isActive === true
-    ).length;
+    // this.orderstabs[0].count = filteredProducts.filter(
+    //   (product: { isInProgress: boolean }) => product.isInProgress === true
+    // ).length;
+    // this.orderstabs[1].count = filteredProducts.filter(
+    //   (product: { isActive: boolean }) => product.isActive === true
+    // ).length;
 
-    this.orderstabs[2].count = filteredCompleteOrderData.filter(
-      (product: { isCompleted: boolean }) => product.isCompleted === true
-    ).length;
+    this.orderstabs[2].count = 0
+
+
+    // filteredCompleteOrderData.filter(
+    //   (product: { isCompleted: boolean }) => product.isCompleted === true
+    // ).length;
 
   }
 
@@ -391,23 +408,69 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  fetchProduct() {
+  fetchOrders(status:number) {
+    this.isLoading = true
     this.http
-      .getProduct()
+      .getOrderList(status)
       .pipe(
-        take(1),
-        map((response: any) => {
-          this.products = response[0];
-          localStorage.setItem('completeOrder', JSON.stringify(this.products))
-        }),
-        catchError((err) => {
-          const error = err.error?.message || 'An unknown error occurred';
-          console.log('Error', error);
-          return EMPTY;
-        })
+        takeUntilDestroyed(this.destroyRef),
+        map(r => r.data??[]),
       )
-      .subscribe();
+      .subscribe({
+        next: (r) => {
+          this.productsArray = r
+          this.filteredProducts =r
+          // this.orderstabs[1].count = r.filter(p => p.orderStatus === 2).length;
+          console.log(r)
+          this.isLoading = false
+        },
+        error: (err) => {
+          this.isLoading = false
+          this.alertMessage.showError(err);
+          sentryCaptureException(err);
+        }
+      });
   }
+
+  fetchCounts() {
+    // this.isLoading = true
+    this.http
+      .getOrderCount()
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        map(r => r.data),
+      )
+      .subscribe({
+        next: (r) => {
+          this.orderstabs[0].count = r["1"];
+          this.orderstabs[1].count = r["2"];
+          // this.isLoading = false
+        },
+        error: (err) => {
+          // this.isLoading = false
+          this.alertMessage.showError(err);
+          sentryCaptureException(err);
+        }
+      });
+  }
+
+  // fetchProduct() {
+  //   this.http
+  //     .getProduct()
+  //     .pipe(
+  //       take(1),
+  //       map((response: any) => {
+  //         this.products = response[0];
+  //         localStorage.setItem('completeOrder', JSON.stringify(this.products))
+  //       }),
+  //       catchError((err) => {
+  //         const error = err.error?.message || 'An unknown error occurred';
+  //         console.log('Error', error);
+  //         return EMPTY;
+  //       })
+  //     )
+  //     .subscribe();
+  // }
 
   onClickArchiveItem($event: any) {
     console.log($event);
@@ -424,16 +487,16 @@ export class HomeComponent implements OnInit, OnDestroy {
         localStorage.setItem('New Order', JSON.stringify(orders));
         if(this.activeIndex == 0){
           this.filteredProducts = orders.filter((order: { isInProgress: boolean }) => order.isInProgress === true);
-          this.orderstabs[0].count = this.filteredProducts.length; 
+          // this.orderstabs[0].count = this.filteredProducts.length;
         }else{
           this.filteredProducts = orders.filter((order: { isActive: boolean }) => order.isActive === true);
-          this.orderstabs[1].count = this.filteredProducts.length; 
+          this.orderstabs[1].count = this.filteredProducts.length;
         }
-     
-      
+
+
         this.messageService.add({
-          severity: 'success', 
-          summary: 'Success', 
+          severity: 'success',
+          summary: 'Success',
           detail: 'In-Progress Order deleted successfully!',
           life: 3000
         });

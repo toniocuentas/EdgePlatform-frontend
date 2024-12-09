@@ -131,8 +131,8 @@
                             <div class="container">
                                 <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
                                     <div class="d-flex w-100 align-items-center">
-                                        <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
-                                        <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6>
+                                        <!-- <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
+                                        <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6> -->
                                         <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)"></p-tabMenu>
                                     </div>
                                     <!-- <i *ngIf="isFromSync" class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i> -->

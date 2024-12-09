@@ -7,6 +7,7 @@ import { HeaderComponent } from './libs/components/header/header.component';
 import { PrivacyPolicyComponent } from './libs/components/privacy-policy/privacy-policy.component';
 import { AboutUsComponent } from './libs/components/about-us/about-us.component';
 import { TermsComponent } from './libs/components/terms/terms.component';
+import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   {
@@ -64,7 +65,8 @@ const routes: Routes = [
         remoteEntry: "http://localhost:4002/remoteEntry.js",
         exposedModule: "./AdacityModule"
       }).then(m => m.AdacityModule).catch(err => console.log(err));
-    }
+    },
+    canActivate: [authGuard]
   },
 
 ];

@@ -1,6 +1,6 @@
 <p-table
   *ngIf="expandTable == false"
-  [value]="data"
+  [value]="isLoading ? loadingData : data"
   [paginator]="paginator"
   [rows]="rows"
   [rowsPerPageOptions]="rowsPerPageOptions"
@@ -8,18 +8,20 @@
   currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
   (onPage)="pageChange($event)"
 >
+  <!-- Table Header -->
   <ng-template pTemplate="header">
     <tr>
       <th *ngIf="showSelectAll">
         <p-checkbox [binary]="true" inputId="binary" [(ngModel)]="checkedAll" />
       </th>
-      <th *ngFor="let col of columns" [ngStyle]="{ 'white-space': 'nowrap' }">
+      <th *ngFor="let col of columns">
         {{ col.header }}
       </th>
       <th *ngIf="!!showActions">Actions</th>
     </tr>
   </ng-template>
 
+  <!-- Table Body -->
   <ng-template pTemplate="body" let-product>
     <tr>
       <td *ngIf="showSelectAll">
@@ -29,15 +31,48 @@
           [ngModel]="checkedAll"
         ></p-checkbox>
       </td>
+
+      <!-- Dynamic Columns -->
       <td
         *ngFor="let col of columns"
-        [innerHTML]="getCellContent(col, product)"
         class="cursor"
         [ngStyle]="{ 'white-space': 'nowrap' }"
-      ></td>
+      >
+        @if (isLoading) {
+          <p-skeleton/>
+        }@else {
+          <ng-container [ngSwitch]="col.field">
+            <span *ngSwitchCase="'platformLogo'">
+              <img class="icons-small mx-1" src="icons/youtube.png" alt="youtube logo">
+            </span>
+            <span *ngSwitchCase="'status'" class="badge bg-warning">
+              {{ product[col.field] }}
+            </span>
+            <!-- <span
+              *ngSwitchCase="'status'"
+              [ngClass]="{
+                'badge bg-warning': product[col.field] === 'In-Progress',
+                'badge bg-success': product[col.field] === 'Completed',
+                'badge bg-secondary': product[col.field] !== 'In-Progress' && product[col.field] !== 'Completed'
+              }"
+            >
+              {{ product[col.field] }}
+            </span> -->
+  
+            <!-- Default Column Content -->
+            <span *ngSwitchDefault>
+              {{ product[col.field] }}
+            </span>
+          </ng-container>
+        }
+      </td>
 
-      <td class="d-flex" *ngIf="!!showActions">
-        <i
+      <!-- Actions Column -->
+      <td class="" *ngIf="!!showActions">
+        @if (isLoading) {
+          <p-skeleton/>
+        }@else {
+          <i
           class="text-primary cursor pi pi-pencil mx-2"
           *ngIf="showEditIcon"
           pTooltip="Edit Item"
@@ -64,7 +99,7 @@
             (showMaximizeIcon && !showSyncIcon) ||
             (showSyncIcon &&
               !product['isComplete'] &&
-              product.isInProgress == false) 
+              product.isInProgress == false)
           "
           pTooltip="Extend Order"
           tooltipPosition="top"
@@ -74,26 +109,29 @@
           class="text-primary cursor pi pi-sync px-2"
           pTooltip="Rerun Order"
           tooltipPosition="top"
-          *ngIf="!!product['isComplete'] && showSyncIcon ||  product.isCompleted == true"  
+          *ngIf="!!product['isComplete'] && showSyncIcon ||  product.isCompleted == true"
           (click)="openDetails(product)"
         ></i>
-        <i
+        <i *ngIf="showEllipsisIcon"
           class="text-primary cursor pi pi-ellipsis-v px-2"
           (click)="onMenuClick($event, product)"
           pTooltip="Menu"
           tooltipPosition="top"
-        >
-        </i>
+        ></i>
+        }
+
       </td>
     </tr>
   </ng-template>
 
+  <!-- Empty Message -->
   <ng-template pTemplate="emptymessage">
     <tr>
       <td colspan="10" class="text-center">No Data Found</td>
     </tr>
   </ng-template>
 </p-table>
+
 
 <p-table
   *ngIf="expandTable"

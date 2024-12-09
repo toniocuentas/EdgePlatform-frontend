@@ -31,18 +31,18 @@
         [parentForm]="loginForm"
       />
   
-        <small
-          class="text-danger"
-          *ngIf="loginForm.get('userName')?.errors?.['required'] && (loginForm.get('userName')?.dirty || loginForm.get('userName')?.touched)"
-        >
-          Username is required.
-        </small>
-        <small
-          class="text-danger"
-          *ngIf="loginForm.get('userName')?.errors?.['email'] && (loginForm.get('userName')?.dirty || loginForm.get('userName')?.touched)"
-        >
-          Please enter a valid email address.
-        </small>
+<!--        <small-->
+<!--          class="text-danger"-->
+<!--          *ngIf="loginForm.get('userName')?.errors?.['required'] && (loginForm.get('userName')?.dirty || loginForm.get('userName')?.touched)"-->
+<!--        >-->
+<!--          Username is required.-->
+<!--        </small>-->
+<!--        <small-->
+<!--          class="text-danger"-->
+<!--          *ngIf="loginForm.get('userName')?.errors?.['email'] && (loginForm.get('userName')?.dirty || loginForm.get('userName')?.touched)"-->
+<!--        >-->
+<!--          Please enter a valid email address.-->
+<!--        </small>-->
       </div>
       <div class="d-flex flex-column w-100 mt-3">
         <app-input
@@ -54,18 +54,18 @@
         clientError="Password required *"
         [parentForm]="loginForm"
       ></app-input>
-        <small
-          class="text-danger"
-          *ngIf="loginForm.get('password')?.errors?.['required'] && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)"
-        >
-          Password is required.
-        </small>
-        <small
-          class="text-danger"
-          *ngIf="loginForm.get('password')?.errors?.['minlength'] && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)"
-        >
-          Password must be at least 7 characters long.
-        </small>
+<!--        <small-->
+<!--          class="text-danger"-->
+<!--          *ngIf="loginForm.get('password')?.errors?.['required'] && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)"-->
+<!--        >-->
+<!--          Password is required.-->
+<!--        </small>-->
+<!--        <small-->
+<!--          class="text-danger"-->
+<!--          *ngIf="loginForm.get('password')?.errors?.['minlength'] && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)"-->
+<!--        >-->
+<!--          Password must be at least 7 characters long.-->
+<!--        </small>-->
       </div>
     }
 

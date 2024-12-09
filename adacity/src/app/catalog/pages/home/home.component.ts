@@ -1,14 +1,15 @@
 import {
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   ElementRef,
+  inject,
   OnInit,
   ViewChild,
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem, MessageService } from 'primeng/api';
-import { RealEstateListing, RealEstateListingResponse } from '@models/catalog';
 import { EMPTY, catchError, map, take } from 'rxjs';
 import { DriverService } from '@services/driver.service';
 import { ActiveOrderService } from '@services/active-order.service';
@@ -18,6 +19,8 @@ import { CatalogService } from '@services/catalog.service';
 import { AlertService } from '@services/alert.service';
 import { RealEstateAgentService } from '@services/real-estate-agent.service';
 import { RealEstateAgentResponse } from '@models/agent';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RealEstateListingModel } from '@models/catalog';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -42,28 +45,35 @@ export class HomeComponent implements OnInit {
   selectedOrientation: string = 'horizontal';
   verticalUploadImageArray: any = [];
   horizontalUploadImageArray: any = [];
-  listings!: RealEstateListing;
+  listings!: RealEstateListingModel;
   searchKeyword: string = '';
+  agentObj:any;
+  dfListingID!:number;
+  listingID!:number;
   @ViewChild('fileInput') fileInput!: ElementRef;
   guideKeys: any = [
     { icon: 'pi pi-pencil', label: 'Edit Item' },
     { icon: 'pi pi-plus', label: 'Create Order' },
-    { icon: 'pi pi-ellipsis-v', label: 'View more option' },
+    // { icon: 'pi pi-ellipsis-v', label: 'View more option' },
   ];
   tableColumns = [
     { field: 'agentName', header: 'Agent Name' },
+    { field: 'mlsNumber', header: 'MLS Number' },
     { field: 'address', header: 'Address' },
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
   ];
   easyOrderColumns = [
     { field: 'agentName', header: 'Agent Name' },
+    { field: 'mlsNumber', header: 'MLS Number' },
     { field: 'address', header: 'Address' },
     { field: 'city', header: 'City' },
     { field: 'price', header: 'Price' },
   ];
   driverCurrentIndex = 0;
-
+  private destroyRef = inject(DestroyRef);
+  isLoading = false;
+  isTabsLoading = false
 
   constructor(
     private _router: Router,
@@ -235,6 +245,12 @@ export class HomeComponent implements OnInit {
     this.isAddEasyOrderVisible = true;
   }
 
+  onDialogHide() {
+    this.realEstateListingForm.reset(); // Resets the form to its initial state
+    this.realEstateListingForm.markAsPristine();
+    this.realEstateListingForm.markAsUntouched();
+  }
+
   searchTable(): void {
     if (this.searchKeyword.trim()) {
       this.products = this.products.filter((product: Record<string, any>) =>
@@ -254,48 +270,107 @@ export class HomeComponent implements OnInit {
   }
 
   onClickAddIcon(product:any) {
-    this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { orderId: product.id ,createOrderType:true }  });
+    this.httpcatalog
+      .checkDfListing(product.dfListingID,product.listingID)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (r) => {
+          debugger
+          if (r.isSuccess) {
+            this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { id: product.listingID ,createOrderType:true, dfListingID: product.dfListingID }  });
+          } else {
+            this.toastmessage.add({severity:'warn', summary:'Warning', detail: r.message})
+          }
+        },
+        error: (r) => {
+          this.toastmessage.add({severity:'error', summary:'Error', detail: r.message})
+        }
+      });
   }
 
   onClickEdit(product: any) {
-    this.fetchById(product.agentID)
-    // const yearBuiltDate = new Date(product.YearBuilt);
-    // this.realEstateListingForm.patchValue({
-    //   DatafeedListing: product.DatafeedListing,
-    //   // DfListingID: product.DfListingID,
-    //   agentName: product.agentName,
-    //   MLSNumber: product.MLSNumber,
-    //   address: product.address,
-    //   city: product.city,
-    //   State: product.State,
-    //   Zip: product.Zip,
-    //   Bedrooms: product.Bedrooms,
-    //   Bathrooms: product.Bathrooms,
-    //   HalfBaths: product.HalfBaths,
-    //   price: product.price,
-    //   DisplayPrice: product.DisplayPrice,
-    //   MarketingText: product.MarketingText,
-    //   YearBuilt: yearBuiltDate,
-    //   SQFT: product.SQFT,
-    //   // Active: product.Active,
-    //   WaterFront: product.WaterFront,
-    //   Luxury: product.Luxury,
-    //   PropertyPage: product.PropertyPage,
-    //   Notes: product.Notes,
-    //   id: product.id,
-    // });
-    // this.horizontalUploadImageArray = product.horizontalImage;
-    // this.verticalUploadImageArray = product.verticalImage;
-    // this.listingEventType = false;
-    // this.realEstateListingForm.markAsPristine();
-    // this.realEstateListingForm.markAsUntouched();
-    // this.showAddListingDialog();
+    this.loader.start()
+    this.httpcatalog
+      .getListingById(product.listingID)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        map((r) => r.data),
+      )
+      .subscribe({
+        next: (r) => {
+          debugger      
+          this.listingID = r.listingID;
+          this.dfListingID = r.dfListingID;
+
+          this.realEstateListingForm.patchValue({
+            DatafeedListing: r.datafeedListing === 1,
+            DfListingID: r.dfListingID,
+            agentName: r.agent,
+            MLSNumber: r.mlsNumber,
+            address: r.address,
+            city: r.city,
+            State: r.state,
+            Zip: r.zip,
+            Bedrooms: r.bedrooms,
+            Bathrooms: r.bathrooms,
+            HalfBaths: r.halfBaths,
+            price: r.numPrice?.trim() || '',
+            DisplayPrice: r.displayPrice === 1,
+            MarketingText: r.marketingText,
+            YearBuilt: r.yearBuilt,
+            SQFT: r.sqft,
+            // Active: product.Active,
+            WaterFront: r.waterFront === 1,
+            Luxury: r.luxury === 1,
+            PropertyPage: r.propertyPage,
+            Notes: r.notes,
+            id: r.listingID,
+          });
+          this.fetchAgent(r.agentID);
+          if (r.datafeedListing === 1) {
+            this.httpcatalog.getImageListByDF(r.dfListingID).pipe(takeUntilDestroyed(this.destroyRef), map(r => r.data)).subscribe({
+              next: (r) => {
+                this.horizontalUploadImageArray = r.images
+              }
+            })
+          }
+
+          this.horizontalUploadImageArray = product.horizontalImage;
+          this.verticalUploadImageArray = product.verticalImage;
+          this.listingEventType = false;
+          this.realEstateListingForm.markAsPristine();
+          this.realEstateListingForm.markAsUntouched();
+          if (this.isComingFromDataFeedListing()) {
+            this.realEstateListingForm.disable();
+          }
+          this.showAddListingDialog();
+          this.loader.stop()
+        },
+        error: (err) => {
+          debugger;
+          this.loader.stop()
+          this.alertMessage.showError(err)
+        }
+      });
+  }
+
+  getFormHeader() {
+    if (this.realEstateListingForm.get('DatafeedListing')?.value) {
+      return 'Real Estate Listing'
+    }
+    return this.listingEventType == true ? 'Add' : 'Edit'
+  }
+
+  isComingFromDataFeedListing() {
+    return this.realEstateListingForm.controls['DatafeedListing'].value
   }
 
   handleCTAClick(eventType: any) {
     this.listingEventType = eventType;
     if(eventType){
-      this.fetchAgent()
+      this.fetchAgent(0)
     }
     if (this.isFromAddMoreListing) {
       this.isAddEasyOrderVisible = true;
@@ -316,7 +391,7 @@ export class HomeComponent implements OnInit {
    const secondaryAgent = this.realEstateListingForm.controls['primaryAgent'].value
     const formData = new FormData();
     formData.append('DatafeedListing', this.realEstateListingForm.controls['DatafeedListing'].value  == true ? '1' :'0');
-    formData.append('DfListingID', primaryAgent.agentID);
+    formData.append('DfListingID', primaryAgent.dfListingID);
     formData.append('AgentID', primaryAgent.agentID);
     formData.append('EntityID', this.activeItem?.id ?? '');
     formData.append('MLSNumber', this.realEstateListingForm.controls['MLSNumber'].value);
@@ -387,36 +462,54 @@ export class HomeComponent implements OnInit {
 
 
   createOrder(type: any){
-    this.listings = this.realEstateListingForm.value;
-    const object = {
-      ...this.listings,
-      horizontalImage: this.horizontalUploadImageArray,
-      verticalImage: this.verticalUploadImageArray,
-      catelogCategory:this.activeItem
-    };
-
-    if (type === true) {
-      const uniqueId = Date.now().toString();
-      this.realEstateListingForm.get('id')?.setValue(uniqueId);
-      object['id'] = uniqueId;
-      this.products.push(object);
-    } else {
-      const idToUpdate = this.realEstateListingForm.get('id')?.value;
-      const index = this.products.findIndex(
-        (product: any) => product.id === idToUpdate
-      );
-      if (index !== -1) {
-        this.products[index] = { ...this.products[index], ...object };
+    this.httpcatalog
+    .checkDfListing(this.dfListingID,this.listingID)
+    .pipe(
+      takeUntilDestroyed(this.destroyRef),
+    )
+    .subscribe({
+      next: (r) => {
+        debugger
+        if (r.isSuccess) {
+          this.listings = this.realEstateListingForm.value;
+          const object: any = {
+            ...this.listings,
+            horizontalImage: this.horizontalUploadImageArray,
+            verticalImage: this.verticalUploadImageArray,
+            catelogCategory:this.activeItem
+          };
+      
+          if (type === true) {
+            const uniqueId = Date.now().toString();
+            this.realEstateListingForm.get('id')?.setValue(uniqueId);
+            object['id'] = uniqueId;
+            this.products.push(object);
+          } else {
+            const idToUpdate = this.realEstateListingForm.get('id')?.value;
+            const index = this.products.findIndex(
+              (product: any) => product.id === idToUpdate
+            );
+            if (index !== -1) {
+              this.products[index] = { ...this.products[index], ...object };
+            }
+          }
+          localStorage.setItem(
+            'RealEstateListingFormData',
+            JSON.stringify(this.products)
+          );
+      
+          this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { id: this.realEstateListingForm.get('id')?.value ,createOrderType:true }  });
+          
+        } else {
+          this.toastmessage.add({severity:'warn', summary:'Warning', detail: r.message})
+        }
+      },
+      error: (r) => {
+        this.toastmessage.add({severity:'error', summary:'Error', detail: r.message})
       }
-    }
-    localStorage.setItem(
-      'RealEstateListingFormData',
-      JSON.stringify(this.products)
-    );
+    });
+   }
 
-    this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { orderId: this.realEstateListingForm.get('id')?.value ,createOrderType:true }  });
- 
-  }
 
 
    updateForm(){
@@ -483,59 +576,50 @@ export class HomeComponent implements OnInit {
   }
 
 
-  fetchAgent(){
-    this.loader.start()
+  fetchAgent(selectedAgentId: number) {
+    this.isLoading = true;
+    
     this.httpRealEstateAgent
       .getAllAgent()
       .pipe(
-        map((response:RealEstateAgentResponse ) => {
-          this.loader.stop()
-          if(response.isSuccess){
-            this.agents= response.data
-           }else{
-            this.alertMessage.showErrorMsg(response.message)
-           }
-        }),
-        catchError((err) => {
-          this.loader.stop()
-             this.alertMessage.showError(err)
-          return EMPTY;
-        })
+        takeUntilDestroyed(this.destroyRef),
+        map((r) => 
+          r.data.map((agent: { firstName: any; lastName: any; }) => ({
+            ...agent,
+            fullName: `${agent.firstName} ${agent.lastName}`  // Add fullName property
+          }))
+        )
       )
-      .subscribe();
+      .subscribe({
+        next: (r) => {
+          this.agents = r;
+          this.isLoading = false;
+  
+          // Set the selected agent by agentID
+          const selectedAgent = this.agents.find(agent => agent.agentID === selectedAgentId);
+          if (selectedAgent) {
+            this.agentObj = selectedAgent;
+            this.realEstateListingForm.patchValue({ primaryAgent: selectedAgent });
+          } else {
+            this.alertMessage.showError('Selected agent not found.');
+          }
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.alertMessage.showError(err);
+        }
+      });
   }
+  
 
-
-  fetchById(agentID:any){
-    this.loader.start()
-    this.httpcatalog
-      .getListingById(agentID)
-      .pipe(
-        map((response:RealEstateListingResponse) => {
-          this.loader.stop()
-          if(response.isSuccess){
-            this.loader.stop()
-            console.log(response.data)
-           }else{
-            this.alertMessage.showErrorMsg(response.message)
-           }
-        }),
-        catchError((err) => {
-          this.loader.stop()
-             this.alertMessage.showError(err)
-          return EMPTY;
-        })
-      )
-      .subscribe();
-  }
 
   fetch(){
-    this.loader.start()
+    this.isLoading = true
     this.httpcatalog
       .getAllListing()
       .pipe(
-        map((response:RealEstateListingResponse ) => {
-          this.loader.stop()
+        map((response) => {
+          this.isLoading = false
           if(response.isSuccess){
            this.products = response.data
            }else{
@@ -543,7 +627,7 @@ export class HomeComponent implements OnInit {
            }
         }),
         catchError((err) => {
-          this.loader.stop()
+          this.isLoading = false
              this.alertMessage.showError(err)
           return EMPTY;
         })
@@ -552,12 +636,12 @@ export class HomeComponent implements OnInit {
   }
 
   fetchTabs() {
-    this.loader.start();
+    this.isTabsLoading = true
     this.httpActive
       .getCategoryList()
       .pipe(
         map((response: any) => {
-          this.loader.stop();
+          this.isTabsLoading = false
          if(response.isSuccess){
           this.tabsCategories = response.data.map((item: any,index: number) => ({
             id: item.entityID,
@@ -571,7 +655,7 @@ export class HomeComponent implements OnInit {
         
         }),
         catchError((err) => {
-          this.loader.stop();
+          this.isTabsLoading = false
           this.alertMessage.showError(err);
           return EMPTY;
         })

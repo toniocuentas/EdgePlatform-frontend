@@ -33,6 +33,9 @@ input[type="number"]::-webkit-outer-spin-button {
     border-bottom-right-radius: 0px;
     border-top-right-radius: 0px;
   }
+.password-input::-ms-reveal {
+  display: none;
+}
 
   ::ng-deep{.p-inputmask{
    width: 100%;

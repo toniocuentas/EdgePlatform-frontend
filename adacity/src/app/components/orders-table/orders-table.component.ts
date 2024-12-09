@@ -1,3 +1,4 @@
+import { CurrencyPipe } from '@angular/common';
 import {
   Component,
   EventEmitter,
@@ -18,6 +19,7 @@ import { Menu } from 'primeng/menu';
 export class OrdersTableComponent {
   @ViewChild('menu') menu!: Menu;
   itemsMenu: MenuItem[] | undefined;
+  loadingData: any[] = [{}, {}, {}, {}, {}]
   @Input() data: any[] = [];
   @Input() rows: number = 5;
   @Input() paginator: boolean = true;
@@ -36,6 +38,8 @@ export class OrdersTableComponent {
   @Input() checkedAll: boolean = false;
   @Input() showAchiveIcon:boolean = false
   @Input() showDeleteIcon:boolean = false
+  @Input() showEllipsisIcon:boolean = true
+  @Input() isLoading = true 
   @Output() clickRow: EventEmitter<boolean> = new EventEmitter();
   @Output() clickAddIcon: EventEmitter<boolean> = new EventEmitter();
   @Output() clickEditIcon: EventEmitter<boolean> = new EventEmitter();
@@ -117,6 +121,11 @@ export class OrdersTableComponent {
         return product.platforms;
       }
     }
+
+    if (col.field === 'price') {
+      return `$${product[col.field] }`
+    }
+
     return product[col.field] || '';
   }
 

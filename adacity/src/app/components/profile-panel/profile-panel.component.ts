@@ -23,24 +23,21 @@ export class ProfilePanelComponent {
 
   }
   ngOnInit(): void {
-
-
   }
-
-
 
   logOut(){
     this.authService.logOut();
     this.messageService.add({
       severity: 'success',
       summary: 'Logout Successful',
-      detail: 'You have successfully logged out.'
+      detail: 'You have successfully logged out.',
+      life: 1000
     });
     setTimeout(() => {
       if(this.type == 'header'){
         this._router.navigate(['/home'])
       }
-    }, 1000);
+    }, 500);
 
 
   }

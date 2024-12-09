@@ -3,8 +3,8 @@
     <p-checkbox name="DatafeedListing" 
     [formControlName]="formControlName"
     binary="{{binary}}"
-    name="{{name}}"></p-checkbox>
-    <label for="">{{ label }}</label>
-
-    </div>
+    name="{{name}}"
+    [inputId]="name" />
+    <label [for]="name">{{ label }}</label>
+</div>
 

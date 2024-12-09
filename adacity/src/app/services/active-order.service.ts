@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { GetAllOrderResponse } from '@models/order';
 import { BACKEND_API_URL } from '@utils/constants';
 import { BehaviorSubject, Observable } from 'rxjs';
 
@@ -35,28 +36,6 @@ export interface EntityModel {
   providedIn: 'root'
 })
 export class ActiveOrderService {
-  platform = [
-    { id: 0, name: 'Youtube' },
-    // { id: 1, name: 'Instagram' },
-    // { id: 2, name: 'Twitter' },
-    // { id: 3, name: 'Facebook' },
-    // { id: 4, name: 'LinkedIn' },
-    // { id: 5, name: 'TikTok' },
-    // { id: 6, name: 'Snapchat' },
-    // { id: 7, name: 'Pinterest' },
-    // { id: 8, name: 'Reddit' },
-    // { id: 9, name: 'Twitch' },
-    // { id: 10, name: 'WhatsApp' },
-    // { id: 11, name: 'Telegram' },
-    // { id: 12, name: 'Discord' },
-    // { id: 13, name: 'Vimeo' },
-    // { id: 14, name: 'WeChat' },
-    // { id: 15, name: 'Tumblr' },
-    // { id: 16, name: 'Flickr' },
-    // { id: 17, name: 'Quora' },
-    // { id: 18, name: 'MySpace' },
-    // { id: 19, name: 'Meetup' }
-  ];
 
 
   categoriesList = [
@@ -65,69 +44,6 @@ export class ActiveOrderService {
     // { id: 2, label: 'Real State Team', icon: '' },
     // { id: 3, label: 'Broker', icon: '' },
     // { id: 4, label: 'Office', icon: '' }
-  ];
-
-  adTemplateList = [
-    {
-      id: 1,
-      name: 'Social Media Campaign',
-      icon: '',
-      description: `Social Media Campaign is designed to increase brand awareness. 
-                    It utilizes platforms like Facebook, Instagram, and Twitter. 
-                    Campaigns include targeted ads and organic posts. 
-                    Goals focus on engaging followers and driving traffic. 
-                    Hashtags and creative visuals amplify reach. 
-                    Content is tailored to platform-specific audiences. 
-                    Tracking metrics like clicks and views is key. 
-                    Regular updates ensure content stays relevant. 
-                    A/B testing optimizes campaign effectiveness. 
-                    Builds long-term relationships with the audience.`,
-      click: 120,
-      views: 1500,
-      impressions: 3000,
-      videoId:1,
-      video:'order-main.png'
-    },
-    {
-      id: 2,
-      name: 'Video Ad Showcase',
-      icon: '',
-      description: `Video Ad Showcase delivers captivating video content. 
-                    It highlights products through dynamic storytelling. 
-                    Perfect for platforms like YouTube and TikTok. 
-                    Short, engaging videos catch user attention quickly. 
-                    Emphasis on product features and benefits. 
-                    Uses high-quality visuals and soundtracks. 
-                    Calls-to-action encourage immediate responses. 
-                    Analytics help measure viewer engagement. 
-                    Retargeting improves conversion rates. 
-                    Builds trust and enhances brand image.`,
-      click: 200,
-      views: 2500,
-      impressions: 5000,
-      videoId:2,
-      video:'order-main.png'
-    },
-    {
-      id: 3,
-      name: 'Facebook Ad Showcase',
-      icon: '',
-      description: `Facebook Ad Showcase targets a specific audience. 
-                    Uses advanced demographic and interest filters. 
-                    Ads include carousel, video, and single image formats. 
-                    Optimized for mobile and desktop users. 
-                    Offers real-time engagement and performance tracking. 
-                    Campaigns are tailored to business objectives. 
-                    Focus on increasing conversions and leads. 
-                    Split testing ensures maximum ROI. 
-                    Easy integration with Facebook Pixel for tracking. 
-                    Strengthens brand presence on social media.`,
-      click: 180,
-      views: 2200,
-      impressions: 4500,
-      videoId:3,
-      video:'no-found-video.png'
-    },
   ];
 
   products = [
@@ -421,13 +337,8 @@ export class ActiveOrderService {
 
   private http = inject(HttpClient)
 
-  private platformSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.platform);
-  public platforms$: Observable<any[]> = this.platformSubject.asObservable();
   private categoryListSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.categoriesList);
-  public categoryList$: Observable<any[]> = this.categoryListSubject.asObservable();
-
-  private adTemplateListSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.adTemplateList);
-  public adTemplateListSubject$: Observable<any[]> = this.adTemplateListSubject.asObservable();
+  public categoryList$: Observable<any[]> = this.categoryListSubject.asObservable();;
 
   private productSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.products);
   public productSubject$: Observable<any[]> = this.productSubject.asObservable();
@@ -443,25 +354,38 @@ export class ActiveOrderService {
     return this.http.get<GetAllEntitiesResponse>(`${BACKEND_API_URL}/Entities/GetAll`);
   }
 
+  getOrderList(status: number) {
+    return this.http.get<GetAllOrderResponse>(`${BACKEND_API_URL}/Orders/GetAll/${status}`);
+  }
+  getOrderCount() {
+    return this.http.get<any>(`${BACKEND_API_URL}/Orders/GetAllOrderStatusesCounts`);
+  }
+  create(formdata:any) {
+    return this.http.post(`${BACKEND_API_URL}/Orders/CreatePersonalizedOrder`,formdata);
+  }
+  updateEdgeListingImages(formdata:any) {
+    return this.http.patch(`${BACKEND_API_URL}/RealEstateListing/UpdateEdgeListingImages`,formdata);
+  }
   public getTemplateList(): Observable<any> {
     return this.http.get(`${BACKEND_API_URL}/AdTemplates/GetAll`);
   }
-
-  getAdTemplate(): Observable<any[]> {
-    return this.adTemplateListSubject$;
+  createVideo(formdata:any) {
+    return this.http.post(`${BACKEND_API_URL}/EdgeApi/CreateVideoAsync`,formdata);
   }
+
+  getEdgeVideoDetails(listingId:number) {
+    return this.http.get(`${BACKEND_API_URL}/EdgeApi/GetVideoDetails?ListingId=${listingId}`);
+  }
+  createYtAd(formData:any){
+    return this.http.post(`${BACKEND_API_URL}/EdgeApi/CreateYTAd`,formData);
+  }
+
 
   getProduct(): Observable<any[]> {
     return this.productSubject$;
   }
 
 
-
-  // assignRandomIds(): void {
-  //   this.products.forEach(product => {
-  //     product.bulkOrderId = ` ${this.generateRandomId()} | ${this.generateRandomOrderNumber()} | $50`;
-  //   });
-  // }
 
   saveNewOrder(formdata: any) {
     const existingOrders = JSON.parse(localStorage.getItem('New Order') || '[]');

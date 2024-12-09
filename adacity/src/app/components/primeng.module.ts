@@ -45,6 +45,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { PanelModule } from 'primeng/panel';
+import { SkeletonModule } from 'primeng/skeleton';
 const modules = [
   AccordionModule,
   AutoCompleteModule,
@@ -91,6 +92,7 @@ const modules = [
   ProgressSpinnerModule,
   PanelModule,
   OverlayPanelModule,
+  SkeletonModule,
 ];
 
 @NgModule({

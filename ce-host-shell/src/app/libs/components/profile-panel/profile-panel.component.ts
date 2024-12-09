@@ -32,11 +32,12 @@ export class ProfilePanelComponent {
     this.messageService.add({
       severity: 'success',
       summary: 'Logout Successful',
-      detail: 'You have successfully logged out.'
+      detail: 'You have successfully logged out.',
+      life: 1000 
     });
     setTimeout(() => {
       this._router.navigate(['/home']);
-    }, 1000);
+    }, 500);
   }
   
 

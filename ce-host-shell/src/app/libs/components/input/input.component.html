@@ -29,7 +29,7 @@
         class="pi"
         [ngClass]="isPasswordVisible ? 'pi-eye' : 'pi-eye-slash'"
         (click)="togglePasswordVisibility()"
-        style="cursor: pointer"
+        style="cursor: pointer; border: none"
       ></i>
     </p-inputGroupAddon>
   </p-inputGroup>
@@ -52,9 +52,11 @@
   <!-- Error message -->
   <div *ngIf="isInvalid" class="text-danger">
     <p *ngIf="control?.errors?.['required']">{{ clientError }}</p>
+    <p *ngIf="control?.hasError('email') && control?.touched">
+      Please enter a valid email address *
+    </p>
     <p *ngIf="control?.errors?.['minlength']">
-      Minimum length of {{control?.errors?.['minlength'].requiredLength }} is
-      required *
+      Password must be at least {{control?.errors?.['minlength'].requiredLength }} characters long *
     </p>
 
     <p
@@ -77,7 +79,7 @@
     >
       At least one number is required *
     </p>
-    <p *ngIf="control?.errors?.['passwordMismatch']">Password do not match *</p>
+    <p *ngIf="control?.errors?.['passwordMismatch']">Passwords do not match *</p>
 
     <p *ngIf="control?.errors?.['message']">{{control?.errors?.['message']}}</p>
   </div>

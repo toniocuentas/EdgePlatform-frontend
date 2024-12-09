@@ -12,7 +12,7 @@ import { authInterceptor } from './interceptors/token.interceptor';
 import { APP_INITIALIZER, ErrorHandler } from "@angular/core";
 import { Router } from "@angular/router";
 import * as Sentry from "@sentry/angular";
-
+import { cacheInterceptor } from './interceptors/cache.interceptor';
 @NgModule({
   declarations: [
     AppComponent,

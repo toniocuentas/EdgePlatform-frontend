@@ -1,14 +1,16 @@
 <div class="container-fluid main-container d-flex ps-0">
-  <p-toast />
   <!-- <app-sidebar></app-sidebar> -->
   <div class="container-fluid content-bag">
     <!-- <app-header [title]="'Catalog'"></app-header> -->
     <div class="table-container-card w-100 mt-2 pt-5">
-      <p-tabMenu
+      @if (isTabsLoading) {
+        <p-skeleton/>
+      }@else {<p-tabMenu
         [model]="tabsCategories"
         [activeItem]="activeItem"
         (activeItemChange)="onActiveItemChange($event)"
-      />
+      />}
+      
 
       <div class="w-100 d-flex justify-content-between py-3">
         <div>
@@ -64,40 +66,42 @@
           [showActions]="true"
           [showEditIcon]="true"
           [showAddIcon]="true"
+          [showEllipsisIcon]="false"
+          [isLoading]="isLoading"
         ></app-orders-table>
       </div>
     </div>
     <app-footer [guideKeys]="guideKeys"></app-footer>
     <p-dialog
       [draggable]="false"
-      header="{{
-        this.listingEventType == true ? 'Add' : 'Edit'
-      }} Real Estate Listing"
+      [header]="getFormHeader()"
       [modal]="true"
+      [closable]="true"
+      (onHide)="onDialogHide()"
       [(visible)]="isAddListingVisible"
       [style]="{ width: '70%', 'margin-left': '19rem' }"
-      
-    >
+      >
       <form [formGroup]="realEstateListingForm">
         <div class="row">
           <div class="col-md-6 pb-3">
             <div class="w-100 flex flex-column">
-              <label class="font-semibold mb-2">Primary Agent</label>
-              <p-dropdown 
+              <label class="font-semibold mb-2">Agent</label>
+              <p-dropdown
               [options]="agents"
               placeholder="Select Agent"
-              optionLabel="firstName"
-              [filter]="true" 
-              filterBy="firstName,agentId"
-                    [ngClass]="{
-                      'ng-dirty is-invalid':
-                      realEstateListingForm.get('primaryAgent')?.invalid &&
-                      realEstateListingForm.get('primaryAgent')?.touched
-                    }"
-                    formControlName="primaryAgent"
-                    styleClass="w-100"
-                  >
-              </p-dropdown>
+              optionLabel="fullName"
+              [filter]="true"
+              filterBy="fullName,agentID"
+              [(ngModel)]="agentObj"
+              formControlName="primaryAgent"
+              [ngClass]="{
+                'ng-dirty is-invalid':
+                realEstateListingForm.get('primaryAgent')?.invalid &&
+                realEstateListingForm.get('primaryAgent')?.touched
+              }"
+              styleClass="w-100"
+            >
+            </p-dropdown>
             </div>
           </div>
           <div class="col-md-6 pb-3">
@@ -219,14 +223,13 @@
           <div class="col-md-6 pb-3">
             <div class="w-100 flex flex-column">
               <app-input
-                label="Ad Cost"
+                label="Price"
                 type="text"
                 formControlName="price"
-                placeholder="Ad Cost"
+                placeholder="Price"
                 id="Price"
-                mode="decimal"
                 [isValid]="realEstateListingForm.controls['price'].valid"
-                clientError="Ad cost required *"
+                clientError="Price is required *"
                 [parentForm]="realEstateListingForm"
               >
               </app-input>
@@ -326,14 +329,14 @@
           <div class="col-md-12">
             <div class="w-100 flex flex-column">
               <app-textarea
-                label="Ad Copy"
-                rows="5"
+                label="MLS Remarks"
+                rows="3"
                 formControlName="MarketingText"
-                placeholder="Ad Copy"
+                placeholder="MLS Remarks"
                 [isValid]="
                   realEstateListingForm.controls['MarketingText'].valid
                 "
-                clientError="Ad copy text required *"
+                clientError="MLS Remarks are required *"
                 [parentForm]="realEstateListingForm"
               >
               </app-textarea>
@@ -343,7 +346,7 @@
             <div class="w-100 flex flex-column">
               <app-textarea
                 label="Notes"
-                rows="5"
+                rows="1"
                 formControlName="Notes"
                 placeholder="Notes"
                 [isValid]="realEstateListingForm.controls['Notes'].valid"
@@ -417,82 +420,96 @@
                     </div> -->
         </div>
       </form>
-      <div class="row mt-1 mb-3">
-        <div class="col-md-12">
-          <div class="d-flex mb-3">
-            <label class="font-semibold">Media</label>
-            <div class="d-flex ms-4">
-              <div class="flex align-items-center">
-                <p-radioButton
-                  name="orientation"
-                  inputId="horizontal"
-                  [(ngModel)]="selectedOrientation"
-                  value="horizontal"
-                />
-                <label for="horizontal" class="ml-2">Horizontal</label>
-              </div>
-              <div class="flex align-items-center ms-4">
-                <p-radioButton
-                  name="orientation"
-                  inputId="vertical"
-                  [(ngModel)]="selectedOrientation"
-                  value="vertical"
-                  [disabled]="true"
-                />
-                <label for="vertical" class="ml-2">Vertical</label>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="flex flex-column gap-2 w-100">
-            <div class="d-flex images-container gap-1 flex-wrap w-100">
-              <ng-container *ngIf="selectedOrientation == 'horizontal'">
-                <div
-                  class="stepper-grid-images"
-                  *ngFor="let item of horizontalUploadImageArray; let i = index"
-                >
-                  <img [src]="item.image" alt="" />
-                </div>
-              </ng-container>
-              <ng-container *ngIf="selectedOrientation == 'vertical'">
-                <div
-                  class="stepper-grid-images"
-                  *ngFor="let item of verticalUploadImageArray; let i = index"
-                >
-                  <img [src]="item.image" alt="" />
-                </div>
-              </ng-container>
 
-              <div class="upload-img" (click)="triggerFileInput()">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="60"
-                  height="60"
-                  viewBox="0 0 60 60"
-                  fill="none"
-                >
-                  <path
-                    d="M43.5423 29.7913C42.9345 29.7913 42.3516 30.0328 41.9219 30.4625C41.4921 30.8923 41.2506 31.4752 41.2506 32.083V32.9538L37.859 29.5621C36.6614 28.374 35.0428 27.7073 33.3559 27.7073C31.6689 27.7073 30.0503 28.374 28.8527 29.5621L27.2486 31.1663L21.5652 25.483C20.3509 24.3271 18.7386 23.6824 17.0621 23.6824C15.3856 23.6824 13.7733 24.3271 12.559 25.483L9.16732 28.8746V16.0413C9.16732 15.4335 9.40876 14.8506 9.83853 14.4209C10.2683 13.9911 10.8512 13.7496 11.459 13.7496H27.5006C28.1084 13.7496 28.6913 13.5082 29.1211 13.0784C29.5509 12.6487 29.7923 12.0658 29.7923 11.458C29.7923 10.8502 29.5509 10.2673 29.1211 9.83752C28.6913 9.40775 28.1084 9.16631 27.5006 9.16631H11.459C9.63562 9.16631 7.88694 9.89064 6.59763 11.1799C5.30831 12.4693 4.58398 14.2179 4.58398 16.0413V43.5413C4.58398 45.3647 5.30831 47.1134 6.59763 48.4027C7.88694 49.692 9.63562 50.4163 11.459 50.4163H38.959C40.7823 50.4163 42.531 49.692 43.8203 48.4027C45.1097 47.1134 45.834 45.3647 45.834 43.5413V32.083C45.834 31.4752 45.5925 30.8923 45.1628 30.4625C44.733 30.0328 44.1501 29.7913 43.5423 29.7913ZM11.459 45.833C10.8512 45.833 10.2683 45.5915 9.83853 45.1618C9.40876 44.732 9.16732 44.1491 9.16732 43.5413V35.3601L15.8132 28.7142C16.1498 28.3934 16.597 28.2144 17.0621 28.2144C17.5272 28.2144 17.9744 28.3934 18.3111 28.7142L25.5756 35.9788L35.4298 45.833H11.459ZM41.2506 43.5413C41.2474 43.98 41.1027 44.4059 40.8381 44.7559L30.5027 34.3746L32.1069 32.7705C32.2712 32.6028 32.4673 32.4696 32.6837 32.3786C32.9002 32.2877 33.1326 32.2408 33.3673 32.2408C33.6021 32.2408 33.8345 32.2877 34.0509 32.3786C34.2673 32.4696 34.4634 32.6028 34.6277 32.7705L41.2506 39.4392V43.5413ZM52.0444 9.83089L45.1694 2.95589C44.9515 2.74726 44.6945 2.58371 44.4131 2.47464C43.8552 2.24543 43.2294 2.24543 42.6715 2.47464C42.3902 2.58371 42.1332 2.74726 41.9152 2.95589L35.0402 9.83089C34.8266 10.0446 34.6571 10.2982 34.5414 10.5774C34.4258 10.8566 34.3663 11.1558 34.3663 11.458C34.3663 12.0682 34.6087 12.6535 35.0402 13.0851C35.4718 13.5166 36.057 13.759 36.6673 13.759C37.2776 13.759 37.8629 13.5166 38.2944 13.0851L41.2506 10.1059V22.9163C41.2506 23.5241 41.4921 24.107 41.9219 24.5368C42.3516 24.9665 42.9345 25.208 43.5423 25.208C44.1501 25.208 44.733 24.9665 45.1628 24.5368C45.5925 24.107 45.834 23.5241 45.834 22.9163V10.1059L48.7902 13.0851C49.0033 13.2999 49.2567 13.4703 49.536 13.5867C49.8153 13.703 50.1148 13.7629 50.4173 13.7629C50.7198 13.7629 51.0194 13.703 51.2986 13.5867C51.5779 13.4703 51.8314 13.2999 52.0444 13.0851C52.2592 12.872 52.4297 12.6186 52.546 12.3393C52.6624 12.06 52.7223 11.7605 52.7223 11.458C52.7223 11.1554 52.6624 10.8559 52.546 10.5767C52.4297 10.2974 52.2592 10.0439 52.0444 9.83089Z"
-                    fill="#E04E08"
+      @if (realEstateListingForm.get('DatafeedListing')?.value) {
+        <div class="d-flex images-container gap-1 flex-wrap w-100 mb-3 mt-1">
+          <div
+            class="stepper-grid-images"
+            *ngFor="let item of horizontalUploadImageArray; let i = index"
+          >
+            <img [src]="item.rawPath" alt="" />
+          </div>
+        </div>
+      } @else {
+        <div class="row mt-1 mb-3">
+          <div class="col-md-12">
+            <div class="d-flex mb-3">
+              <label class="font-semibold">Media</label>
+              <div class="d-flex ms-4">
+                <div class="flex align-items-center">
+                  <p-radioButton
+                    name="orientation"
+                    inputId="horizontal"
+                    [(ngModel)]="selectedOrientation"
+                    value="horizontal"
                   />
-                </svg>
-                <input
-                  multiple
-                  type="file"
-                  #fileInput
-                  style="display: none"
-                  (change)="onFileSelected($event)"
-                />
-                <span
-                  >Drop files here or<br />
-                  click to upload.</span
-                >
+                  <label for="horizontal" class="ml-2">Horizontal</label>
+                </div>
+                <div class="flex align-items-center ms-4">
+                  <p-radioButton
+                    name="orientation"
+                    inputId="vertical"
+                    [(ngModel)]="selectedOrientation"
+                    value="vertical"
+                    [disabled]="true"
+                  />
+                  <label for="vertical" class="ml-2">Vertical</label>
+                </div>
               </div>
             </div>
           </div>
+          <div class="col-md-12">
+            <div class="flex flex-column gap-2 w-100">
+              <div class="d-flex images-container gap-1 flex-wrap w-100">
+                <ng-container *ngIf="selectedOrientation == 'horizontal'">
+                  <div
+                    class="stepper-grid-images"
+                    *ngFor="let item of horizontalUploadImageArray; let i = index"
+                  >
+                    <img [src]="item.rawPath" alt="" />
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="selectedOrientation == 'vertical'">
+                  <div
+                    class="stepper-grid-images"
+                    *ngFor="let item of verticalUploadImageArray; let i = index"
+                  >
+                    <img [src]="item.rawPath" alt="" />
+                  </div>
+                </ng-container>
+  
+                <div class="upload-img" (click)="triggerFileInput()">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="60"
+                    height="60"
+                    viewBox="0 0 60 60"
+                    fill="none"
+                  >
+                    <path
+                      d="M43.5423 29.7913C42.9345 29.7913 42.3516 30.0328 41.9219 30.4625C41.4921 30.8923 41.2506 31.4752 41.2506 32.083V32.9538L37.859 29.5621C36.6614 28.374 35.0428 27.7073 33.3559 27.7073C31.6689 27.7073 30.0503 28.374 28.8527 29.5621L27.2486 31.1663L21.5652 25.483C20.3509 24.3271 18.7386 23.6824 17.0621 23.6824C15.3856 23.6824 13.7733 24.3271 12.559 25.483L9.16732 28.8746V16.0413C9.16732 15.4335 9.40876 14.8506 9.83853 14.4209C10.2683 13.9911 10.8512 13.7496 11.459 13.7496H27.5006C28.1084 13.7496 28.6913 13.5082 29.1211 13.0784C29.5509 12.6487 29.7923 12.0658 29.7923 11.458C29.7923 10.8502 29.5509 10.2673 29.1211 9.83752C28.6913 9.40775 28.1084 9.16631 27.5006 9.16631H11.459C9.63562 9.16631 7.88694 9.89064 6.59763 11.1799C5.30831 12.4693 4.58398 14.2179 4.58398 16.0413V43.5413C4.58398 45.3647 5.30831 47.1134 6.59763 48.4027C7.88694 49.692 9.63562 50.4163 11.459 50.4163H38.959C40.7823 50.4163 42.531 49.692 43.8203 48.4027C45.1097 47.1134 45.834 45.3647 45.834 43.5413V32.083C45.834 31.4752 45.5925 30.8923 45.1628 30.4625C44.733 30.0328 44.1501 29.7913 43.5423 29.7913ZM11.459 45.833C10.8512 45.833 10.2683 45.5915 9.83853 45.1618C9.40876 44.732 9.16732 44.1491 9.16732 43.5413V35.3601L15.8132 28.7142C16.1498 28.3934 16.597 28.2144 17.0621 28.2144C17.5272 28.2144 17.9744 28.3934 18.3111 28.7142L25.5756 35.9788L35.4298 45.833H11.459ZM41.2506 43.5413C41.2474 43.98 41.1027 44.4059 40.8381 44.7559L30.5027 34.3746L32.1069 32.7705C32.2712 32.6028 32.4673 32.4696 32.6837 32.3786C32.9002 32.2877 33.1326 32.2408 33.3673 32.2408C33.6021 32.2408 33.8345 32.2877 34.0509 32.3786C34.2673 32.4696 34.4634 32.6028 34.6277 32.7705L41.2506 39.4392V43.5413ZM52.0444 9.83089L45.1694 2.95589C44.9515 2.74726 44.6945 2.58371 44.4131 2.47464C43.8552 2.24543 43.2294 2.24543 42.6715 2.47464C42.3902 2.58371 42.1332 2.74726 41.9152 2.95589L35.0402 9.83089C34.8266 10.0446 34.6571 10.2982 34.5414 10.5774C34.4258 10.8566 34.3663 11.1558 34.3663 11.458C34.3663 12.0682 34.6087 12.6535 35.0402 13.0851C35.4718 13.5166 36.057 13.759 36.6673 13.759C37.2776 13.759 37.8629 13.5166 38.2944 13.0851L41.2506 10.1059V22.9163C41.2506 23.5241 41.4921 24.107 41.9219 24.5368C42.3516 24.9665 42.9345 25.208 43.5423 25.208C44.1501 25.208 44.733 24.9665 45.1628 24.5368C45.5925 24.107 45.834 23.5241 45.834 22.9163V10.1059L48.7902 13.0851C49.0033 13.2999 49.2567 13.4703 49.536 13.5867C49.8153 13.703 50.1148 13.7629 50.4173 13.7629C50.7198 13.7629 51.0194 13.703 51.2986 13.5867C51.5779 13.4703 51.8314 13.2999 52.0444 13.0851C52.2592 12.872 52.4297 12.6186 52.546 12.3393C52.6624 12.06 52.7223 11.7605 52.7223 11.458C52.7223 11.1554 52.6624 10.8559 52.546 10.5767C52.4297 10.2974 52.2592 10.0439 52.0444 9.83089Z"
+                      fill="#E04E08"
+                    />
+                  </svg>
+                  <input
+                    multiple
+                    type="file"
+                    #fileInput
+                    style="display: none"
+                    (change)="onFileSelected($event)"
+                  />
+                  <span
+                    >Drop files here or<br />
+                    click to upload.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>        
         </div>
-      </div>
+      }
+
+      
       <div class="flex justify-content-end gap-2">
         <p-button
           label="Close"
@@ -502,6 +519,7 @@
         />
         <p-button
           id="save-btn"
+          *ngIf="!isComingFromDataFeedListing()"
           label="{{ this.listingEventType == true ? 'Save' : 'Update' }}"
           [outlined]="true"
           severity="secondary"
@@ -510,11 +528,7 @@
         />
 
         <p-button
-          [disabled]="
-            this.realEstateListingForm.invalid ||
-            (this.horizontalUploadImageArray.length === 0 &&
-              this.verticalUploadImageArray.length === 0)
-          "
+          [disabled]="this.realEstateListingForm.invalid"
           (click)="createOrder(this.listingEventType)"
           label="Create Order"
         />

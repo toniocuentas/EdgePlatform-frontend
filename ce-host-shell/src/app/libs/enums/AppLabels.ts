@@ -11,7 +11,7 @@ export const AppLabels = {
         forgotPassword : "Forgot Password?",
         forgotReset : "Forgot Reset",
         resetPassword : "Reset Password",
-        notReceivedOTP : "Don’t received the email?",
+        notReceivedOTP : "Didn’t receive the email?",
         clickToResend : "Click to resend",
         continue : "Continue",
         backToLogin : "Back to login",

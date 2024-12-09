@@ -18,6 +18,7 @@ import { ProfilePanelComponent } from './profile-panel/profile-panel.component';
 import { AutomationTableComponent } from './automation-table/automation-table.component';
 import { AutomationTemplateComponent } from './automation-template/automation-template.component';
 import { NgxUiLoaderModule } from "ngx-ui-loader";
+import {CdkDropList, CdkDrag} from '@angular/cdk/drag-drop';
 
 const exports = [
   SidebarComponent,
@@ -34,7 +35,9 @@ const exports = [
   ProfilePanelComponent,
   AutomationTableComponent,
   AutomationTemplateComponent,
-  NgxUiLoaderModule
+  NgxUiLoaderModule,
+  CdkDropList,
+  CdkDrag
   
 ];
 
@@ -60,7 +63,9 @@ const exports = [
     FormsModule,
     ReactiveFormsModule,
     CalendarModule,
-    NgxUiLoaderModule
+    NgxUiLoaderModule,
+    CdkDropList,
+    CdkDrag
   ],
   exports: [...exports]
 })
