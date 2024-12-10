@@ -10,7 +10,7 @@ export interface GetAllPlatformsResponse {
     data: PlatformModel[]
     statusCode: number
   }
-  
+
 export interface PlatformModel {
     platformID: number
     name: string
@@ -30,7 +30,7 @@ export interface EntityModel {
     entityID: number
     entityName: string
 }
-  
+
 
 @Injectable({
   providedIn: 'root'
@@ -338,7 +338,7 @@ export class ActiveOrderService {
   private http = inject(HttpClient)
 
   private categoryListSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.categoriesList);
-  public categoryList$: Observable<any[]> = this.categoryListSubject.asObservable();;
+  public categoryList$: Observable<any[]> = this.categoryListSubject.asObservable();
 
   private productSubject: BehaviorSubject<any[]> = new BehaviorSubject(this.products);
   public productSubject$: Observable<any[]> = this.productSubject.asObservable();

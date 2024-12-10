@@ -7,6 +7,7 @@ import { LoaderService } from '@services/loader.service';
 import { ActiveOrderService } from '@services/active-order.service';
 import { AlertService } from '@services/alert.service';
 import { EMPTY, catchError, map } from 'rxjs';
+import {captureException as sentryCaptureException} from "@sentry/angular";
 @Component({
   selector: 'app-review-order',
   templateUrl: './review-order.component.html',
@@ -46,7 +47,7 @@ export class ReviewOrderComponent implements OnInit{
   //   { name: 'Mastercard', code: 'Cat2' },
   //   { name: 'Paypal ', code: 'Cat3' }
   // ];
- 
+
   constructor(
     private _route:ActivatedRoute,
     private _router:Router,
@@ -78,13 +79,13 @@ export class ReviewOrderComponent implements OnInit{
                const reviewOrder = params?.order ? JSON.parse(params.order) : null;
           this.newOrderData = reviewOrder
           }
- 
+
           if (this.newOrderData && this.newOrderData.platform && this.newOrderData.platform.length > 0) {
             this.adList = this.newOrderData.platform[0]?.addList || [];
             this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
           }
- 
-      
+
+
         }else if (this.type == 2){
           if(this.extendOrder == undefined){
             const orderId = params?.order ;
@@ -94,13 +95,13 @@ export class ReviewOrderComponent implements OnInit{
                const reviewOrder = params?.order ? JSON.parse(params.order) : null;
           this.newOrderData = reviewOrder
           }
- 
+
           if (this.newOrderData && this.newOrderData.platform && this.newOrderData.platform.length > 0) {
             this.adList = this.newOrderData.platform[0]?.addList || [];
             this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
           }
         }
-        
+
         if(this.isViewSingleOrder){
           this.disclaimer = 'These stats are approximations and not a guarantee.';
         }
@@ -153,9 +154,9 @@ export class ReviewOrderComponent implements OnInit{
               dateRange: '01/01/2024 - 01/15/2024',
               bugdetAmount:'$250'
             }
-            
+
         ]
-      
+
       },
       {
         label: 'Facebook',
@@ -193,12 +194,12 @@ export class ReviewOrderComponent implements OnInit{
               dateRange: '01/01/2024 - 01/15/2024',
               bugdetAmount:'$250'
             },
-           
-            
+
+
         ]
-      
+
       },
- 
+
       {
         label: 'Instagram',
         icon:'pi pi-instagram',
@@ -227,16 +228,16 @@ export class ReviewOrderComponent implements OnInit{
               dateRange: '01/01/2024 - 01/15/2024',
               bugdetAmount:'$250'
             },
-            
-            
+
+
         ]
-      
+
       },
-     
-      
+
+
     ];
-    
- 
+
+
     this.activeItem = this.items[0];
     if(this.type == null){
       const newOrderData = localStorage.getItem('Review Order');
@@ -246,14 +247,14 @@ export class ReviewOrderComponent implements OnInit{
         this.adList = this.newOrderData.platform[0]?.addList || [];
         this.activeAdItem = this.adList.length > 0 ? this.adList[0] : null;
       }
-      
+
     }
-    
+
     this.confirmOrder = this.fb.group({
       checkDisclimer: [false, Validators.requiredTrue]
     });
-  }  
- 
+  }
+
   showPaymentMethodModal(){
     this.payMethodsList = JSON.parse(localStorage.getItem('paymentMethod') || 'null');
     if(this.payMethodsList){
@@ -268,13 +269,13 @@ export class ReviewOrderComponent implements OnInit{
   onTabChange(event: any) {
     this.activeAdItem = event.item;
   }
- 
+
   editOrder(){
     localStorage.setItem('Review Order', JSON.stringify(this.newOrderData))
     this._router.navigate(['/adacity/active-orders/edit-order'], { queryParams: { orderId: this.newOrderData.orderId } });
- 
+
   }
- 
+
   calculateTotalCost(): number {
     if (this.newOrderData?.platform?.length > 0 && this.newOrderData.platform[0]?.addList) {
       return this.newOrderData.platform[0].addList.reduce((total: number, item: { price: string | number }) => {
@@ -289,16 +290,16 @@ export class ReviewOrderComponent implements OnInit{
     }
     return 0;
   }
-  
+
   onChange($event:any){
   this.selectedPayMethod = $event.value
- 
+
   }
- 
+
   toggleContent(){
     this.showStats = !this.showStats;
   }
-  
+
   reOrderItem(){
     this.isReOrderModalVisible = true;
   }
@@ -312,7 +313,7 @@ export class ReviewOrderComponent implements OnInit{
   onActiveItemChange(event: MenuItem) {
     this.activeItem = event;
   }
- 
+
   getFormattedDate(): string {
     const date = new Date();
     const day = date.getDate().toString().padStart(2, '0');
@@ -320,8 +321,8 @@ export class ReviewOrderComponent implements OnInit{
     const year = date.getFullYear().toString().slice(-2);
     return `${day} ${month} ${year}`;
   }
- 
- 
+
+
   confirmNewOrder() {
      const  order = JSON.parse(localStorage.getItem('Review Order') || '[]');
      const addNewForm = JSON.parse(localStorage.getItem('addNewForm') || '[]');
@@ -332,7 +333,7 @@ export class ReviewOrderComponent implements OnInit{
          adCopy: addNewForm.marketingText,
          targetURL: addNewForm.targetUrl,
          adBudget:  '$'+ order.total.toString()
-      
+
     }
     this.loader.start()
     this.http
@@ -349,11 +350,13 @@ export class ReviewOrderComponent implements OnInit{
             this._router.navigate(['/adacity/active-orders/home'])
           } else {
             this.alertMessage.showError(response)
+            sentryCaptureException(response)
           }
         }),
         catchError((err) => {
           this.loader.stop()
           this.alertMessage.showError(err)
+          sentryCaptureException(err)
           return EMPTY;
         })
       )
@@ -362,7 +365,7 @@ export class ReviewOrderComponent implements OnInit{
     // let orders: any[];
     // orders = JSON.parse(localStorage.getItem('New Order') || '[]');
     // if (this.extendOrder === false) {
-      
+
     //   orders = [...orders];
     // } else {
     //   if (this.newOrderData) {
@@ -378,7 +381,7 @@ export class ReviewOrderComponent implements OnInit{
     //         CardHolderName: this.selectedPayMethod?.nameOnCard,
     //         TotalAmount: this.newOrderData?.price
     //       };
-      
+
     //       orders[orderIndex].orderPayment = orderPaymentObj;
     //     } else {
     //       // Set all properties, including status, only for new orders
@@ -400,15 +403,15 @@ export class ReviewOrderComponent implements OnInit{
     //       orders.push(newOrder);
     //     }
     //   }
-      
+
     // }
- 
+
     // this.loader.start();
     // localStorage.setItem('New Order', JSON.stringify(orders));
     // localStorage.removeItem('Review Order');
     // localStorage.removeItem('listingForm');
     // localStorage.removeItem('addNewForm');
-  
+
     // new Promise((resolve) => {
     //   this.loader.stop();
     //   this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Order has been submitted successfully.' });
@@ -418,5 +421,5 @@ export class ReviewOrderComponent implements OnInit{
     //   this._router.navigate(['/adacity/active-orders/home'], { queryParams: { type: 1 } });
     // });
   }
-  
+
 }

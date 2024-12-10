@@ -26,6 +26,7 @@ import { AdTemplate, TemplateResponse } from '@models/addTemplate';
 import { DFImageModel } from '@models/catalog';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
+import { captureException as sentryCaptureException } from "@sentry/angular";
 
 @Component({
   selector: 'app-add-new-order',
@@ -80,7 +81,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
   isPlay: boolean = false;
   renderButton:boolean = false
   sanitizedVideoUrl: SafeResourceUrl = '';
-  
+
   steps: any = [
     { image: 'assets/house.png', selectedStatus: true },
     { image: 'assets/house.png', selectedStatus: true },
@@ -246,7 +247,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         // if (selectedCatalog?.address) {
         //   this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
         // } else {
-        //   this.addNewForm.controls['itemCatalog'].setValue(''); 
+        //   this.addNewForm.controls['itemCatalog'].setValue('');
         // }
 
 
@@ -426,6 +427,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         catchError((err) => {
           this.loader.stop()
           this.alertMessage.showError(err)
+          sentryCaptureException(err);
           return EMPTY;
         })
       )
@@ -600,6 +602,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         },
         error: (e) => {
           console.error(e);
+          sentryCaptureException(e);
         }
       });
   }
@@ -617,6 +620,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         },
         error: (e) => {
           console.error(e);
+          sentryCaptureException(e);
         }
       });
   }
@@ -646,10 +650,12 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
 
           } else {
             this.alertMessage.showErrorMsg(response.message)
+            sentryCaptureException(response)
           }
         }),
         catchError((err) => {
           this.alertMessage.showError(err)
+          sentryCaptureException(err)
           return EMPTY;
         })
       )
@@ -673,11 +679,11 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
 
   getImages(id: number) {
     this.httpcatalog.getImageListByDF(id).pipe(
-      takeUntilDestroyed(this.destroyRef), 
+      takeUntilDestroyed(this.destroyRef),
       map(r => {
         return r.data.images.map((image) => ({
           ...image,
-          isSelected: false, 
+          isSelected: false,
         }));
       }),
       map(images => {
@@ -694,10 +700,11 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       },
       error: (error) => {
         console.error('Error fetching images:', error);
+        sentryCaptureException(error)
       }
     });
   }
-  
+
   getImagesWithProcessing(id: number) {
     this.httpcatalog.getImageListByDF(id).pipe(
       takeUntilDestroyed(this.destroyRef),
@@ -727,9 +734,10 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       },
       error: (error) => {
         console.error('Error fetching images:', error);
+        sentryCaptureException(error)
       }
     });
-  }  
+  }
 
   getVideoUrl(id: number) {
     this.http.getEdgeVideoDetails(id).pipe(
@@ -743,6 +751,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         }
       }),
       catchError((err) => {
+        sentryCaptureException(err);
         this.alertMessage.showErrorMsg(err.message);
         return EMPTY; // Return an empty observable to complete the stream gracefully
       })
@@ -756,22 +765,23 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
             this.videoPlayer.nativeElement.load();
           }
           this.noVideoInListing = false;
-  
+
           // Call getImages with additional processing for images
           this.getImagesWithProcessing(id);
         } else {
           this.noVideoInListing = true;
-  
+
           // Call getImages without additional processing
           this.getImages(id);
         }
       },
-      error: () => {
+      error: (err) => {
+        sentryCaptureException(err);
         this.noVideoInListing = true;
         this.getImages(id); // Fallback to default images
       }
     });
-  }  
+  }
 
   fetchById(listingID: number) {
     this.httpcatalog
@@ -813,10 +823,12 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
 
           } else {
             this.alertMessage.showErrorMsg(response.message)
+            sentryCaptureException(response)
           }
         }),
         catchError((err) => {
           this.alertMessage.showError(err)
+          sentryCaptureException(err)
           return EMPTY;
         })
       )
@@ -841,6 +853,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
 
         catchError((err) => {
           this.alertMessage.showError(err)
+          sentryCaptureException(err);
           return EMPTY;
         })
       )
@@ -882,6 +895,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         catchError((err) => {
           this.loader.stop()
           this.alertMessage.showError(err)
+          sentryCaptureException(err);
           return EMPTY;
         })
       )
@@ -1130,7 +1144,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
 
   selectImage(index: number) {
     const selectedCount = this.images.filter(image => image.isSelected).length;
-  
+
     // If trying to select more than 6 images, show a warning and return
     if (selectedCount >= 6 && !this.images[index].isSelected) {
       this.messageService.add({
@@ -1140,18 +1154,18 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       });
       return;
     }
-  
+
     const currentImage = this.images[index];
     currentImage.isSelected = !currentImage.isSelected;
-  
+
     if (currentImage.isSelected) {
       currentImage.includeInVideo = true;
-  
+
       // Assign the lowest available order number
       const usedOrders = this.images
         .filter(image => image.isSelected && image.orderNum > 0)
         .map(image => image.orderNum);
-  
+
       let newOrder = 1;
       while (usedOrders.includes(newOrder)) {
         newOrder++;
@@ -1162,16 +1176,16 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       currentImage.includeInVideo = false;
       currentImage.orderNum = 0;
     }
-  
+
     // Sort the images so that selected images appear at the top
     this.images.sort((a, b) => {
       if (a.isSelected && !b.isSelected) return -1; // Selected images first
       if (!a.isSelected && b.isSelected) return 1;  // Unselected images last
       return a.orderNum - b.orderNum;               // Sort selected images by orderNum
     });
-  
+
     console.log(this.images);
-  }  
+  }
 
   // selectImage(index: number) {
   //   const selectedCount = this.images.filter(image => image.isSelected).length;
@@ -1255,7 +1269,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
         includeInVideo: image.includeInVideo,
         rawPath: image.rawPath
       }));
-        
+
       let maxChosenOrder = Math.max(...this.images.map((image: { orderNum: any; }) => image.orderNum || 0));
       console.log("Max chosen order: "+maxChosenOrder)
          // Assign incremental order to the rest of the images with chosenOrder 0
@@ -1272,7 +1286,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
           includeInVideo: image.includeInVideo
         }))
       };
-      
+
       this.loader.start()
       this.http
         .updateEdgeListingImages(formData)
@@ -1290,6 +1304,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
           catchError((err) => {
             this.loader.stop()
             this.alertMessage.showError(err)
+            sentryCaptureException(err);
             return EMPTY;
           })
         )
@@ -1310,7 +1325,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     const formData = {
       listingId: catalog.dfListingID,
       videoType: 10
-  
+
     };
     this.http
       .createVideo(formData)
@@ -1319,10 +1334,11 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
           if (response.isSuccess) {
             this.renderButton = true
             this.pollForVideo(nextCallback, response.data.videoEngineURL);
-          } 
+          }
         }),
-        catchError(() => {
+        catchError( err => {
           this.loader.stop();
+          sentryCaptureException(err);
           return EMPTY;
         })
       )
@@ -1350,8 +1366,8 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
           nextCallback.emit();
         }
       });
-  }  
-  
+  }
+
   getCreatedVideo(videoId:number): Observable<any> {
     const catalog = this.addNewForm.controls['itemCatalog'].value;
     return this.http.getEdgeVideoDetails(catalog.dfListingID).pipe(
@@ -1369,16 +1385,18 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
                   this.videoPlayer.nativeElement.play();
                 }
              }, 1000);
-            return response.data.videoEngineURL; 
+            return response.data.videoEngineURL;
           } else {
-            throw new Error('Video not yet ready'); 
+            throw new Error('Video not yet ready');
           }
       }
       else{
         this.alertMessage.showErrorMsg(response.message);
+        sentryCaptureException(response);
       }
       }),
-      catchError(() => {
+      catchError(err => {
+        sentryCaptureException(err);
         this.loader.stop();
         return EMPTY;
       })
@@ -1392,7 +1410,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     debugger
     this.fetchById(this.orderId);
   }
-  
+
   toggleVideo() {
     if (this.videoPlayer && this.videoPlayer.nativeElement) {
       const video = this.videoPlayer.nativeElement;

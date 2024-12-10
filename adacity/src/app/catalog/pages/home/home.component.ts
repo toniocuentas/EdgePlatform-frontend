@@ -21,6 +21,7 @@ import { RealEstateAgentService } from '@services/real-estate-agent.service';
 import { RealEstateAgentResponse } from '@models/agent';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RealEstateListingModel } from '@models/catalog';
+import { captureException as sentryCaptureException } from "@sentry/angular";
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -129,8 +130,8 @@ export class HomeComponent implements OnInit {
     ];
 
 
-    
-    
+
+
 
     this.realEstateListingForm = this.fb.group({
       DatafeedListing: [''],
@@ -304,10 +305,12 @@ export class HomeComponent implements OnInit {
             this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { id: product.listingID ,createOrderType:true, dfListingID: product.dfListingID }  });
           } else {
             this.toastmessage.add({severity:'warn', summary:'Warning', detail: r.message})
+            sentryCaptureException(r.message)
           }
         },
         error: (r) => {
           this.toastmessage.add({severity:'error', summary:'Error', detail: r.message})
+          sentryCaptureException(r)
         }
       });
   }
@@ -377,6 +380,7 @@ export class HomeComponent implements OnInit {
         error: (err) => {
           // debugger;
           this.loader.stop()
+          sentryCaptureException(err)
           this.alertMessage.showError(err)
         }
       });
@@ -438,7 +442,7 @@ export class HomeComponent implements OnInit {
     formData.append('MarketingText', this.realEstateListingForm.controls['MarketingText'].value);
     formData.append('YearBuilt', yearBuilt);
     formData.append('SQFT', this.realEstateListingForm.controls['SQFT'].value);
-    formData.append('Active', '1'); 
+    formData.append('Active', '1');
     formData.append('WaterFront', this.realEstateListingForm.controls['WaterFront'].value == true ? '1' :'0');
     formData.append('Luxury', this.realEstateListingForm.controls['Luxury'].value == true ? '1' :'0');
     formData.append('PropertyPage', this.realEstateListingForm.controls['PropertyPage'].value);
@@ -476,18 +480,20 @@ export class HomeComponent implements OnInit {
               this.fetch()
              }else{
               this.alertMessage.showErrorMsg(response.message)
+              sentryCaptureException(response)
              }
           }),
           catchError((err) => {
             this.loader.stop()
-               this.alertMessage.showError(err)
+            this.alertMessage.showError(err)
+            sentryCaptureException(err)
             return EMPTY;
           })
         )
         .subscribe();
-  
+
     // this.updateForm()
-   
+
   }
 
 
@@ -508,7 +514,7 @@ export class HomeComponent implements OnInit {
             verticalImage: this.verticalUploadImageArray,
             catelogCategory:this.activeItem
           };
-      
+
           if (type === true) {
             const uniqueId = Date.now().toString();
             this.realEstateListingForm.get('id')?.setValue(uniqueId);
@@ -527,15 +533,17 @@ export class HomeComponent implements OnInit {
             'RealEstateListingFormData',
             JSON.stringify(this.products)
           );
-      
+
           this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { id: this.realEstateListingForm.get('id')?.value ,createOrderType:true }  });
-          
+
         } else {
           this.toastmessage.add({severity:'warn', summary:'Warning', detail: r.message})
+          sentryCaptureException(r.message)
         }
       },
       error: (r) => {
         this.toastmessage.add({severity:'error', summary:'Error', detail: r.message})
+        sentryCaptureException(r)
       }
     });
    }
@@ -627,12 +635,12 @@ export class HomeComponent implements OnInit {
 
   fetchAgent(selectedAgentId: number) {
     this.isLoading = true;
-    
+
     this.httpRealEstateAgent
       .getAllAgent()
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        map((r) => 
+        map((r) =>
           r.data.map((agent: { firstName: any; lastName: any; }) => ({
             ...agent,
             fullName: `${agent.firstName} ${agent.lastName}`  // Add fullName property
@@ -667,10 +675,11 @@ export class HomeComponent implements OnInit {
         error: (err) => {
           this.isLoading = false;
           this.alertMessage.showError(err);
+          sentryCaptureException(err)
         }
       });
   }
-  
+
 
 
   fetch(){
@@ -711,16 +720,18 @@ export class HomeComponent implements OnInit {
           this.activeItem =  this.tabsCategories[0];
          }else{
           this.alertMessage.showErrorMsg(response.message)
+          sentryCaptureException(response)
          }
-        
+
         }),
         catchError((err) => {
           this.isTabsLoading = false
           this.alertMessage.showError(err);
+          sentryCaptureException(err);
           return EMPTY;
         })
       )
       .subscribe();
   }
-  
+
 }
