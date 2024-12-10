@@ -70,6 +70,14 @@ export interface GetAllRealEstateListingResponse {
     city: string
     state: string
     zip: string
+    subdivision: string
+    mlsShortRemarks:string
+    latitude: number
+    longitude: number
+    marketingCoordinatorEmail: string
+    editorEmail: string
+    mlsArea: string
+    style: string
     bedrooms: string
     bathrooms: string
     halfBaths: string

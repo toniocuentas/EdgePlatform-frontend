@@ -29,6 +29,8 @@ export class AuthService {
   
   private http = inject(HttpClient);
 
+  autoLogoutTimeout: any
+
   constructor() {
     this.autoLogin()
   }
@@ -48,9 +50,24 @@ export class AuthService {
   }
 
   loginWithToken(token: string) {
-    this.token.set(token);
     const payload = atob(token.split('.')[1])
-    this.userObj.set(JSON.parse(payload) as UserObject)
+
+    const user = JSON.parse(payload) as UserObject
+    const now = new Date().getTime();
+    
+    if (user.exp * 1000 <= now) {
+      this.logOut()
+      return
+    }
+
+    if (!this.autoLogoutTimeout) {
+      this.autoLogoutTimeout = setTimeout(() => {
+        this.logOut()
+      }, now - user.exp * 1000);
+    }
+    
+    this.userObj.set(user)
+    this.token.set(token);
 
     localStorage.setItem('token', token)
     localStorage.setItem('userObj', payload)

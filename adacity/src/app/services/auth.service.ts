@@ -28,8 +28,8 @@ export class AuthService {
   }
 
   loginWithToken(token: string) {
-    this.token.set(token);
     const payload = atob(token.split('.')[1])
+    this.token.set(token);
     this.userObj.set(JSON.parse(payload) as UserObject)
   }
 

@@ -75,6 +75,7 @@ export class HomeComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   isLoading = false;
   isTabsLoading = false
+  editMode = false
 
   constructor(
     private _router: Router,
@@ -141,6 +142,14 @@ export class HomeComponent implements OnInit {
       city: ['', Validators.required],
       State: ['', Validators.required],
       Zip: ['', Validators.required],
+      subdivision: [''],
+      mlsShortRemarks: [''],
+      latitude: [''],
+      longitude: [''],
+      marketingCoordinatorEmail: [''],
+      editorEmail: [''],
+      mlsArea: [''],
+      style: [''],
       Bedrooms: [''],
       Bathrooms: [''],
       HalfBaths: [''],
@@ -156,6 +165,14 @@ export class HomeComponent implements OnInit {
       Notes: [''],
       id: [''],
     });
+
+    this.disableFormControls()
+  }
+
+  disableFormControls() {
+    this.realEstateListingForm.get("latitude")?.disable()
+    this.realEstateListingForm.get("longitude")?.disable()
+    this.realEstateListingForm.get("DatafeedListing")?.disable()
   }
 
   ngAfterViewInit() {
@@ -282,7 +299,7 @@ export class HomeComponent implements OnInit {
       )
       .subscribe({
         next: (r) => {
-          debugger
+          // debugger
           if (r.isSuccess) {
             this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { id: product.listingID ,createOrderType:true, dfListingID: product.dfListingID }  });
           } else {
@@ -296,6 +313,7 @@ export class HomeComponent implements OnInit {
   }
 
   onClickEdit(product: any) {
+    this.editMode = true
     this.loader.start()
     this.httpcatalog
       .getListingById(product.listingID)
@@ -304,7 +322,8 @@ export class HomeComponent implements OnInit {
         map((r) => r.data),
       )
       .subscribe({
-        next: (r) => {  
+        next: (r) => {
+          // debugger      
           this.listingID = r.listingID;
           this.dfListingID = r.dfListingID;
 
@@ -317,6 +336,14 @@ export class HomeComponent implements OnInit {
             city: r.city,
             State: r.state,
             Zip: r.zip,
+            subdivision: r.subdivision,
+            mlsShortRemarks:r.mlsShortRemarks,
+            latitude: r.latitude,
+            longitude: r.longitude,
+            marketingCoordinatorEmail: r.marketingCoordinatorEmail,
+            editorEmail: r.editorEmail,
+            mlsArea: r.mlsArea,
+            style: r.style,
             Bedrooms: r.bedrooms,
             Bathrooms: r.bathrooms,
             HalfBaths: r.halfBaths,
@@ -333,16 +360,11 @@ export class HomeComponent implements OnInit {
             id: r.listingID,
           });
           this.fetchAgent(r.agentID);
-          if (r.datafeedListing === 1) {
-            this.httpcatalog.getImageListByDF(r.dfListingID).pipe(takeUntilDestroyed(this.destroyRef), map(r => r.data)).subscribe({
-              next: (r) => {
-                this.horizontalUploadImageArray = r.images
-              }
-            })
-          }
-
-          this.horizontalUploadImageArray = product.horizontalImage;
-          this.verticalUploadImageArray = product.verticalImage;
+          this.httpcatalog.getImageListByDF(r.dfListingID).pipe(takeUntilDestroyed(this.destroyRef), map(r => r.data)).subscribe({
+            next: (r) => {
+              this.horizontalUploadImageArray = r.images
+            }
+          })
           this.listingEventType = false;
           this.realEstateListingForm.markAsPristine();
           this.realEstateListingForm.markAsUntouched();
@@ -353,6 +375,7 @@ export class HomeComponent implements OnInit {
           this.loader.stop()
         },
         error: (err) => {
+          // debugger;
           this.loader.stop()
           this.alertMessage.showError(err)
         }
@@ -371,6 +394,11 @@ export class HomeComponent implements OnInit {
   }
 
   handleCTAClick(eventType: any) {
+    this.editMode = false;
+    this.realEstateListingForm.enable();
+    this.disableFormControls()
+    this.horizontalUploadImageArray = []
+
     this.listingEventType = eventType;
     if(eventType){
       this.fetchAgent(0)
@@ -418,21 +446,21 @@ export class HomeComponent implements OnInit {
     formData.append('SecondaryAgentID', secondaryAgent.agentID);
     formData.append('LastUpdatedBy', '1');
     formData.append('CreatedBy', '1');
-    this.horizontalUploadImageArray.forEach((media: { image: string | Blob; }, index: any) => {
-      if (media.image) {
-        formData.append(`MediaHorizontal[${index}]`, media.image);
+    this.horizontalUploadImageArray.forEach((media: { rawPath: string | Blob; }, index: any) => {
+      if (media.rawPath) {
+        formData.append(`MediaHorizontal[${index}]`, media.rawPath);
       } else {
         console.error('Horizontal image is undefined');
       }
     });
     
-    this.verticalUploadImageArray.forEach((media: { image: string | Blob; }, index: any) => {
-      if (media.image) {
-        formData.append(`MediaVertical[${index}]`, media.image);
-      } else {
-        console.error('Vertical image is undefined');
-      }
-    });
+    // this.verticalUploadImageArray.forEach((media: { image: string | Blob; }, index: any) => {
+    //   if (media.image) {
+    //     formData.append(`MediaVertical[${index}]`, media.image);
+    //   } else {
+    //     console.error('Vertical image is undefined');
+    //   }
+    // });
     
     
       this.loader.start()
@@ -471,6 +499,7 @@ export class HomeComponent implements OnInit {
     )
     .subscribe({
       next: (r) => {
+        // debugger
         if (r.isSuccess) {
           this.listings = this.realEstateListingForm.value;
           const object: any = {
@@ -562,24 +591,23 @@ export class HomeComponent implements OnInit {
   }
 
   uploadImage(file: File): void {
-    console.log(file)
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = (event: any) => {
       const url = event.target.result;
-      if (this.selectedOrientation == 'horizontal') {
-        this.horizontalUploadImageArray.push({
-          image: url,
-          selectedOrientation: 'horizontal',
-          flag: this.horizontalUploadImageArray.length <= 5 ? true : false,
-        });
-      } else {
-        this.verticalUploadImageArray.push({
-          image: url,
-          selectedOrientation: 'vertical',
-          flag: this.verticalUploadImageArray.length <= 5 ? true : false,
-        });
-      }
+      // if (this.selectedOrientation == 'horizontal') {
+      this.horizontalUploadImageArray.push({
+        rawPath: url,
+        selectedOrientation: 'horizontal',
+        flag: this.horizontalUploadImageArray.length <= 5 ? true : false,
+      });
+      // } else {
+      //   this.verticalUploadImageArray.push({
+      //     image: url,
+      //     selectedOrientation: 'vertical',
+      //     flag: this.verticalUploadImageArray.length <= 5 ? true : false,
+      //   });
+      // }
     };
   }
 
@@ -625,7 +653,16 @@ export class HomeComponent implements OnInit {
             }
            }
   
-        
+          // Set the selected agent by agentID
+          const selectedAgent = this.agents.find(agent => agent.agentID === selectedAgentId);
+          if (selectedAgent) {
+            this.agentObj = selectedAgent;
+            this.realEstateListingForm.patchValue({ primaryAgent: selectedAgent });
+          } else {
+            // this.alertMessage.showError('Selected agent not found.');
+            this.agentObj = r[0]
+            this.realEstateListingForm.patchValue({primaryAgent: this.agentObj})
+          }
         },
         error: (err) => {
           this.isLoading = false;
