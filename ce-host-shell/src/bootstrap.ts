@@ -25,6 +25,9 @@ const transport = makeMultiplexedTransport(makeFetchTransport, (args) => {
 init({
   dsn: 'https://df726c34456bf2572effd35ec53c50d6@o4508374556672000.ingest.us.sentry.io/4508395505713153',
   integrations: [moduleMetadataIntegration()],
+  allowUrls: [
+    'https://ce-host-shell.web.app'
+  ],
   transport,
   beforeSend: (event) => {
     if (event?.exception?.values?.[0].stacktrace?.frames) {

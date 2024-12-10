@@ -5,6 +5,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import { AuthService } from "@services/auth.service";
 import { LoaderService } from "@services/loader.service";
+import { captureException as sentryCaptureException } from "@sentry/angular";
 
 @Component({
   selector: "app-login-dialogue",
@@ -131,13 +132,14 @@ export class LoginDialogueComponent implements OnInit {
               this.authService.loginWithToken(r.token);
               this.loader.stop();
           },
-          error: () => {
+          error: (err) => {
             this.messageService.add({
               severity: "error",
               summary: "Error",
               detail: "Incorrect email or password.",
               life: 500, 
             });
+            sentryCaptureException(err);
             this.loader.stop();
           }
         })
