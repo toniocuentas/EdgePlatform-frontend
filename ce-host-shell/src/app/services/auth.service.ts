@@ -66,7 +66,7 @@ export class AuthService {
 
     this.autoLogoutTimeout = setTimeout(() => {
       this.logOut()
-    }, now - user.exp * 1000);
+    }, user.exp * 1000 - now);
     
     this.userObj.set(user)
     this.token.set(token);
