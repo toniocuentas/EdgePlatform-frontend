@@ -50,6 +50,7 @@ export class HomeComponent implements OnInit {
   agentObj:any;
   dfListingID!:number;
   listingID!:number;
+  filteredAgents = [...this.agents];
   @ViewChild('fileInput') fileInput!: ElementRef;
   guideKeys: any = [
     { icon: 'pi pi-pencil', label: 'Edit Item' },
@@ -246,6 +247,10 @@ export class HomeComponent implements OnInit {
   }
 
   onDialogHide() {
+    if(this.listingEventType == false){
+      this.updateForm()
+      this.realEstateListingForm.enable();
+    }
     this.realEstateListingForm.reset(); // Resets the form to its initial state
     this.realEstateListingForm.markAsPristine();
     this.realEstateListingForm.markAsUntouched();
@@ -299,8 +304,7 @@ export class HomeComponent implements OnInit {
         map((r) => r.data),
       )
       .subscribe({
-        next: (r) => {
-          debugger      
+        next: (r) => {  
           this.listingID = r.listingID;
           this.dfListingID = r.dfListingID;
 
@@ -342,14 +346,13 @@ export class HomeComponent implements OnInit {
           this.listingEventType = false;
           this.realEstateListingForm.markAsPristine();
           this.realEstateListingForm.markAsUntouched();
-          if (this.isComingFromDataFeedListing()) {
+          if (this.listingEventType == false) {
             this.realEstateListingForm.disable();
           }
           this.showAddListingDialog();
           this.loader.stop()
         },
         error: (err) => {
-          debugger;
           this.loader.stop()
           this.alertMessage.showError(err)
         }
@@ -357,10 +360,10 @@ export class HomeComponent implements OnInit {
   }
 
   getFormHeader() {
-    if (this.realEstateListingForm.get('DatafeedListing')?.value) {
-      return 'Real Estate Listing'
-    }
-    return this.listingEventType == true ? 'Add' : 'Edit'
+    // if (this.realEstateListingForm.get('DatafeedListing')?.value) {
+    //   return 'Real Estate Listing'
+    // }
+    return this.listingEventType == false ? 'Real Estate Listing' : 'Add Real Estate Listing '
   }
 
   isComingFromDataFeedListing() {
@@ -389,9 +392,9 @@ export class HomeComponent implements OnInit {
   onSubmitRealEstateForm(type: any) {
    const primaryAgent = this.realEstateListingForm.controls['primaryAgent'].value
    const secondaryAgent = this.realEstateListingForm.controls['primaryAgent'].value
+   const yearBuilt = this.realEstateListingForm.controls['YearBuilt'].value ? new Date(this.realEstateListingForm.controls['YearBuilt'].value).getFullYear().toString() : ''; 
     const formData = new FormData();
     formData.append('DatafeedListing', this.realEstateListingForm.controls['DatafeedListing'].value  == true ? '1' :'0');
-    formData.append('DfListingID', primaryAgent.dfListingID);
     formData.append('AgentID', primaryAgent.agentID);
     formData.append('EntityID', this.activeItem?.id ?? '');
     formData.append('MLSNumber', this.realEstateListingForm.controls['MLSNumber'].value);
@@ -405,7 +408,7 @@ export class HomeComponent implements OnInit {
     formData.append('Price', this.realEstateListingForm.controls['price'].value);
     formData.append('DisplayPrice', this.realEstateListingForm.controls['DisplayPrice'].value == true ? '1' :'0');
     formData.append('MarketingText', this.realEstateListingForm.controls['MarketingText'].value);
-    formData.append('YearBuilt', this.realEstateListingForm.controls['YearBuilt'].value);
+    formData.append('YearBuilt', yearBuilt);
     formData.append('SQFT', this.realEstateListingForm.controls['SQFT'].value);
     formData.append('Active', '1'); 
     formData.append('WaterFront', this.realEstateListingForm.controls['WaterFront'].value == true ? '1' :'0');
@@ -438,11 +441,10 @@ export class HomeComponent implements OnInit {
         .pipe(
           map((response:any) => {
             this.loader.stop()
-            console.log(response)
             if(response.isSuccess){
               this.loader.stop()
               this.isAddListingVisible = false
-              this.alertMessage.showSuccess(response.message)
+              this.alertMessage.showSuccess(response)
               this.fetch()
              }else{
               this.alertMessage.showErrorMsg(response.message)
@@ -469,7 +471,6 @@ export class HomeComponent implements OnInit {
     )
     .subscribe({
       next: (r) => {
-        debugger
         if (r.isSuccess) {
           this.listings = this.realEstateListingForm.value;
           const object: any = {
@@ -509,6 +510,26 @@ export class HomeComponent implements OnInit {
       }
     });
    }
+
+
+   filterSecondaryAgents() {
+    const primaryAgent = this.realEstateListingForm.get('primaryAgent')?.value;
+    this.filteredAgents = this.agents.filter(
+      (agent) => agent.agentID !== primaryAgent?.agentID
+    );
+    const secondaryAgent = this.realEstateListingForm.get('secondaryAgent')?.value;
+    if (secondaryAgent && secondaryAgent.agentID === primaryAgent?.agentID) {
+      this.realEstateListingForm.get('secondaryAgent')?.reset();
+    }
+  }
+
+  onClose(){
+    if(this.listingEventType == false){
+      this.updateForm()
+      this.realEstateListingForm.enable();
+    }
+    this.isAddListingVisible = false
+  }
 
 
 
@@ -594,15 +615,17 @@ export class HomeComponent implements OnInit {
         next: (r) => {
           this.agents = r;
           this.isLoading = false;
+           if(selectedAgentId){
+            const selectedAgent = this.agents.find(agent => agent.agentID === selectedAgentId);
+            if (selectedAgent) {
+              this.agentObj = selectedAgent;
+              this.realEstateListingForm.patchValue({ primaryAgent: selectedAgent });
+            } else {
+              this.alertMessage.showErrorMsg('Selected agent not found.');
+            }
+           }
   
-          // Set the selected agent by agentID
-          const selectedAgent = this.agents.find(agent => agent.agentID === selectedAgentId);
-          if (selectedAgent) {
-            this.agentObj = selectedAgent;
-            this.realEstateListingForm.patchValue({ primaryAgent: selectedAgent });
-          } else {
-            this.alertMessage.showError('Selected agent not found.');
-          }
+        
         },
         error: (err) => {
           this.isLoading = false;

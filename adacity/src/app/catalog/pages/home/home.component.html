@@ -100,7 +100,7 @@
                 realEstateListingForm.get('primaryAgent')?.touched
               }"
               styleClass="w-100"
-            >
+              (onChange)="filterSecondaryAgents()">
             </p-dropdown>
             </div>
           </div>
@@ -108,11 +108,11 @@
             <div class="w-100 flex flex-column">
               <label class="font-semibold mb-2">Secondary Agent</label>
               <p-dropdown
-              [options]="agents"
+              [options]="filteredAgents"
               placeholder="Select Agent"
-              optionLabel="firstName"
-              [filter]="true" 
-              filterBy="firstName,agentId"
+              optionLabel="fullName"
+              [filter]="true"
+              filterBy="fullName,agentID"
               formControlName="secondaryAgent"
               styleClass="w-100"
             >
@@ -421,7 +421,7 @@
         </div>
       </form>
 
-      @if (realEstateListingForm.get('DatafeedListing')?.value) {
+      @if (this.listingEventType == false ) {
         <div class="d-flex images-container gap-1 flex-wrap w-100 mb-3 mt-1">
           <div
             class="stepper-grid-images"
@@ -515,18 +515,19 @@
           label="Close"
           [outlined]="true"
           severity="secondary"
-          (onClick)="isAddListingVisible = false"
+          (onClick)="onClose()"
         />
         <p-button
-          id="save-btn"
-          *ngIf="!isComingFromDataFeedListing()"
-          label="{{ this.listingEventType == true ? 'Save' : 'Update' }}"
-          [outlined]="true"
-          severity="secondary"
-          (click)="onSubmitRealEstateForm(this.listingEventType)"
-          [disabled]="this.realEstateListingForm.invalid"
-        />
-
+        id="save-btn"
+        *ngIf="listingEventType"
+        [label]="listingEventType ? 'Save' : 'Update'"
+        [outlined]="true"
+        severity="secondary"
+        (click)="onSubmitRealEstateForm(listingEventType)"
+        [disabled]="realEstateListingForm.invalid">
+      </p-button>
+      
+      
         <p-button
           [disabled]="this.realEstateListingForm.invalid"
           (click)="createOrder(this.listingEventType)"
