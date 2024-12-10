@@ -22,7 +22,6 @@ export interface UserObject {
 export class AuthService {
   private isComingSoon = new Subject<any>();
   isComingSoon$ = this.isComingSoon.asObservable(); 
-
   token = signal('')
   userObj = signal<UserObject|undefined>(undefined)
   isLoggedIn = computed(() => this.userObj() !== undefined)
@@ -54,10 +53,9 @@ export class AuthService {
 
     const user = JSON.parse(payload) as UserObject
     const now = new Date().getTime();
-    
     if (user.exp * 1000 <= now) {
-      this.logOut()
-      return
+      this.logOut();
+      return;
     }
 
     if (this.autoLogoutTimeout) {

@@ -10,7 +10,7 @@
         [activeItem]="activeItem"
         (activeItemChange)="onActiveItemChange($event)"
       />}
-      
+
 
       <div class="w-100 d-flex justify-content-between py-3">
         <div>
@@ -129,7 +129,7 @@
                            placeholder="Data Feed Listing ID"
                            id="DfListingID"
                            [isValid]="realEstateListingForm.controls['DfListingID'].valid"
-                           clientError="Data feed listing id required *" 
+                           clientError="Data feed listing id required *"
                            [parentForm]="realEstateListingForm"></app-input>
                             </div>
                     </div> -->
@@ -142,13 +142,13 @@
                            placeholder="Agent ID"
                            id="AgentID"
                            [isValid]="realEstateListingForm.controls['agentId'].valid"
-                           clientError="Agent id required *" 
+                           clientError="Agent id required *"
                            [parentForm]="realEstateListingForm"></app-input>
                             </div>
                     </div> -->
-          
-          
-          
+
+
+
           <div class="col-md-6 pb-3">
             <div class="w-100 flex flex-column">
               <app-input
@@ -299,7 +299,7 @@
               </app-input>
             </div>
           </div>
-          <div class="col-md-6 pb-3">
+          <!-- <div class="col-md-6 pb-3">
             <div class="w-100 flex flex-column">
               <app-input
                 label="Latitude"
@@ -328,7 +328,7 @@
               >
               </app-input>
             </div>
-          </div>
+          </div> -->
           <div class="col-md-6 pb-3">
             <div class="w-100 flex flex-column">
               <app-input
@@ -435,6 +435,20 @@
               </app-input>
             </div>
           </div>
+          <div class="col-md-6 pb-3">
+            <div class="w-100 flex flex-column">
+              <app-textarea
+                label="Notes"
+                rows="1"
+                formControlName="Notes"
+                placeholder="Notes"
+                [isValid]="realEstateListingForm.controls['Notes'].valid"
+                clientError="Notes required *"
+                [parentForm]="realEstateListingForm"
+              >
+              </app-textarea>
+            </div>
+          </div>
           <div class="col-md-12">
             <div class="w-100 flex flex-column">
               <app-textarea
@@ -446,20 +460,6 @@
                   realEstateListingForm.controls['MarketingText'].valid
                 "
                 clientError="MLS Remarks are required *"
-                [parentForm]="realEstateListingForm"
-              >
-              </app-textarea>
-            </div>
-          </div>
-          <div class="col-md-12">
-            <div class="w-100 flex flex-column">
-              <app-textarea
-                label="Notes"
-                rows="1"
-                formControlName="Notes"
-                placeholder="Notes"
-                [isValid]="realEstateListingForm.controls['Notes'].valid"
-                clientError="Notes required *"
                 [parentForm]="realEstateListingForm"
               >
               </app-textarea>
@@ -518,7 +518,7 @@
 
           <!-- <div class="col-md-2 pb-2 mt-4">
                         <div class="field-checkbox">
-                            <app-checkbox 
+                            <app-checkbox
                                 label="Active"
                                 formControlName="Active"
                                 binary="true"
@@ -530,7 +530,7 @@
         </div>
       </form>
       <div class="row mt-1 mb-3">
-        @if (!realEstateListingForm.get('DatafeedListing')?.value && !editMode) {
+        @if (!editMode) {
           <div class="col-md-12">
             <div class="d-flex mb-3">
               <label class="font-semibold">Media</label>
@@ -558,16 +558,29 @@
             </div>
           </div>
         }
-           
+
         <div class="col-md-12">
           <div class="flex flex-column gap-2 w-100">
             <div class="d-flex images-container gap-1 flex-wrap w-100">
-                <div
+              <div class="flex flex-column gap-2 w-100">
+                <div  class="images-container">
+                  <div class="image-item"  *ngFor="let image of horizontalUploadImageArray let i = index ">
+                  <img [src]="image.rawPath"
+                   alt="Image" />
+                  <!-- <div *ngIf="image.OrderNum<=6 && image.OrderNum>=1" class="order-num">
+                    <span>{{ image.OrderNum }}</span>
+                  </div>
+                  <div class="check-main" *ngIf="image.OrderNum<=6 && image.OrderNum>=1">&check;</div> -->
+                  </div>
+                  </div>
+              </div>
+        
+                <!-- <div
                   class="stepper-grid-images"
                   *ngFor="let item of horizontalUploadImageArray; let i = index"
                 >
                   <img [src]="item.rawPath" alt="" />
-                </div>
+                </div> -->
               <!-- <ng-container *ngIf="selectedOrientation == 'vertical'">
                 <div
                   class="stepper-grid-images"
@@ -577,7 +590,7 @@
                 </div>
               </ng-container> -->
 
-              @if (!realEstateListingForm.get('DatafeedListing')?.value && !editMode) {
+              @if (!editMode) {
                 <div class="upload-img" (click)="triggerFileInput()">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -605,14 +618,14 @@
                 </div>
               }
 
-              
+
             </div>
                </div>
-             </div>        
+             </div>
             </div>
-            
 
-      
+
+
       <div class="flex justify-content-end gap-2">
         <p-button
           label="Close"
@@ -629,8 +642,8 @@
         (click)="onSubmitRealEstateForm(listingEventType)"
         [disabled]="realEstateListingForm.invalid">
       </p-button>
-      
-      
+
+
         <p-button
           [disabled]="this.realEstateListingForm.invalid"
           (click)="createOrder(this.listingEventType)"

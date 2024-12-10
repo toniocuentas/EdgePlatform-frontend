@@ -169,7 +169,7 @@
                       <p>Use this card as Primary</p>
                   </div>
                   <div class="d-flex">
-                      <p-inputSwitch (onChange)="onPrimaryCardChange($event)" formControlName="isPrimary" />
+                      <p-inputSwitch formControlName="isPrimary" />
                   </div>
               </div>
           </div>
@@ -178,8 +178,8 @@
 
   <div class="flex justify-content-end gap-2 mt-3">
       <p-button (onClick)="cancelEdit()" label="Cancel" [outlined]="true" severity="secondary" />
-      <p-button label="{{this.selectedCard == ''? 'Add' : 'Edit'}}" (onClick)="addCard()" />
+      <p-button label="{{this.selectedCard == ''? 'Add' : 'Save'}}" (onClick)="addCard()" />
   </div>
 </p-dialog>
 
-<p-toast />
+<!-- <p-toast /> -->

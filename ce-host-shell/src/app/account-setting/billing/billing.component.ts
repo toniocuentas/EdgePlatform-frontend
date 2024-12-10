@@ -42,14 +42,14 @@ export class BillingComponent implements OnInit {
   constructor(private fb: FormBuilder, private messageService: MessageService) {}
 
   ngOnInit(): void {
-    this.initForm();
     this.loadCards();
+    this.initForm();
   }
 
   initForm() {
     this.addBank = this.fb.group({
       nameOnCard: ['', Validators.required],
-      cardNumber: ['', [Validators.required]],
+      cardNumber: ['', [Validators.required, Validators.minLength(15), Validators.maxLength(16)]],
       month: ['', Validators.required],
       year: ['', Validators.required],
       cvc: ['', [
@@ -57,7 +57,7 @@ export class BillingComponent implements OnInit {
         Validators.pattern('^[0-9]*$'), // Ensures only digits
         Validators.maxLength(3)         // Limits input to 3 characters
       ]],
-      isPrimary: [false]
+      isPrimary: [this.cards.length === 0]
     });
   }
 
@@ -83,6 +83,22 @@ export class BillingComponent implements OnInit {
   }
 
   addCard() {
+    // Adding the first new card validation
+    if (this.selectedCard === '' && this.cards.length === 0 && !this.addBank.get('isPrimary')?.value) {
+      this.messageService.add({severity: 'error',
+        summary: 'Error', detail: 'You must select your first card as your primary card' });
+        return
+    }
+    console.log(this.cards)
+    console.log(this.selectedCard)
+    console.log(this.cards.find(c => c.id === this.selectedCard.id)?.isPrimary)
+    // When the user tries to set the current primary card to non-primary
+    if (this.selectedCard && this.cards.find(c => c.id === this.selectedCard.id)?.isPrimary && !this.addBank.get('isPrimary')?.value) {
+      this.messageService.add({severity: 'error',
+        summary: 'Error', detail: 'Please select another card as primary first' });
+        return
+    }
+
     if (this.addBank.valid) {
       const cardData = {
         id: this.selectedCard ? this.selectedCard.id : this.cards.length + 1,
@@ -95,6 +111,15 @@ export class BillingComponent implements OnInit {
         issuerIconUrl: this.issuerIconUrl,
         name: this.cardname
       };
+
+      // Make the previous primary card to non-primary
+      if (cardData.isPrimary) {
+        for (const card of this.cards) {
+          if (card.isPrimary) {
+            card.isPrimary = false
+          }
+        }
+      }
 
       if (this.selectedCard) {
         this.cards = this.cards.map(card => (card.id === this.selectedCard.id ? cardData : card));
@@ -114,6 +139,12 @@ export class BillingComponent implements OnInit {
   }
 
   deleteBankDetails(card: any) {
+    // If user tries to delete the primary card when there are more than 1 card
+    if (this.cards.length > 1 && card.isPrimary) {
+      this.messageService.add({severity: 'error',
+        summary: 'Error', detail: 'You must select another card as your primary card' });
+        return
+    }
     this.cards = this.cards.filter(c => c.id !== card.id);
     localStorage.setItem('paymentMethod', JSON.stringify(this.cards));
     this.messageService.add({ severity: 'success', summary: 'Delete', detail: 'Bank Detail Deleted successfully' });
@@ -185,21 +216,6 @@ export class BillingComponent implements OnInit {
     let inputChar = String.fromCharCode(event.charCode);
     if (!pattern.test(inputChar)) {
       event.preventDefault();
-    }
-  }
-  
-  
-  onPrimaryCardChange(event: any) {
-    const isPrimarySelected = event.checked;
-    if (isPrimarySelected) {
-      const primaryCard = this.cards.find(card => card.isPrimary);
-      if (primaryCard) {
-        this.messageService.add({severity: 'error',
-        summary: 'Error', detail: 'A primary card already exists. You cannot select another card as primary' });
-        this.addBank.get('isPrimary')?.setValue(false); 
-      } else {
-      }
-    } else {
     }
   }
 

@@ -100,6 +100,7 @@ export interface GetAllRealEstateListingResponse {
     secondaryAgent: any
     createdByUser: any
     lastUpdatedByUser: any
+    images: dfListingModel[];
   }
 
   export interface dfListingModel {
@@ -107,4 +108,48 @@ export interface GetAllRealEstateListingResponse {
     orderNum: number
     includeInVideo: boolean
     rawPath: string
+  }
+
+
+  export interface DFListingModel {
+    listingID: number;
+    datafeedListing: number;
+    dfListingID: number;
+    agentID: number;
+    entityID: number;
+    mlsNumber: string;
+    address: string;
+    city: string;
+    state: string;
+    zip: string;
+    bedrooms: string;
+    bathrooms: string;
+    halfBaths: string | null;
+    price: number;
+    displayPrice: number;
+    marketingText: string;
+    yearBuilt: number | null;
+    sqft: string;
+    active: number;
+    waterFront: number;
+    luxury: number;
+    propertyPage: string;
+    notes: string;
+    secondaryAgentID: number | null;
+    lastUpdatedBy: number | null;
+    createdBy: number | null;
+    agentFirstName: string | null;
+    agentLastName: string | null;
+    agentEmail: string | null;
+    agentWebsite: string | null;
+    dfAgentId: number | null;
+    style: string | null;
+    mlsArea: string | null;
+    subdivision: string | null;
+    mlsShortRemarks: string | null;
+    latitude: number | null;
+    longitude: number | null;
+    marketingCoordinatorEmail: string | null;
+    editorEmail: string | null;
+    images: dfListingModel[];
   }

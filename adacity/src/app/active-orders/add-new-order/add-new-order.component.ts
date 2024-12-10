@@ -407,26 +407,30 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       platform: this.reviewOrderplatforms,
     };
 
-    this.loader.start()
+    //this.loader.start()
     this.http
       .create(formData)
       .pipe(
         map((response: any) => {
-          this.loader.stop()
+          //this.loader.stop()
           if (response.isSuccess) {
-            this.loader.stop()
+            //this.loader.stop()
             this.alertMessage.showSuccess(response)
             localStorage.setItem('Review Order', JSON.stringify(object));
             localStorage.setItem('listingForm', JSON.stringify(this.listingForm.value));
             localStorage.setItem('addNewForm', JSON.stringify(this.addNewForm.value));
             this._router.navigate(['/adacity/active-orders/review-order' ],{ queryParams: { orderId: response.data}});
           } else {
-            this.alertMessage.showErrorMsg(response)
+            setTimeout(()=>{
+              this.alertMessage.showError(response)
+            },500)
           }
         }),
         catchError((err) => {
-          this.loader.stop()
-          this.alertMessage.showError(err)
+          //this.loader.stop()
+          setTimeout(()=>{
+            this.alertMessage.showError(err)
+          },500)
           sentryCaptureException(err);
           return EMPTY;
         })
@@ -709,7 +713,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     this.httpcatalog.getImageListByDF(id).pipe(
       takeUntilDestroyed(this.destroyRef),
       map(r => {
-        debugger
+        //debugger
         console.log(r.data.images);
         // Map images and set isSelected, orderNum, and includeInVideo properties
         return r.data.images.map((image, index) => ({
@@ -878,22 +882,23 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       status: 10,
       orderPlatforms: this.newOrderplatforms
     }
-    this.loader.start()
+    // this.loader.start()
     this.http
       .create(formData)
       .pipe(
         map((response: any) => {
-          this.loader.stop()
+          // this.loader.stop()
+          debugger
           if (response.isSuccess) {
-            this.loader.stop()
+            // this.loader.stop()
             this.alertMessage.showSuccess(response)
             this._router.navigate(['/adacity/active-orders/home'])
           } else {
-            this.alertMessage.showErrorMsg(response)
+            this.alertMessage.showError(response)
           }
         }),
         catchError((err) => {
-          this.loader.stop()
+          // this.loader.stop()
           this.alertMessage.showError(err)
           sentryCaptureException(err);
           return EMPTY;
@@ -1407,7 +1412,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     this.isVideoReady = false
     this.renderButton = false
     this.stepActive = 0;
-    debugger
+    //debugger
     this.fetchById(this.orderId);
   }
 
