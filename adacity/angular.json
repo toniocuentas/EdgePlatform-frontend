@@ -25,6 +25,7 @@
 					"builder": "ngx-build-plus:browser",
 					"options": {
 						"outputPath": "dist/adacity",
+            "sourceMap": true,
 						"index": "src/index.html",
 						"polyfills": [
 							"zone.js"
