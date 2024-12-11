@@ -280,11 +280,11 @@
                           <div
                             class="d-flex justify-content-evenly pale-yellow mt-2 py-1 pt-4"
                           >
-                            <small>Approximated Clicks: {{this.selectdAddItemData?.expectedClicks}}</small>
+                            <small>Approximated Clicks: {{this.selectdAddItemData?.expectedClicks || this.selectdAddItemData?.approximatedTotalClicks}}</small>
                             <small>|</small>
-                            <small>Views: {{ this.selectdAddItemData?.expectedViews }}</small>
+                            <small>Views: {{ this.selectdAddItemData?.expectedViews || this.selectdAddItemData?.approximatedTotalViews }}</small>
                             <small>|</small>
-                            <small>Impressions:  {{ this.selectdAddItemData?.expectedImpressions }}</small>
+                            <small>Impressions:  {{ this.selectdAddItemData?.expectedImpressions || this.selectdAddItemData?.approximatedTotalImpressions }}</small>
                           </div>
                         </div>
                       </div>
@@ -343,9 +343,8 @@
             <!-- <div class="w-100 primary-tabs mt-4">
                         <p-tabMenu [model]="platformList" [activeItem]="activePlatformItem" [trackBy]="trackByFn"/>
                     </div> -->
-
             <div
-              class="flex justify-content-end gap-2 mb-3 mt-4"
+              class="container flex justify-content-end gap-2 mb-3 mt-4 p-0"
               *ngIf="adList.length != []"
             >
               <!-- <p-button label="Save & Close" [outlined]="true" severity="secondary"

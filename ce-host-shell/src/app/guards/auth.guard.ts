@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   const router = inject(Router);
   const messageService = inject(MessageService);
-  messageService.add({severity: 'warn', summary: 'Warning', detail: 'Please login to access this page'})
+  messageService.add({severity: 'warn', summary: 'Warning', detail: 'Please login to access this page' , life: 500  })
   router.navigate(['/']);
   return false
 };

@@ -33,7 +33,7 @@ export class ProfilePanelComponent {
       severity: 'success',
       summary: 'Logout Successful',
       detail: 'You have successfully logged out.',
-      life: 1000 
+      life: 500 
     });
     setTimeout(() => {
       this._router.navigate(['/home']);

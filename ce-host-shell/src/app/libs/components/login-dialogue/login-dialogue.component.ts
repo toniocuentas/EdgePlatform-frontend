@@ -127,7 +127,7 @@ export class LoginDialogueComponent implements OnInit {
                 severity: "success",
                 summary: "Login Successful",
                 detail: "You have successfully logged in.",
-                life: 1000,
+                life: 500,
               });
               this.authService.loginWithToken(r.token);
               this.loader.stop();

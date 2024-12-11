@@ -110,7 +110,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.showStartNewOrderMenuDialog();
       }
     });
-
+    localStorage.removeItem('orderData');
     this.items = [
       {
         label: 'Youtube',
@@ -359,7 +359,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       queryParams: {
         isViewSingleOrder: true,
         type: this.activeIndex,
-        order: order.orderId,
+        orderId: order.orderId,
       },
     });
   }

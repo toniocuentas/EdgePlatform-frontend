@@ -96,7 +96,7 @@ export class HomeComponent implements OnInit {
   ngOnInit() {
     this.fetchTabs()
     this.fetch()
-
+    localStorage.removeItem('orderData');
     this._route.queryParams.subscribe((params: any) => {
       this.isFromAddMoreListing = !!params?.isFromAddMoreListing;
     });
