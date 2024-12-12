@@ -22,7 +22,8 @@
               <div class="col-6">
                 <div class="flex flex-column gap-2">
                   <label for="category">Category</label>
-                  <p-dropdown
+                  @if (categoriesList) {
+                    <p-dropdown
                     [options]="categoriesList"
                     optionLabel="entityName"
                     [ngClass]="{
@@ -34,6 +35,9 @@
                     formControlName="category"
                     (onChange)="onCategoryChange($event)"
                   ></p-dropdown>
+                  } @else {
+                    <p-skeleton height="3rem"></p-skeleton>
+                  }
                 </div>
                 <div
                   *ngIf="
@@ -50,21 +54,26 @@
               <div class="col-6">
                 <div class="flex flex-column gap-2">
                   <label for="">Item</label>
-                  <p-dropdown
-                    [options]="catalogProduct"
-                    placeholder="Select Item"
-                    optionLabel="address"
-                    [filter]="true" 
-                    [filterBy]="'address'"
-                    [ngClass]="{
-                      'ng-dirty is-invalid':
-                        addNewForm.get('itemCatalog')?.invalid &&
-                        addNewForm.get('itemCatalog')?.touched
-                    }"
-                    formControlName="itemCatalog"
-                    (onChange)="onItemSelect($event)"
-                  >
-                  </p-dropdown>
+                  @if(catalogProduct) {
+                    <p-dropdown
+                      [options]="catalogProduct"
+                      placeholder="Select Item"
+                      optionLabel="address"
+                      [filter]="true" 
+                      [filterBy]="'address'"
+                      [ngClass]="{
+                        'ng-dirty is-invalid':
+                          addNewForm.get('itemCatalog')?.invalid &&
+                          addNewForm.get('itemCatalog')?.touched
+                      }"
+                      formControlName="itemCatalog"
+                      (onChange)="onItemSelect($event)"
+                    >
+                    </p-dropdown>
+                  } @else {
+                    <p-skeleton height="3rem"></p-skeleton>
+                  }
+                  
                 </div>
                 <div
                   *ngIf="
@@ -80,40 +89,48 @@
                   </p>
                 </div>
               </div>
-              <div class="col-12">
-                <div class="flex flex-column gap-2">
-                  <label>Platform(s)</label>
-                  <p-multiSelect
-                    #multiSelect
-                    formControlName="platforms"
-                    [ngClass]="{
-                      'ng-dirty ng-invalid':
-                        addNewForm.get('platforms')?.invalid &&
-                        addNewForm.get('platforms')?.touched
-                    }"
-                    [filter]="true"
-                    [options]="platforms"
-                    optionLabel="name"
-                    placeholder="Please Select Platforms"
-                    (onChange)="onChipsAdd($event)"
-                    optionLabel="name"
-                    display="chip"
-                    [maxSelectedLabels]="10"
-                    (onSelectAllChange)="onChipsAllAdd($event, platforms)"
-                  />
+              @if(addNewForm.get('itemCatalog')?.value && addNewForm.get('category')?.value) {
+                <div class="col-12">
+                  <div class="flex flex-column gap-2">
+                    <label>Platform(s)</label>
+                    @if (platforms.length > 0) {
+                      <p-multiSelect
+                        #multiSelect
+                        formControlName="platforms"
+                        [ngClass]="{
+                          'ng-dirty ng-invalid':
+                            addNewForm.get('platforms')?.invalid &&
+                            addNewForm.get('platforms')?.touched
+                        }"
+                        [filter]="true"
+                        [options]="platforms"
+                        optionLabel="name"
+                        placeholder="Please Select Platforms"
+                        (onChange)="onChipsAdd($event)"
+                        optionLabel="name"
+                        display="chip"
+                        [maxSelectedLabels]="10"
+                        (onSelectAllChange)="onChipsAllAdd($event, platforms)"
+                      />
+                    } @else {
+                      <p-skeleton height="3rem"></p-skeleton>
+                    }
+                    
+                  </div>
+                  <div
+                    *ngIf="
+                      addNewForm.get('platforms')?.invalid &&
+                      addNewForm.get('platforms')?.touched
+                    "
+                    class="text-danger"
+                  >
+                    <p *ngIf="addNewForm.get('platforms')?.errors?.['required']">
+                      Please select at least one platform *
+                    </p>
+                  </div>
                 </div>
-                <div
-                  *ngIf="
-                    addNewForm.get('platforms')?.invalid &&
-                    addNewForm.get('platforms')?.touched
-                  "
-                  class="text-danger"
-                >
-                  <p *ngIf="addNewForm.get('platforms')?.errors?.['required']">
-                    Please select at least one platform *
-                  </p>
-                </div>
-              </div>
+              }
+              
             </div>
 
             <div
