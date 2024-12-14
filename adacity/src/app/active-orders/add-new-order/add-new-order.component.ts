@@ -170,19 +170,24 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     this.route.queryParams.subscribe((params: any) => {
       this.editOrder = params?.orderId;
       const createOrderType = params?.createOrderType
+      debugger;
+       if (this.editOrder !== undefined){
+        this.orderId = this.editOrder;
+        this.fetchOrderData(this.editOrder)
+    }
       if (createOrderType != 'true') {
-        this.fetchItem()
+        debugger;
+        //this.fetchItem();
       } else {
         const storedData = localStorage.getItem('orderData');
-        debugger
         if (storedData) {
           const parsedData = JSON.parse(storedData);
           this.orderId = parsedData.orderId;
           this.fetchOrderData(parsedData.orderId)
-        }else{
+         }else{
           this.listingId = params?.id;
-          this.fetchItem()
-          this.fetchById(this.listingId)
+          this.fetchItem();
+          // this.fetchById(this.listingId)
         }
       }
     });
@@ -195,7 +200,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     ).subscribe(r => {
       this.newOrderData = r
       this.fetchPlatForms()
-      this.addNewForm.controls['platforms'].enable();
+      //this.addNewForm.controls['platforms'].enable();
       this.fetchItem()
       this.adList = r.platform[0]?.addList || [];
       this.platformList.push({
@@ -280,7 +285,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       entityName: category.entityName,
       entityID: category.entityID,
       entityItemID: catalog.listingID,
-      status: 10,
+      status: this.newOrderData.status,
       orderPlatforms: this.newOrderplatforms
     }
 
@@ -299,6 +304,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
               localStorage.setItem('orderData', JSON.stringify(orderData));
               this._router.navigate(['/adacity/active-orders/review-order' ],{ queryParams: {
                 orderId: response.data,
+
               }});
             },600)
 
@@ -550,6 +556,11 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
             }
           }
           this.platforms = r
+          this.addNewForm.controls['platforms'].enable();
+          if(this.listingId){
+          this.fetchById(this.listingId)
+          }
+          //this.fetchById(this.newOrderData.listingID)
         },
         error: (e) => {
           console.error(e);
@@ -756,8 +767,6 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
               marketingText: product.marketingText,
               targetUrl: product.propertyPage,
             });
-            this.addNewForm.controls['platforms'].enable();
-
           } else {
             this.alertMessage.showErrorMsg(response.message)
             sentryCaptureException(response)
@@ -940,7 +949,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     const totalBudegte = this.selectdAddItemData.ceAdFee + this.selectdAddItemData.minAdEngineBudget
     const templateObject = {
       adCopy: this.addNewForm.get('marketingText')?.value,
-      adCost: totalBudegte,
+      adCost: this.addNewForm.get('price')?.value,
       status: "10",
       targetURL: this.addNewForm.get('targetUrl')?.value,
       adTemplateID: this.selectdAddItemData.adTemplateID,

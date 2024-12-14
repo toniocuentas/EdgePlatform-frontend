@@ -39,6 +39,8 @@ export class ReviewOrderComponent implements OnInit{
   listingId:any
   checked: boolean = false;
   extendOrder:boolean = false
+  isDisclaimerChecked:boolean = false
+
   budget: any[] = [
     { name: '$250' },
     { name: '$350' },
@@ -72,7 +74,10 @@ export class ReviewOrderComponent implements OnInit{
         this.OrderId = params?.orderId
         this.type = params?.type;
         this.extendOrder = params?.extendOrder
+    
         if (this.type !== undefined) {
+
+          this.isDisclaimerChecked=true;
           this.confirmOrder.controls['checkDisclimer'].setValue(true);
         }
             this.http.getReviewOrder(this.OrderId).pipe(
@@ -234,8 +239,7 @@ export class ReviewOrderComponent implements OnInit{
 
   editOrder(){
     localStorage.setItem('Review Order', JSON.stringify(this.newOrderData))
-    this._router.navigate(['/adacity/active-orders/edit-order'], { queryParams: { orderId: this.newOrderData.orderId } });
-
+    this._router.navigate(['/adacity/active-orders/add-new-order'], { queryParams: { orderId: this.newOrderData.orderId } });
   }
 
   onChange($event:any){

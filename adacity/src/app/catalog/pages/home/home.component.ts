@@ -167,7 +167,7 @@ export class HomeComponent implements OnInit {
       id: [''],
     });
 
-  
+
   }
 
   // disableFormControls() {
@@ -675,7 +675,7 @@ export class HomeComponent implements OnInit {
   fetch() {
     this.isLoading = true
     this.httpcatalog
-      .getAllListing()
+      .getAllAvailableListing()
       .pipe(
         map((response) => {
           this.isLoading = false

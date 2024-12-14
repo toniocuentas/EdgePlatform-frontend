@@ -10,7 +10,7 @@ import { CheckDfListingResponse, dfListingModel, GetAllRealEstateListingResponse
 })
 export class CatalogService {
   private http = inject(HttpClient)
-  
+
   create(formdata:any) {
     return this.http.post(`${BACKEND_API_URL}/RealEstateListing/Create`,formdata);
   }
@@ -21,6 +21,10 @@ export class CatalogService {
 
   getAllListing() {
     return this.http.get<GetAllRealEstateListingResponse>(`${BACKEND_API_URL}/RealEstateListing/GetAll`)
+  }
+
+  getAllAvailableListing() {
+    return this.http.get<GetAllRealEstateListingResponse>(`${BACKEND_API_URL}/RealEstateListing/GetAllAvailableListings`)
   }
 
   // getListingById(id:number) {

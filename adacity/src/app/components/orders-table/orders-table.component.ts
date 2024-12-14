@@ -36,7 +36,7 @@ export class OrdersTableComponent {
   @Input() showSyncIcon: boolean = false;
   @Input() expandTable: boolean = false;
   @Input() checkedAll: boolean = false;
-  @Input() showAchiveIcon:boolean = false
+  @Input() showCancelIcon:boolean = false
   @Input() showDeleteIcon:boolean = false
   @Input() showEllipsisIcon:boolean = true
   @Input() isLoading = true 
@@ -56,11 +56,11 @@ export class OrdersTableComponent {
       {
         items: [
           // Show "Archive" if showArchiveIcon is true
-          ...(this.showAchiveIcon
+          ...(this.showCancelIcon
             ? [
                 {
-                  label: 'Archive',
-                  icon: 'pi pi-folder-open',
+                  label: 'Cancel',
+                  icon: 'pi pi-times',
                   command: () => this.archiveItem(),
                 },
               ]
