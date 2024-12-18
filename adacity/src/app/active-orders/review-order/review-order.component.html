@@ -1,10 +1,12 @@
 <div class="container-fluid main-container d-flex ps-0">
+    <!-- <app-sidebar [activeEl]="'active-orders'"></app-sidebar> -->
     <div class="container-fluid content-bag">
-    
-        <div class="table-container-card card mb-4 pt-4">
+      <!-- <app-header [title]="'Orders'"></app-header>
+           -->
+      <div class="container-fluid table-container-card card mb-4 pt-4">
             <div class="d-flex w-100 mb-4">
                 <div class="mx-2">
-                    <i class="pi pi-chevron-left cursor" (click)="backAddNewOrder()"></i>
+                    <i class="pi pi-chevron-left cursor" (click)="backAddNewOrder(this.type == null || type == 0 ? 'Review Order':'View Order', 'Order Review Back', $event)"></i>
                 </div>
                 <div style="width: 95%;">
                     <div class="d-flex w-100 border-bottom pb-3 mb-4" [ngClass]="!!isFromSync || type ==2 ? 'justify-content-between' : 'justify-content-start'">
@@ -54,8 +56,8 @@
                                 </div>
                             </div>
                         </div>
-  
-  
+
+
                         <div class="ad-stats-container mb-4">
                             <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
                                 <div class="d-flex align-items-center">
@@ -88,14 +90,15 @@
                                 </div>
                             </div>
                         </div> -->
-  
-  
+
+
                         <div class="ad-stats-container mb-4">
                             <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
+                                
                                 <div class="d-flex w-100 align-items-center">
                                     <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
                                     <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6>
-                                    <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)" />
+                                  <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)" />
                                 </div>
                                 <!-- <i  class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i> -->
                             </div>
@@ -124,118 +127,178 @@
                             </div>
                         </div>
                     </div>
-              
-                
+
+
                     <div class="container" *ngIf="!showStats">
-                        <div class="card p-4 w-100">
-                            <div class="container">
-                                <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
-                                    <div class="d-flex w-100 align-items-center">
-                                        <!-- <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
-                                        <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6> -->
-                                        <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)"></p-tabMenu>
+                        @if(!newOrderData) {
+                            <p-skeleton styleClass="mb-2" width="20%"/>
+                            <p-skeleton styleClass="mb-2"/>
+                            <p-skeleton styleClass="mb-2"/>
+                            <p-skeleton styleClass="mb-2"/>
+                            <p-skeleton/>
+                        } @else {
+                            <div class="card p-4 w-100">
+                                <div class="container">
+
+                                    <div class="d-flex w-100 align-items-center justify-content-between border-bottom">
+                                        <div class="d-flex w-100 align-items-center">
+                                            <!-- <div [innerHTML]="newOrderData?.platform[0]?.platforms"></div>
+                                            <h6 class="fw-bold px-2 mb-0">{{ newOrderData?.platform[0]?.platformName }}</h6> -->
+                                             <img class="icons-small" src="icons/youtube.png" alt="youtube logo"> &nbsp;  <p-tabMenu [model]="adList" [(activeItem)]="activeAdItem" (onTabChange)="onTabChange($event)"></p-tabMenu>
+                                        </div>
+                                        <!-- <i *ngIf="isFromSync" class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i> -->
                                     </div>
-                                    <!-- <i *ngIf="isFromSync" class="pi pi-sync text-primary cursor" (click)="reOrderItem()"></i> -->
-                                </div>
-                    
-                                <div class="w-100 d-flex mt-3">
-                                    <div class="w-75">
-                                        <div class="d-flex align-items-center">
-                                            <span class="fw-bold">Ad Cost: </span>
-                                            <span class="ms-3">${{ activeAdItem?.price }}</span>
-                                            <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
-                                                <span>Approximated Clicks: {{ activeAdItem?.approximatedTotalClicks }}</span>
-                                                <span class="mx-4">|</span>
-                                                <span>Views: {{ activeAdItem?.approximatedTotalViews }}</span>
-                                                <span class="mx-4">|</span>
-                                                <span>Impressions: {{ activeAdItem?.approximatedTotalImpressions }}</span>
+
+                                    <div class="w-100 d-flex mt-3">
+                                        <div class="w-75">
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-bold">Ad Cost: </span>
+                                                <span class="ms-3">${{ activeAdItem?.ceAdFee || activeAdItem?.price }}</span>
+                                                <div class="d-flex justify-content-evenly pale-green mx-2 px-2 py-1 pt-4">
+                                                    <span>Approximated Clicks: {{ activeAdItem?.approximatedTotalClicks }}</span>
+                                                    <span class="mx-4">|</span>
+                                                    <span>Views: {{ activeAdItem?.approximatedTotalViews }}</span>
+                                                    <span class="mx-4">|</span>
+                                                    <span>Impressions: {{ activeAdItem?.approximatedTotalImpressions }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center my-3">
+                                                <span class="fw-bold">Run Date Range: </span>
+                                                <span class="ms-3">{{ activeAdItem?.startDate}}-{{ activeAdItem?.endDate}}</span>
+                                            </div>
+                                            <div class="d-flex align-items-center my-3" >
+                                                <span class="fw-bold add-title">Target URL: </span>
+                                                <span class="ms-3">{{ activeAdItem?.targetURL }}</span>
+                                            </div>
+                                            <div class="d-flex align-items-start my-3" >
+                                                <span class="fw-bold add-title" >Ad Copy: </span>
+                                                 <span  class="ms-3">{{ activeAdItem?.marketingText }}</span>
                                             </div>
                                         </div>
-                                        <div class="d-flex align-items-center my-3">
-                                            <span class="fw-bold">Run Date Range: </span>
-                                            <span class="ms-3">{{ activeAdItem?.date }}</span>
-                                        </div>
-                                        <div class="d-flex align-items-center my-3">
-                                            <span class="fw-bold">Target URL: </span>
-                                            <span class="ms-3">{{ activeAdItem?.targetURL }}</span>
-                                        </div>
+                                        <!-- Uncomment the image section if needed -->
+                                        @if(this.newOrderData?.videoURL){
+                                            <div class="video-container w-25">
+                                                <video #videoPlayer controls>
+                                                  <source [src]="newOrderData?.videoURL" type="video/mp4" />
+                                                  Your browser does not support the video tag.
+                                                </video>
+                                              </div>
+                                              
+                                    }
                                     </div>
-                                    <!-- Uncomment the image section if needed -->
-                                    <!-- <div class="w-25">
-                                        <img src="{{ activeAdItem?.platforms }}" alt="platform image" />
+<!-- 
+                                    <div class="w-100">
+                                        <span class="fw-bold">Ad Copy: </span>
+                                        <span>{{ activeAdItem?.marketingText }}</span>
                                     </div> -->
                                 </div>
-                    
-                                <div class="w-100">
-                                    <span class="fw-bold">Ad Copy: </span>
-                                    <span>{{ activeAdItem?.marketingText }}</span>
-                                </div>
                             </div>
-                        </div>
+                        }
+
                     </div>
-                    
-                    
+
+
                     <div  [ngClass]="!showStats ? 'container':''">
-                        <div class="w-100 d-flex align-items-center px-4 py-3 mt-3 danger-disclaimer">
-                            <i class="pi pi-info-circle"></i>
-                            <span class="ms-3">
-                                {{disclaimer}}
-                            </span>
-                        </div>
+                        @if(!newOrderData){
+                            <p-skeleton width="100%" height="50px" />
+                            }@else{
+                                <div class="w-100 d-flex align-items-center px-4 py-3 mt-3 danger-disclaimer">
+                                    <i class="pi pi-info-circle"></i>
+                                    <span class="ms-3">
+                                        {{disclaimer}}
+                                    </span>
+                                </div>
+                            }
+
+
                         <div class="w-100 py-3">
-                            <form [formGroup]="confirmOrder">
-                            <p-checkbox formControlName="checkDisclimer"
-                             label="I Understand the disclaimer."
-                              binary="true"
-                              name="disclaimer"/>
-                            </form>
+                            @if(!newOrderData){
+                                <p-skeleton width="20rem"  />
+                                }@else{
+                                    <form [formGroup]="confirmOrder">
+                                        <p-checkbox
+                                          formControlName="checkDisclimer"
+                                          label="I Understand the disclaimer."
+                                          binary="true"
+                                          name="disclaimer"
+                                          [disabled]="isDisclaimerChecked"
+                                          [readonly]="isDisclaimerChecked"
+                                          >
+                                        </p-checkbox>
+                                      </form>
+
+                                }
+
                         </div>
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!isFromSync">
                             <div class="d-flex">
+                                @if(!newOrderData){
+                                <p-skeleton width="10rem"  />
+                                }@else{
                                 <span class="fw-bold">Total Cost &nbsp; : &nbsp; </span>
-                                <span>${{calculateTotalCost()}}</span>
+                                <span>${{ activeAdItem?.ceAdFee || activeAdItem?.price }}</span>
+                                }
                             </div>
-                            <div class="d-flex">
-                                <p-button (click)="backAddNewOrder()" [outlined]="true" [label]="'Close'" />
-                                <p-button 
-                                (click)="editOrder()"
-                                [label]="'Edit Order'" 
-                                *ngIf="this.type != null"
-                                [disabled]="true"
-                              />
-                                <p-button 
-                                [label]="'Place Order'" 
-                                [disabled]="this.confirmOrder.invalid" 
-                                (click)="showPaymentMethodModal()" 
-                              />
-                              
-                            </div>
+                            @if(!newOrderData){
+                                <div class="d-flex">
+                                    <p-skeleton width="4rem" height="3rem" styleClass="mr-2" />
+                                    <p-skeleton width="7rem" height="3rem" />
+                                    </div>
+
+
+
+
+                            }@else{
+                                <div class="d-flex">
+                                    <p-button (click)="backAddNewOrder(this.type == null || type == 0 ? 'Review Order':'View Order', 'Close', $event)" [outlined]="true" [label]="'Close'" />
+                                    <p-button
+                                    (click)="editOrder()"
+                                    [label]="'Edit Order'"
+                                    
+
+                                  />
+                                  <!-- <p-button
+                                  (click)="backAddNewOrder(this.type == null || type == 0 ? 'Review Order':'View Order', 'Edit Order', $event)"
+                                  [label]="'Edit Order'"
+                                  *ngIf="this.type != null"
+
+                                /> -->
+                                  @if(type === 0 || this.newOrderData?.status === 10  ) {
+                                    <p-button
+                                    [label]="'Place Order'"
+                                    [disabled]="this.confirmOrder.invalid || !this.confirmOrder.get('checkDisclimer')?.value"
+                                    (click)="showPaymentMethodModal()"
+                                  />
+                                  }
+                                </div>
+                            }
+
                         </div>
                         <div class="w-100 d-flex justify-content-between py-3" *ngIf="!!isFromSync">
                             <div class="d-flex align-items-center">
                                 <h6 class="fw-bold mb-0">Total Cost &nbsp;: &nbsp; </h6>
-                                <span> ${{calculateTotalCost()}}</span>
+                                <span> ${{ activeAdItem?.ceAdFee || activeAdItem?.price }}</span>
                             </div>
                             <div class="d-flex align-items-center">
-                                <p-button label="Cancel" outlined="true" (click)="backAddNewOrder()" />
-                                <p-button [disabled]="this.confirmOrder.invalid" 
+                                <p-button label="Cancel" outlined="true" (click)="backAddNewOrder(this.type == null || type == 0 ? 'Review Order':'View Order', 'Cancel', $event)" />
+                                <p-button [disabled]="this.confirmOrder.invalid"
                                 (click)="showPaymentMethodModal()"  label="Re-order"  *ngIf="!this.extendOrder || type ==2"   />
-                                <p-button   [disabled]="this.confirmOrder.invalid" 
+                                <p-button   [disabled]="this.confirmOrder.invalid"
                                 (click)="showPaymentMethodModal()"  *ngIf="this.extendOrder && type !=2" label="Extend Order"/>
                             </div>
                         </div>
                     </div>
-                   
-  
+
+
                 </div>
             </div>
             <!-- <app-footer></app-footer> -->
         </div>
-       
+
     </div>
     <p-dialog [draggable]="false" header="Confirm your Order" [modal]="true" [(visible)]="isPaymentModalVisible"
         [style]="{ width: '40%', 'min-width':'500px', 'margin-left':'19rem', 'border-radius':'15px' }">
-  
+
         <div class="container-fluid">
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <span>Date</span>
@@ -244,18 +307,18 @@
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <span>Payment method</span>
                 <div class="flex flex-column gap-2">
-                    <p-dropdown 
-                    [options]="payMethodsList" 
-                    optionLabel="name" 
-                    [(ngModel)]="payment" 
-                    [showClear]="true" 
+                    <p-dropdown
+                    [options]="payMethodsList"
+                    optionLabel="name"
+                    [(ngModel)]="payment"
+                    [showClear]="true"
                     (onChange)="onChange($event)"
                     placeholder="Select a Payment Method">
                     <ng-template pTemplate="selectedItem">
                         <div class="flex align-items-center gap-2" *ngIf="payment">
-                            <img 
-                                [src]="payment.issuerIconUrl" 
-                                style="width: 30px" 
+                            <img
+                                [src]="payment.issuerIconUrl"
+                                style="width: 30px"
                                 alt="Issuer Icon" />
                             <div>{{ payment.name }} **** {{ payment?.cardNumber | slice:0:4 }}</div>
                         </div>
@@ -263,18 +326,18 @@
                     <ng-template let-method pTemplate="item">
                         <div class="flex align-items-center justify-content-around">
                             <div>
-                                <img 
-                                [src]="method.issuerIconUrl" 
-                                style="width: 30px" 
+                                <img
+                                [src]="method.issuerIconUrl"
+                                style="width: 30px"
                                 alt="Issuer Icon" />
                                 {{ method.name }}
                             </div>
-                           
+
                             <div> **** {{ method?.cardNumber | slice:0:4 }}</div>
                         </div>
                     </ng-template>
                 </p-dropdown>
-                
+
                 </div>
             </div>
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom" *ngIf="selectedPayMethod !=null">
@@ -287,7 +350,7 @@
             </div>
             <div class="d-flex p-3 justify-content-between align-items-center w-100 border-bottom">
                 <h6 class="mb-0 fw-bold">Total Amount</h6>
-                <h6 class="mb-0 fw-bold">{{this.newOrderData !=null ? '$' + calculateTotalCost() : '$50' }}</h6>
+                <h6 class="mb-0 fw-bold">{{this.newOrderData !=null ? '$' + newOrderData.total : '$50' }}</h6>
             </div>
         </div>
         <div class="w-100 mt-3">
@@ -295,17 +358,17 @@
                 (click)="confirmNewOrder()"/>
         </div>
     </p-dialog>
-  
-  
+
+
     <p-dialog [draggable]="false" header="1408 Main Street Scott City, MO" [modal]="true" [(visible)]="isReOrderModalVisible"
         [style]="{ width: '70%', 'min-width':'500px', 'margin-left':'19rem', 'border-radius':'15px' }">
             <div class="container">
                 <p-tabMenu [model]="items" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)"></p-tabMenu>
               </div>
               <ng-container *ngFor="let item of activeItem.data">
-              
+
               <div class="row mt-2 mb-2">
-                <div class="col-md-1"> 
+                <div class="col-md-1">
                   <label for="">{{ item.label }}</label>
                 </div>
                 <div class="col-md-4">
@@ -317,13 +380,13 @@
                 <div class="col-md-2">
                   <div class="flex flex-column gap-2">
                     <label for="">Ad Budget</label>
-                    <p-dropdown 
-                    [options]="budget" 
-                    [(ngModel)]="item.budgetAmount" 
-                    optionLabel="name" 
+                    <p-dropdown
+                    [options]="budget"
+                    [(ngModel)]="item.budgetAmount"
+                    optionLabel="name"
                     placeholder="Ad Budget">
                   </p-dropdown>
-                  
+
                   </div>
                 </div>
                 <div class="col-md-5">
@@ -341,12 +404,12 @@
                 <hr class="hr">
               </div>
             </ng-container>
-              
-         
+
+
         <div class="mt-3 d-flex justify-content-end">
             <p-button label="Close" [outlined]="true" (onClick)="isReOrderModalVisible = false" />
             <p-button label="Review" (onClick)="isReOrderModalVisible = false" />
-     
+
         </div>
     </p-dialog>
   </div>

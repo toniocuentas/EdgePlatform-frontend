@@ -10,7 +10,7 @@ import { CheckDfListingResponse, dfListingModel, GetAllRealEstateListingResponse
 })
 export class CatalogService {
   private http = inject(HttpClient)
-  
+
   create(formdata:any) {
     return this.http.post(`${BACKEND_API_URL}/RealEstateListing/Create`,formdata);
   }
@@ -23,10 +23,17 @@ export class CatalogService {
     return this.http.get<GetAllRealEstateListingResponse>(`${BACKEND_API_URL}/RealEstateListing/GetAll`)
   }
 
-  getListingById(id:number) {
-    return this.http.get<GetRealEstateDetailResponse>(`${BACKEND_API_URL}/RealEstateListing/GetById/${id}`)
+  getAllAvailableListing() {
+    return this.http.get<GetAllRealEstateListingResponse>(`${BACKEND_API_URL}/RealEstateListing/GetAllAvailableListings`)
   }
 
+  // getListingById(id:number) {
+  //   return this.http.get<GetRealEstateDetailResponse>(`${BACKEND_API_URL}/RealEstateListing/GetById/${id}`)
+  // }
+
+  getListingById(id:number) {
+    return this.http.get<GetRealEstateDetailResponse>(`${BACKEND_API_URL}/RealEstateListing/GetRealEstateListingDetailsById/${id}`)
+  }
   checkDfListing(dfListingId:number, listingId:number) {
     return this.http.get<CheckDfListingResponse>(`${BACKEND_API_URL}/RealEstateListing/CheckIfDFListingIsValid/${dfListingId}/${listingId}`)
   }

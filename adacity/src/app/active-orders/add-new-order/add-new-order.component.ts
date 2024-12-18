@@ -72,7 +72,8 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
   newOrder: any[] = [];
   selectedCategory: any = [];
   editOrder: any;
-  orderId: any
+  listingId: any
+  orderId: any;
   selectedVideoAddImage: any = [];
   renderVideoResponse: any
   createdVideoUrl: string = ''
@@ -81,6 +82,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
   isPlay: boolean = false;
   renderButton:boolean = false
   sanitizedVideoUrl: SafeResourceUrl = '';
+  newOrderData:any
 
   steps: any = [
     { image: 'assets/house.png', selectedStatus: true },
@@ -166,166 +168,65 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
 
 
     this.route.queryParams.subscribe((params: any) => {
+      this.editOrder = params?.orderId;
       const createOrderType = params?.createOrderType
+      debugger;
+       if (this.editOrder !== undefined){
+        this.orderId = this.editOrder;
+        this.fetchOrderData(this.editOrder)
+    }
       if (createOrderType != 'true') {
-        this.editOrder = params?.orderId;
-        if (this.editOrder) {
-          const reviewOrder = JSON.parse(
-            localStorage.getItem('Review Order') || '{}'
-          );
-          if (reviewOrder) {
-            const filteredCategories = this.categoriesList.filter(
-              (category: { id: any }) => category.id === reviewOrder.categoryId
-            );
-            this.selectedCategory = filteredCategories[0]
-            this.addNewForm.controls['category'].setValue(filteredCategories[0]);
-            const catalogProduct = JSON.parse(
-              localStorage.getItem('RealEstateListingFormData') ?? '[]'
-            );
-            const filteredCatalog = catalogProduct.filter(
-              (catalog: { address: any }) =>
-                catalog.address === reviewOrder.address
-            );
-            this.listingForm.patchValue(filteredCatalog[0]);
-            this.listAdsHorizontalImage = filteredCatalog[0]?.horizontalImage;
-            this.ListAdsverticalImage = filteredCatalog[0]?.verticalImage;
-            this.addNewForm.controls['platforms'].setValue(this.platforms);
-            this.catalogProduct = catalogProduct;
-            this.addNewForm.controls['platforms'].enable();
-
-            const selectedCatalog = this.catalogProduct.find(
-              (item: { address: any }) =>
-                item.address === filteredCatalog[0]?.address
-            )
-            this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
-          }
-        }
+        debugger;
+        //this.fetchItem();
       } else {
-        const reviewOrder = localStorage.getItem('Review Order');
-        if (!reviewOrder) {
-          this.orderId = params?.id;
-          this.fetchItem()
-          this.fetchById(this.orderId)
+        const storedData = localStorage.getItem('orderData');
+        if (storedData) {
+          const parsedData = JSON.parse(storedData);
+          this.orderId = parsedData.orderId;
+          this.fetchOrderData(parsedData.orderId)
+         }else{
+          this.listingId = params?.id;
+          this.fetchItem();
+          // this.fetchById(this.listingId)
         }
-
-
-        //  const catalogProduct = JSON.parse(
-        //   localStorage.getItem('RealEstateListingFormData') ?? '[]'
-        // );
-        // const filteredCatalog = catalogProduct.filter(
-        //   (catalog: { id: any }) =>catalog.id === orderId);
-        // this.listingForm.patchValue(filteredCatalog[0]);
-        // this.listAdsHorizontalImage = filteredCatalog[0]?.horizontalImage;
-        // this.ListAdsverticalImage = filteredCatalog[0]?.verticalImage;
-        // this.addNewForm.controls['category'].setValue(filteredCatalog[0]?.catelogCategory)
-        // this.addNewForm.controls['platforms'].setValue(this.platforms);
-
-        // if (!this.platformList.some((p: { id: any }) => p.id === this.platforms[0]?.id)) {
-        //   this.platformList.push({
-        //     id: this.platforms[0]?.id,
-        //     label: this.platforms[0]?.name,
-        //     icon: '',
-        //   });
-        // }
-
-        // const today = new Date();
-        // const next7Days = new Date();
-        // next7Days.setDate(today.getDate() + 7);
-        // this.addNewForm.patchValue({
-
-        //   price: filteredCatalog[0]?.price,
-        //   marketingText: filteredCatalog[0]?.MarketingText,
-        //   targetUrl: filteredCatalog[0]?.PropertyPage,
-        //   dateRange: [today, next7Days],
-        //   adName: `${filteredCatalog[0]?.id} | ${filteredCatalog[0]?.address}`,
-        // });
-        // this.addNewForm.controls['platforms'].enable();
-        // this.catalogProduct = catalogProduct;
-        // const selectedCatalog = this.catalogProduct.find(
-        //   (item: { address: any }) => item.address === filteredCatalog[0]?.address
-        // );
-        // if (selectedCatalog?.address) {
-        //   this.addNewForm.controls['itemCatalog'].setValue(selectedCatalog);
-        // } else {
-        //   this.addNewForm.controls['itemCatalog'].setValue('');
-        // }
-
-
-
-        // this.fetchAddTemplateList();
-        // this.addTemplateForm.controls['addTemplate'].setValue(this.adTemplateList[0])
-        // this.selectdAddItemData = this.adTemplateList[0] ;
-        // this.addMoreAd()
-
-
       }
-
-
     });
+  }
 
-    this.itemsList = [
-      { name: 'Item 1', code: 'Item1' },
-      { name: 'Item 2', code: 'Item2' },
-      { name: 'Item 3', code: 'Item3' },
-    ];
-
-
-
-    const savedListingForm = localStorage.getItem('listingForm');
-    const savedAddNewForm = localStorage.getItem('addNewForm');
-    const reviewOrder = localStorage.getItem('Review Order');
-
-    if (reviewOrder) {
+  fetchOrderData(orderId:any){
+    this.http.getReviewOrder(orderId).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      map(r => r.data)
+    ).subscribe(r => {
+      this.newOrderData = r
       this.fetchPlatForms()
-      this.addNewForm.controls['platforms'].setValue(this.platforms);
-      this.addNewForm.controls['platforms'].enable();
-      const orderObject = JSON.parse(reviewOrder);
-      if (
-        orderObject &&
-        orderObject.platform &&
-        orderObject.platform.length > 0
-      ) {
-        const addList = orderObject.platform[0]?.addList || [];
-        // const platform = orderObject.platform[0];
-        // this.newOrderplatforms = [platform];
-        if (!this.platformList.some((p: { id: any }) => p.id === this.platforms[0]?.id)) {
-          this.platformList.push({
-            id: orderObject.platform[0]?.platformId,
-            label: orderObject.platform[0]?.platformName,
-            icon: '',
-          });
-        }
-        this.adList = addList.map((add: { addId: any; label: any }) => ({
-          id: add.addId,
-          label: add.label,
-          icon: '',
-        }));
-        this.activeAdItem = this.adList[0];
-        this.activeItemChange(this.activeAdItem);
-      }
-    }
-    if (savedListingForm) {
-      this.listingForm.patchValue(JSON.parse(savedListingForm));
-    }
-    if (savedAddNewForm) {
-      const newOrderObject = JSON.parse(savedAddNewForm);
-      console.log(newOrderObject)
-      this.addNewForm.patchValue({
-        marketingText: newOrderObject.marketingText,
-        targetUrl: newOrderObject.targetUrl,
-        adName: newOrderObject.adName,
-        price: newOrderObject.price,
+      //this.addNewForm.controls['platforms'].enable();
+      this.fetchItem()
+      this.adList = r.platform[0]?.addList || [];
+      this.platformList.push({
+        label: r.platform[0].platformName,
+        icon: '',
+        id: r.platform[0].platformId,
+      });
+      this.activeAdItem = this.adList[0];
+        this.addNewForm.patchValue({
+        marketingText: this.adList[0].marketingText,
+        targetUrl: this.adList[0].targetURL,
+        adName: this.adList[0].adName,
+        price: this.adList[0].ceAdFee,
       })
-      if (newOrderObject?.dateRange) {
-        const [start, end] = newOrderObject.dateRange.map(
-          (date: string | number | Date) => new Date(date)
-        );
+        const [start, end] = this.adList[0].dateRange.map((date: string | number | Date) => new Date(date));
         this.addNewForm.controls['dateRange'].setValue([start, end]);
+      this.images = this.newOrderData.realEstateListingImages
+      this.selectdAddItemData =  this.adList[0]
+      this.videoUrl = `${this.newOrderData.videoURL}?t=${Date.now()}`;
+      this.cdr.detectChanges(); // Force change detection
+      if (this.videoPlayer?.nativeElement) {
+        this.videoPlayer.nativeElement.src = this.videoUrl || '';
+        this.videoPlayer.nativeElement.load();
       }
-    }
-    localStorage.removeItem('Review Order');
-    localStorage.removeItem('listingForm');
-    localStorage.removeItem('addNewForm');
+      this.noVideoInListing = false;
+    })
   }
 
   showAdTemplateDialog() {
@@ -337,16 +238,6 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
   showCreateAddsDialog() {
     this.fetchAddTemplateList()
     this.isSelectAdMenu = true;
-    // if (this.adList.length < 2) {
-    //   this.fetchAddTemplateList();
-    //   this.isSelectAdMenu = true;
-    // } else {
-    //   this.messageService.add({
-    //     severity: 'info',
-    //     summary: 'Info Message',
-    //     detail: 'You can add only two Ad at the moment. More Ads feature is coming soon.'
-    //   });
-    // }
   }
 
   onTemplateSelected(selectedValue: any): void {
@@ -361,11 +252,6 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     const add = this.addTemplateForm.get('addTemplate')?.value;
     this.adList = [...this.adList, { id: add?.platformID, label: add?.name, icon: '' }];
     this.activeAdItem = this.adList[0];
-    // this.addTemplateReview(
-    //   this.selectedPlatFormIndex != null
-    //     ? this.selectedPlatFormIndex
-    //     : this.platforms[0]?.platformID
-    // );
     this.steps.forEach((steps: { image: any }) => {
       this.selectdAddItem.push({ image: steps.image, selectedStatus: true });
     });
@@ -390,48 +276,92 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     );
     const catalog = this.addNewForm.controls['itemCatalog'].value
     const category = this.addNewForm.controls['category'].value
+    if(this.orderId){
     const formData = {
+      orderId:this.orderId,
       orderTypeID: 1,
       budget: this.addNewForm.get('price')?.value,
       total: this.addNewForm.get('price')?.value,
       entityName: category.entityName,
       entityID: category.entityID,
       entityItemID: catalog.listingID,
-      status: 10,
+      status: this.newOrderData.status,
       orderPlatforms: this.newOrderplatforms
     }
-    let object = {
-      budget: this.addNewForm.get('price')?.value,
-      total: this.addNewForm.get('price')?.value,
-      address: this.listingForm.value.address,
-      platform: this.reviewOrderplatforms,
-    };
 
-    this.loader.start()
     this.http
-      .create(formData)
+      .updatePersonalizedOrder(formData)
       .pipe(
         map((response: any) => {
-          this.loader.stop()
+           this.loader.stop()
           if (response.isSuccess) {
-            this.loader.stop()
+            //this.loader.stop()
             this.alertMessage.showSuccess(response)
-            localStorage.setItem('Review Order', JSON.stringify(object));
-            localStorage.setItem('listingForm', JSON.stringify(this.listingForm.value));
-            localStorage.setItem('addNewForm', JSON.stringify(this.addNewForm.value));
-            this._router.navigate(['/adacity/active-orders/review-order' ],{ queryParams: { orderId: response.data}});
+            setTimeout(()=>{
+              const orderData = {
+                orderId: response.data,
+              };
+              localStorage.setItem('orderData', JSON.stringify(orderData));
+              this._router.navigate(['/adacity/active-orders/review-order' ],{ queryParams: {
+                orderId: response.data,
+
+              }});
+            },600)
+
           } else {
-            this.alertMessage.showErrorMsg(response)
+              this.alertMessage.showError(response)
           }
         }),
         catchError((err) => {
-          this.loader.stop()
-          this.alertMessage.showError(err)
+            this.alertMessage.showError(err)
           sentryCaptureException(err);
           return EMPTY;
         })
       )
       .subscribe();
+    }
+    else{
+        const formData = {
+          orderTypeID: 1,
+          budget: this.addNewForm.get('price')?.value,
+          total: this.addNewForm.get('price')?.value,
+          entityName: category.entityName,
+          entityID: category.entityID,
+          entityItemID: catalog.listingID,
+          status: 10,
+          orderPlatforms: this.newOrderplatforms
+        }
+
+        this.http
+          .createPersonalizedOrder(formData)
+          .pipe(
+            map((response: any) => {
+               this.loader.stop()
+              if (response.isSuccess) {
+                //this.loader.stop()
+                this.alertMessage.showSuccess(response)
+                setTimeout(()=>{
+                  const orderData = {
+                    orderId: response.data,
+                  };
+                  localStorage.setItem('orderData', JSON.stringify(orderData));
+                  this._router.navigate(['/adacity/active-orders/review-order' ],{ queryParams: {
+                    orderId: response.data,
+                  }});
+                },600)
+
+              } else {
+                  this.alertMessage.showError(response)
+              }
+            }),
+            catchError((err) => {
+                this.alertMessage.showError(err)
+              sentryCaptureException(err);
+              return EMPTY;
+            })
+          )
+          .subscribe();
+        }
   }
 
   ngAfterViewInit() {
@@ -616,7 +546,21 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       )
       .subscribe({
         next: (r) => {
+          if(this.newOrderData){
+            const platform = r.filter((item: any) => item.platformID === this.newOrderData.platform[0].platformId);
+            if (platform.length > 0) {
+              this.addNewForm.controls['platforms'].setValue(platform);
+            } else {
+
+              this.addNewForm.controls['platforms'].setValue([]);
+            }
+          }
           this.platforms = r
+          this.addNewForm.controls['platforms'].enable();
+          if(this.listingId){
+          this.fetchById(this.listingId)
+          }
+          //this.fetchById(this.newOrderData.listingID)
         },
         error: (e) => {
           console.error(e);
@@ -632,10 +576,14 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
       .pipe(
         map((response) => {
           if (response.isSuccess) {
-
-            if (this.orderId) {
+            if(this.newOrderData){
               const product = response.data.filter((item: any) =>
-                item.listingID.toString() === this.orderId.toString());
+              item.listingID === this.newOrderData.listingId);
+               this.addNewForm.controls['itemCatalog'].setValue(product[0]);
+            }
+            if (this.listingId) {
+              const product = response.data.filter((item: any) =>
+                item.listingID.toString() === this.listingId.toString());
               this.addNewForm.controls['itemCatalog'].setValue(product[0]);
               const today = new Date();
               const next7Days = new Date();
@@ -709,7 +657,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     this.httpcatalog.getImageListByDF(id).pipe(
       takeUntilDestroyed(this.destroyRef),
       map(r => {
-        debugger
+        //debugger
         console.log(r.data.images);
         // Map images and set isSelected, orderNum, and includeInVideo properties
         return r.data.images.map((image, index) => ({
@@ -819,8 +767,6 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
               marketingText: product.marketingText,
               targetUrl: product.propertyPage,
             });
-            this.addNewForm.controls['platforms'].enable();
-
           } else {
             this.alertMessage.showErrorMsg(response.message)
             sentryCaptureException(response)
@@ -868,64 +814,78 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     );
     const catalog = this.addNewForm.controls['itemCatalog'].value
     const category = this.addNewForm.controls['category'].value
-    const formData = {
-      orderTypeID: 1,
-      budget: this.addNewForm.get('price')?.value,
-      total: this.addNewForm.get('price')?.value,
-      entityName: category.entityName,
-      entityID: category.entityID,
-      entityItemID: catalog.listingID,
-      status: 10,
-      orderPlatforms: this.newOrderplatforms
+
+    if(this.orderId){
+      const formData = {
+        orderId:this.orderId,
+        orderTypeID: 1,
+        budget: this.addNewForm.get('price')?.value,
+        total: this.addNewForm.get('price')?.value,
+        entityName: category.entityName,
+        entityID: category.entityID,
+        entityItemID: catalog.listingID,
+        status: 10,
+        orderPlatforms: this.newOrderplatforms
     }
-    this.loader.start()
+    // this.loader.start()
     this.http
-      .create(formData)
+      .updatePersonalizedOrder(formData)
       .pipe(
         map((response: any) => {
-          this.loader.stop()
+          // this.loader.stop()
+          debugger
           if (response.isSuccess) {
-            this.loader.stop()
+            // this.loader.stop()
             this.alertMessage.showSuccess(response)
             this._router.navigate(['/adacity/active-orders/home'])
           } else {
-            this.alertMessage.showErrorMsg(response)
+            this.alertMessage.showError(response)
           }
         }),
         catchError((err) => {
-          this.loader.stop()
+          // this.loader.stop()
           this.alertMessage.showError(err)
           sentryCaptureException(err);
           return EMPTY;
         })
       )
       .subscribe();
-
-
-    // let object = {
-    //   categoryId: this.selectedCategory.id,
-    //   itemId: this.listingForm.value.id,
-    //   address: this.listingForm.value.address,
-    //   modified: `John Doe ${getFormattedDateTime(new Date())}`,
-    //   isInProgress: true,
-    //   isActive: false,
-    //   orderId: Date.now().toString().slice(-4),
-    //   status: '<span class="badge bg-warning">In Progress</span>',
-    //   platform: this.newOrderplatforms,
-    // };
-    // this.http.saveNewOrder(object);
-    // new Promise((resolve) => {
-    //   this.messageService.add({
-    //     severity: 'success',
-    //     summary: 'Success',
-    //     detail: 'Order has been saved successfully',
-    //   });
-    //   setTimeout(() => resolve(true), 1000);
-    // }).then(() => {
-    //   this._router.navigate(['/adacity/active-orders/home'], {
-    //     queryParams: { type: 0 },
-    //   });
-    // });
+    }
+    else{
+        const formData = {
+          orderTypeID: 1,
+          budget: this.addNewForm.get('price')?.value,
+          total: this.addNewForm.get('price')?.value,
+          entityName: category.entityName,
+          entityID: category.entityID,
+          entityItemID: catalog.listingID,
+          status: 10,
+          orderPlatforms: this.newOrderplatforms
+      }
+      // this.loader.start()
+      this.http
+        .createPersonalizedOrder(formData)
+        .pipe(
+          map((response: any) => {
+            // this.loader.stop()
+            debugger
+            if (response.isSuccess) {
+              // this.loader.stop()
+              this.alertMessage.showSuccess(response)
+              this._router.navigate(['/adacity/active-orders/home'])
+            } else {
+              this.alertMessage.showError(response)
+            }
+          }),
+          catchError((err) => {
+            // this.loader.stop()
+            this.alertMessage.showError(err)
+            sentryCaptureException(err);
+            return EMPTY;
+          })
+        )
+        .subscribe();
+    }
   }
 
   onChipsAdd(event: any) {
@@ -989,7 +949,7 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     const totalBudegte = this.selectdAddItemData.ceAdFee + this.selectdAddItemData.minAdEngineBudget
     const templateObject = {
       adCopy: this.addNewForm.get('marketingText')?.value,
-      adCost: totalBudegte,
+      adCost: this.addNewForm.get('price')?.value,
       status: "10",
       targetURL: this.addNewForm.get('targetUrl')?.value,
       adTemplateID: this.selectdAddItemData.adTemplateID,
@@ -1377,14 +1337,12 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
           this.renderVideoResponse = response.data.statusMessage;
           if (response.data.videoStatus===6) {
             this.isVideoReady = true;
-            this.videoUrl =  `${response.data.videoEngineURL}?t=${Date.now()}`;
+            this.videoUrl = `${response.data.videoEngineURL}?t=${Date.now()}`;
             this.cdr.detectChanges(); // Force change detection
-            setTimeout(() => {
-                if (this.videoPlayer && this.videoPlayer.nativeElement) {
-                  this.videoPlayer.nativeElement.load();
-                  this.videoPlayer.nativeElement.play();
-                }
-             }, 1000);
+            if (this.videoPlayer?.nativeElement) {
+              this.videoPlayer.nativeElement.src = this.videoUrl || '';
+              this.videoPlayer.nativeElement.load();
+            }
             return response.data.videoEngineURL;
           } else {
             throw new Error('Video not yet ready');
@@ -1407,8 +1365,8 @@ export class AddNewOrderComponent implements OnInit, AfterViewInit {
     this.isVideoReady = false
     this.renderButton = false
     this.stepActive = 0;
-    debugger
-    this.fetchById(this.orderId);
+    //debugger
+    this.fetchById(this.listingId);
   }
 
   toggleVideo() {

@@ -25,8 +25,8 @@ export class AlertService {
   showError(res: any) {
     if(res.status == 401){
       this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Session Expired', life: 1000 });
-      localStorage.removeItem('token')
-      this._router.navigate(['/home']);
+         localStorage.removeItem('token');
+         this._router.navigate(['/home']);
     }else{
       this.messageService.add({ severity: 'error', summary: 'Error', detail: res.message, life: 1000 });
     }

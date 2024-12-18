@@ -4,6 +4,47 @@ import { GetAllOrderResponse } from '@models/order';
 import { BACKEND_API_URL } from '@utils/constants';
 import { BehaviorSubject, Observable } from 'rxjs';
 
+export interface GetReviewOrderResponse {
+    isSuccess: boolean
+    message: string
+    data: ReviewOrderModel
+    statusCode: number
+}
+
+export interface ReviewOrderModel {
+    orderId: number
+    budget: number
+    total: number
+    address: string
+    platform: Platform[]
+}
+
+  export interface Platform {
+    platformId: number
+    platforms: any
+    platformName: string
+    addList: AddList[]
+  }
+
+  export interface AddList {
+    label: string
+    adName: string
+    minAdEngineBudget: number
+    ceAdFee: number
+    price: number
+    date: any
+    dateRange: string
+    targetURL: string
+    marketingText: string
+    videoId: any
+    description: any
+    approximatedTotalClicks: number
+    approximatedTotalViews: number
+    approximatedTotalImpressions: number
+  }
+
+
+
 export interface GetAllPlatformsResponse {
     isSuccess: boolean
     message: string
@@ -346,6 +387,10 @@ export class ActiveOrderService {
     // this.assignRandomIds();
   }
 
+  getReviewOrder(orderId: number) {
+    return this.http.get<GetReviewOrderResponse>(`${BACKEND_API_URL}/Orders/GetOrderReviewById/${orderId}`)
+  }
+
   getPlatforms() {
     return this.http.get<GetAllPlatformsResponse>(`${BACKEND_API_URL}/Platform/GetAll`);
   }
@@ -360,9 +405,14 @@ export class ActiveOrderService {
   getOrderCount() {
     return this.http.get<any>(`${BACKEND_API_URL}/Orders/GetAllOrderStatusesCounts`);
   }
-  create(formdata:any) {
+  createPersonalizedOrder(formdata:any) {
     return this.http.post(`${BACKEND_API_URL}/Orders/CreatePersonalizedOrder`,formdata);
   }
+
+  updatePersonalizedOrder(formdata:any) {
+    return this.http.post(`${BACKEND_API_URL}/Orders/UpdatePersonalizedOrder`,formdata);
+  }
+
   updateEdgeListingImages(formdata:any) {
     return this.http.patch(`${BACKEND_API_URL}/RealEstateListing/UpdateEdgeListingImages`,formdata);
   }
