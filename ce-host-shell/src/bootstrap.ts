@@ -5,6 +5,7 @@ import {
   makeFetchTransport,
   moduleMetadataIntegration,
   makeMultiplexedTransport,
+  replayIntegration
 } from "@sentry/angular";
 
 const EXTRA_KEY = "ROUTE_TO";
@@ -24,10 +25,22 @@ const transport = makeMultiplexedTransport(makeFetchTransport, (args) => {
 
 init({
   dsn: 'https://df726c34456bf2572effd35ec53c50d6@o4508374556672000.ingest.us.sentry.io/4508395505713153',
-  integrations: [moduleMetadataIntegration()],
-  allowUrls: [
-    'https://ce-host-shell.web.app'
+  integrations: [
+      moduleMetadataIntegration(),
+      replayIntegration(
+        {
+          maskAllText: true,
+          blockAllMedia: true,
+        }
+      )
   ],
+  allowUrls: [
+    'https://edge-platform.azurewebsites.net/'
+  ],
+
+  replaysSessionSampleRate: 1.0,
+  replaysOnErrorSampleRate: 1.0,
+
   transport,
   beforeSend: (event) => {
     if (event?.exception?.values?.[0].stacktrace?.frames) {
